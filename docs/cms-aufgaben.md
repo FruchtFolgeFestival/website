@@ -23,7 +23,7 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 **CMS:** Rechtliches → **Datenschutz**
 
 - [x] ~~Alle `[BITTE ERGÄNZEN]`/`[BITTE PRÜFEN]`-Stellen klären~~ (erledigt am 03.12.2026, offen ist nur noch das Datum der Freigabe).
-- [ ] Google Workspace: bestätigen, dass der „Zusatz zur Verarbeitung von Cloud-Daten“ akzeptiert ist (Admin-Konsole → ☰ → Konto → Kontoeinstellungen → Rechtliches und Compliance).
+- [x] ~~Google Workspace: bestätigen, dass der „Zusatz zur Verarbeitung von Cloud-Daten“ akzeptiert ist~~ (im Mai 2026 akzeptiert, bestätigt am 03.12.2026).
 - [ ] Beim Freigeben **Stand** auf das Freigabedatum setzen.
 - [ ] Wenn der Vorstand den Text freigegeben hat: Schalter **„Entwurf (noch nicht freigegeben)“ ausschalten** und speichern.
 - **Wichtig:** Solange der Schalter an ist, kann die Webseite **nicht** veröffentlicht werden. Das ist eine Absicherung.
