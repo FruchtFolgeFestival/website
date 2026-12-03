@@ -66,10 +66,10 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 
 **Muss vor dem Go-live erledigt sein:**
 
-- [ ] **Datenschutzerklärung** (`content/datenschutz.md`): Platzhalter füllen, vom Vorstand freigeben, dann `entwurf: false`. Vorher geht die Produktion absichtlich nicht live.
+- [x] ~~**Datenschutzerklärung** (`content/datenschutz.md`): Platzhalter füllen, vom Vorstand freigeben, dann `entwurf: false`. Vorher geht die Produktion absichtlich nicht live.~~ (freigegeben am 03.12.2026 von Johannes, 1. Vorstand)
   - [x] ~~Platzhalter füllen~~ (03.12.2026, mit Johannes): Datenschutzbeauftragte:r gestrichen (keine Pflicht, weit unter 20 Personen), Cloudflare (DPA über Nutzungsbedingungen, Data Privacy Framework + Standardvertragsklauseln), Google Workspace, Aufbewahrungsfristen für Mails, eigener Abschnitt Eventfrog, Festival-App, Redaktionsbereich, Fotos, Anschrift BayLDA.
   - [x] ~~**Google Workspace:** In der Admin-Konsole bestätigen, dass der „Zusatz zur Verarbeitung von Cloud-Daten“ akzeptiert ist (☰ → *Konto* → *Kontoeinstellungen* → *Rechtliches und Compliance*, nur Super-Admin). Sonst stimmt Abschnitt 5 nicht.~~ (bestätigt 03.12.2026: Zusatz wurde im Mai 2026 vom Super-Admin akzeptiert)
-  - [ ] Vorstand liest den Text, setzt „Stand“ auf das Freigabedatum und schaltet `entwurf` aus.
+  - [x] ~~Vorstand liest den Text, setzt „Stand“ auf das Freigabedatum und schaltet `entwurf` aus.~~ (03.12.2026)
 
 **Sollte bald erledigt werden:**
 
