@@ -44,11 +44,11 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 - [x] ~~Hinweis ergänzen, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte (z. B. „Schreib uns an info@fruchtfolge.live, dann nehmen wir es raus.“). Am besten mit dem Vorstand abstimmen.~~ (erledigt am 03.12.2026)
 
 ### A4. Jahrgang 2025 (Geburtstagsfeier)
-**CMS:** Festival-Jahrgänge → **2025: Der Anfang**
+**CMS:** Festival-Jahrgänge → **2025: Der Anfang** · *erledigt am 03.12.2026*
 
-- [ ] **Erster Tag / Letzter Tag:** Datum der Feier eintragen (sonst bleibt es leer, das ist auch in Ordnung).
-- [ ] **Einleitungstext:** Den Platzhalter „Datum der Feier, wer gespielt hat …“ ersetzen oder löschen.
-- [ ] **Fotos:** Bei allen **9 Fotos** das Feld **„Foto von“** ausfüllen (steht noch auf `[BITTE ERGÄNZEN]` und ist in der Galerie sichtbar).
+- [x] **Erster Tag / Letzter Tag:** Datum der Feier eintragen (sonst bleibt es leer, das ist auch in Ordnung).
+- [x] **Einleitungstext:** Den Platzhalter „Datum der Feier, wer gespielt hat …“ ersetzen oder löschen.
+- [x] **Fotos:** Bei allen **9 Fotos** das Feld **„Foto von“** ausfüllen (steht noch auf `[BITTE ERGÄNZEN]` und ist in der Galerie sichtbar).
 
 ### A5. Bildnachweise 2026 prüfen
 **CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Line-up und Timetable
@@ -64,7 +64,7 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 **CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Line-up und Timetable
 
 - [ ] Für die 7 Acts **ohne Foto** nach Möglichkeit Bild, Bildbeschreibung, „Foto von“, Kurzbeschreibung und Links ergänzen: Fritz Sauerkraut, Powasser & Moskau78, DNVZ, Dessert Oracle, Orchid Tribe, Räckler, Fromage from Arsch. (Ohne Foto stehen sie unter „Außerdem dabei“.)
-- [ ] Bandname klären: **„Fromage from Arsch“** oder **„Fromage vom Arsch“**? Die alte Seite hatte beides. Dann im Line-up 2026 **und** im Festival-ABC (Eintrag „Line-up“) einheitlich schreiben.
+- [x] ~~Bandname klären: **„Fromage from Arsch“** oder **„Fromage vom Arsch“**? Die alte Seite hatte beides. Dann im Line-up 2026 **und** im Festival-ABC (Eintrag „Line-up“) einheitlich schreiben.~~ (erledigt 03.12.2026: „Fromage vom Arsch“)
 
 ### B2. Unterstützer 2026
 **CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Unterstützer

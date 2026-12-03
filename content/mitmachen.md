@@ -3,7 +3,7 @@ title: "Mitmachen"
 layout: mitmachen
 description: "Hilf beim Fruchtfolgefestival mit oder werde Mitglied im Fruchtfolgefestival Förderfreunde e.V."
 # Kurztexte für die Startseite (je ein bis zwei Sätze)
-helfer_teaser: "Bar, Bühne, Aufbau oder Orga unterm Jahr: Pack mit an und erleb ein DIY-Festival von innen. Der Eintritt geht auf uns."
+helfer_teaser: "Bar, Bühne, Aufbau oder Orga unterm Jahr: Pack mit an und erleb ein DIY-Festival von innen."
 mitglied_teaser: "Werde Teil der Fruchtfolgefestival Förderfreunde e.V. und bring mit uns Kunst und Kultur in den Landkreis."
 # Betreffzeilen für die E-Mail-Links
 helfer_betreff: "Ich will beim Fruchtfolgefestival helfen"
