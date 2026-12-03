@@ -76,9 +76,9 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### B3. Presse
 **CMS:** Presse → **Presseberichte**
 
-- [ ] Bei allen drei Artikeln das **Erscheinungsdatum** eintragen.
-- [ ] **Titel prüfen:** Die Titel wurden aus den Link-Adressen abgeleitet (die alte Seite zeigte nur „Artikel: Merkur“ usw.).
-- [ ] **Jahrgang prüfen:** Gehört der Merkur-Artikel („Biobauer plant Open-Air-Festival“) zu 2025 oder 2026?
+- [x] ~~Bei allen drei Artikeln das **Erscheinungsdatum** eintragen.~~ (erledigt 03.12.2026)
+- [x] ~~**Titel prüfen.**~~ (erledigt 03.12.2026, Originaltitel)
+- [x] ~~**Jahrgang prüfen.**~~ (erledigt 03.12.2026: alle drei von 2026)
 
 ### B4. Neuigkeiten
 **CMS:** Neuigkeiten

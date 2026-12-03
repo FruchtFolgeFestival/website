@@ -77,7 +77,7 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 - [x] ~~**Galerie** (`content/galerie.md`): Hinweis, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte.~~ (03.12.2026: Mail an info@fruchtfolge.live)
 - [x] ~~**Jahrgang 2025** (`content/festivals/2025.md`): Datum der Geburtstagsfeier, wer gespielt hat, Fotograf:in der 9 Fotos (Credits).~~ (03.12.2026: 5./6.9.2025, Line-up und Timetable vom Plakat, alle Fotos Steve Drogemüller)
 - [x] ~~**Bildnachweise 2026**: Pressefotos ohne gesicherten Credit (AKaRinde, Heckspoiler u. a.).~~ (03.12.2026: alle Line-up-Fotos 2026 durch eigene Festivalfotos von Steve Drogemüller bzw. Alex Meine ersetzt, Credits damit geklärt)
-- [ ] **Presse** (`data/presse.yaml`): Die Titel der drei Artikel wurden **aus den Link-Adressen abgeleitet** (die alte Seite zeigte nur „Artikel: Merkur“ usw.). Erscheinungsdaten fehlen. Die Zuordnung zum Jahrgang 2026 ist eine Annahme (sie standen auf der Seite von 2026; der Merkur-Artikel könnte von 2025 sein).
+- [x] ~~**Presse** (`data/presse.yaml`): Titel und Erscheinungsdaten fehlen.~~ (03.12.2026: Originaltitel und Daten von Johannes, alle drei Artikel von 2026)
 - [x] ~~**Unterstützer 2026**: Links fehlen, „VPBy“ ausschreiben.~~ (03.12.2026: alle vier verlinkt, „VPBy – Verband für Popkultur in Bayern e.V.“)
 - [x] ~~**7 Acts ohne Foto**: Fotos fehlen.~~ (03.12.2026: Bandfotos aus den Festivalfotos von Steve Drogemüller bzw. Alex Meine, Fromage vom Arsch). Links und Kurzbeschreibungen fehlen weiterhin.
 - [x] ~~**Mad Mother → Stonesquared**~~ (03.12.2026): Mad Mother haben krankheitsbedingt abgesagt, Stonesquared sind eingesprungen (Line-up, Timetable, ABC). Genre, Herkunft und Links von Stonesquared: [BITTE ERGÄNZEN].
