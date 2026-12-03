@@ -507,6 +507,11 @@ collections:
         file: content/satzung.md
         preview_path: /satzung/
         fields: *rechtsfelder
+      - name: beitragsordnung
+        label: "Beitragsordnung"
+        file: content/beitragsordnung.md
+        preview_path: /beitragsordnung/
+        fields: *rechtsfelder
       - name: datenschutz
         label: "Datenschutz"
         file: content/datenschutz.md

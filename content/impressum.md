@@ -22,7 +22,8 @@ Registergericht: Amtsgericht München\
 Registernummer: VR 211504
 
 **Kontakt:**\
-E-Mail: info@fruchtfolge.live
+E-Mail: info@fruchtfolge.live\
+Telefon: 0156 79824683
 
 **Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:**\
 Johannes Forster\

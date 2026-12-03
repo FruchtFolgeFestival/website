@@ -118,6 +118,10 @@ buildFuture = true
     pageRef = "/satzung"
     weight = 40
   [[menus.footer]]
+    name = "Beitragsordnung"
+    pageRef = "/beitragsordnung"
+    weight = 45
+  [[menus.footer]]
     name = "Kontakt"
     pageRef = "/kontakt"
     weight = 50

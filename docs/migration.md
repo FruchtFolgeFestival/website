@@ -73,7 +73,7 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 
 **Sollte bald erledigt werden:**
 
-- [ ] **Mitmachen** (`content/mitmachen.md`): Aufgaben für Helfer:innen, was Helfer:innen bekommen, Mitgliedsbeitrag/Aufnahmeantrag, Kurztext für die Startseite.
+- [x] ~~**Mitmachen** (`content/mitmachen.md`): Aufgaben für Helfer:innen, was Helfer:innen bekommen, Mitgliedsbeitrag/Aufnahmeantrag, Kurztext für die Startseite.~~ (03.12.2026: Text nach Johannes' Stichpunkten, Mitgliedsantrag als PDF unter `/dokumente/mitgliedsantrag-fruchtfolgefestival.pdf`, neue Seite `/beitragsordnung/` in der Fußzeile und im CMS unter Rechtliches; Telefonnummer 0156 79824683 im Impressum)
 - [x] ~~**Galerie** (`content/galerie.md`): Hinweis, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte.~~ (03.12.2026: Mail an info@fruchtfolge.live)
 - [ ] **Jahrgang 2025** (`content/festivals/2025.md`): Datum der Geburtstagsfeier, wer gespielt hat, Fotograf:in der 9 Fotos (Credits).
 - [ ] **Bildnachweise 2026**: Bei AKaRinde („JacQue Photography“) und Heckspoiler („@nicknofuture“) wurden die Namen **aus den Dateinamen abgeleitet**. Bitte prüfen. Bei den anderen Bandfotos ist kein Credit bekannt.

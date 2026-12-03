@@ -30,12 +30,12 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 - Hilfe: [datenschutz-checkliste.md](datenschutz-checkliste.md)
 
 ### A2. Mitmachen
-**CMS:** Seiten → **Mitmachen**
+**CMS:** Seiten → **Mitmachen** · *erledigt am 03.12.2026*
 
-- [ ] **Kurztext Helfer:innen (Startseite):** ein bis zwei Sätze, wofür ihr Helfer:innen sucht. *Dieser Text steht auch auf der Startseite!*
-- [ ] **Text → „Helfer:in werden“:** Welche Aufgaben gibt es (z. B. Aufbau, Bar, Einlass, Awareness, Abbau)? Wann wird Hilfe gebraucht?
-- [ ] **Text → „Helfer:in werden“:** Was bekommen Helfer:innen (z. B. Freiticket, Essen, Crew-Shirt)?
-- [ ] **Text → „Mitglied werden“:** Wie hoch ist der Mitgliedsbeitrag? Gibt es einen Aufnahmeantrag?
+- [x] **Kurztext Helfer:innen (Startseite):** ein bis zwei Sätze, wofür ihr Helfer:innen sucht. *Dieser Text steht auch auf der Startseite!*
+- [x] **Text → „Helfer:in werden“:** Welche Aufgaben gibt es (z. B. Aufbau, Bar, Einlass, Awareness, Abbau)? Wann wird Hilfe gebraucht?
+- [x] **Text → „Helfer:in werden“:** Was bekommen Helfer:innen (z. B. Freiticket, Essen, Crew-Shirt)?
+- [x] **Text → „Mitglied werden“:** Wie hoch ist der Mitgliedsbeitrag? Gibt es einen Aufnahmeantrag?
 - Die Überschriften „Helfer:in werden“ und „Mitglied werden“ bitte nicht umbenennen. Die Startseite verlinkt darauf.
 
 ### A3. Galerie
