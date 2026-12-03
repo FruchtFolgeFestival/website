@@ -9,8 +9,7 @@
       {{- with resources.Get "images/marke/logo.png" }}{{ with .Process "resize 96x webp q85" }}
       <img src="{{ .RelPermalink }}" width="44" height="44" alt="">
       {{- end }}{{ end }}
-      {{- /* Schriftzug zweizeilig mit Trennstrich; Screenreader lesen das Wort am Stück */}}
-      <span aria-hidden="true">Fruchtfolge-<br>festival</span><span class="visually-hidden">Fruchtfolgefestival</span>
+      <span>Fruchtfolgefestival</span>
     </a>
     <span class="spacer"></span>
     <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
