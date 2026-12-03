@@ -120,7 +120,7 @@ Diese Einträge beziehen sich noch auf 2026 und müssen für 2027 geprüft werde
 **CMS:** Einstellungen → Allgemeine Einstellungen → **Startbereich der Startseite**
 
 - [ ] Überschrift und Text für die neue Saison anpassen, wenn es Neuigkeiten gibt (z. B. erste Bands).
-- [ ] Hintergrundfoto: zurzeit ein Foto der Geburtstagsfeier 2025. Bei Bedarf austauschen.
+- [x] ~~Hintergrundfoto austauschen.~~ (03.12.2026: Foto vom Festival 2026, Alex Meine)
 
 ---
 
@@ -130,7 +130,7 @@ Diese Punkte bitte **nicht allein** ändern:
 
 - [x] ~~**AGB § 9 vs. Festival-ABC:** Kartenzahlung.~~ (erledigt 03.12.2026: AGB § 9 angepasst)
 - [ ] **Lizenz des animierten Logos:** Das Lade-Logo stammt aus SVGator (`LOGO.svg`). Das SVGator-Wasserzeichen ist in der Datei ausgeblendet. Bitte klären, ob der genutzte SVGator-Tarif die Nutzung ohne Wasserzeichen erlaubt. Sonst mit passendem Tarif neu exportieren (Anleitung für Admins: [betrieb.md → Lade-Logo](betrieb.md#lade-logo)) oder bis dahin **Einstellungen → Lade-Logo** ausschalten.
-- [ ] **Über uns:** Dort steht „2025 … starteten wir das erste Fruchtfolgefestival in FFB“. 2025 war aber die Geburtstagsfeier, 2026 das erste offizielle Festival. Soll der Satz angepasst werden? → **Seiten → Über uns**
+- [x] ~~**Über uns:** 2025 als erstes Festival?~~ (03.12.2026, Johannes: bleibt so, auf der Webseite gilt 2025 als erstes Festival)
 
 ---
 

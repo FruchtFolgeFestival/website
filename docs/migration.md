@@ -82,7 +82,7 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 - [x] ~~**7 Acts ohne Foto**: Fotos fehlen.~~ (03.12.2026: Bandfotos aus den Festivalfotos von Steve Drogemüller bzw. Alex Meine, Fromage vom Arsch). Links und Kurzbeschreibungen fehlen weiterhin.
 - [x] ~~**Mad Mother → Stonesquared**~~ (03.12.2026): Mad Mother haben krankheitsbedingt abgesagt, Stonesquared sind eingesprungen (Line-up, Timetable, ABC). Genre, Herkunft und Links von Stonesquared: [BITTE ERGÄNZEN].
 - [x] ~~**Galerie 2026**~~ (03.12.2026): 152 kuratierte Fotos von Steve Drogemüller und Alex Meine, unterteilt nach Festival, Bands und „Von oben“ (neues Feld `gruppe`). Kontaktabzug für den Vorstand zum Durchsehen.
-- [ ] **Galerie 2026 nachziehen:** Fotos über 10 MB ließen sich nicht automatisch aus dem Drive laden (v. a. Skraeckoedlan, Wuolja, Heckspoiler, Poolhead, Stonesquared, AKaRinde). Bei Bedarf verkleinert hochladen.
+- [x] ~~**Galerie 2026 nachziehen** (Fotos über 10 MB).~~ (03.12.2026, Johannes: Galerie ist so fertig)
 - [x] ~~**Powasser & Moskau78:** Fotos mit U18-Band okay?~~ (03.12.2026, Johannes: Freigabe über die unterschriebenen Bandverträge)
 - [x] ~~**Timetable 2026 prüfen** (Fromage vom Arsch, Träsh).~~ (03.12.2026, Johannes: Timetable ist korrekt, die Kamerauhr ging falsch)
 - [ ] **Festival-ABC vor 2027 aktualisieren** (frühestens, wenn Kostenkalkulation und Genehmigung 2027 stehen, also in einigen Monaten): Einige Einträge beziehen sich auf 2026: *Line-up*, *Tickets* (Preise, Vorverkaufsende 27.08.2026), *Anreise mit dem Auto* (Baustelle B471), *Anreise mit Bus & Bahn* (S4-Sperrung), *Einlass & Einlasszeiten*, *Awareness* („dieses Jahr“), *Was kostet ein Bier?*
@@ -93,7 +93,7 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 - [ ] **AGB § 7 „unwiderruflich“ prüfen:** Die AGB sagen, Besucher:innen willigen mit dem Betreten „unwiderruflich“ in Foto- und Filmaufnahmen ein. Eine Einwilligung nach DSGVO ist aber jederzeit widerrufbar (Art. 7 Abs. 3). Die Datenschutzerklärung stützt Fotos deshalb auf berechtigtes Interesse mit Widerspruchsmöglichkeit. Die AGB bei der nächsten Überarbeitung vom Vorstand anpassen lassen.
 - [ ] **Festival-App, Datenschutz (Update 2027):** Die App unter app.fruchtfolge.live verweist auf die Datenschutzerklärung der Webseite, die beschreibt die App aber nicht. Mit dem nächsten App-Update entweder eine eigene Datenschutzerklärung in der App oder einen eigenen Abschnitt hier ergänzen (welche Daten die App verarbeitet, z. B. Konten, Bestellungen).
 - [ ] **Jahrgang 2027**: Line-up, Tickets, Titelbild, Untertitel. Die Startseite zeigt bis dahin den Termin (3./4.9.2027) und den Rückblick auf 2026.
-- [ ] **Startbereich der Startseite**: Hintergrundfoto ist ein Foto der Geburtstagsfeier 2025; bei Bedarf austauschen (*Einstellungen → Startbereich*).
+- [x] ~~**Startbereich der Startseite**: Hintergrundfoto der Geburtstagsfeier 2025 austauschen.~~ (03.12.2026: feierndes Publikum bei Nacht 2026, Foto Alex Meine; im CMS unter *Einstellungen → Startbereich* jederzeit änderbar)
 
 ## Abschaltplan für Bluehost
 
