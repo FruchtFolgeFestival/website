@@ -2,7 +2,7 @@
 title: "Allgemeine Geschäftsbedingungen (AGB)"
 description: "Allgemeine Geschäftsbedingungen für den Erwerb von Tickets und den Besuch des Fruchtfolgefestivals."
 ---
-<!-- Rechtstext: Inhalt 1:1 von der alten Webseite übernommen (Stand Dezember 2025), nur die Formatierung wurde angepasst.
+<!-- Rechtstext: Inhalt 1:1 von der alten Webseite übernommen (Stand Dezember 2025), nur die Formatierung wurde angepasst. 03.12.2026: § 9 auf Bar- und Kartenzahlung, § 7 Recht am eigenen Bild an DSGVO angepasst (Auftrag 1. Vorstand).
      Inhaltliche Änderungen bitte nur nach Abstimmung mit dem Vorstand. -->
 
 **Allgemeine Geschäftsbedingungen (AGB) – Fruchtfolgefestival**
@@ -12,7 +12,7 @@ Fruchtfolgefestival Förderfreunde e.V.
 
 Lindach 4\
 82256 Fürstenfeldbruck\
-Stand: Dezember 2025
+Stand: Dezember 2026
 
 ## § 1 Geltungsbereich & Hausrecht
 
@@ -75,7 +75,7 @@ veranstaltungsspezifischen Verschärfungen:\
 
 **Aufnahmen durch Besucher:** Das Fotografieren für den privaten Gebrauch ist ausdrücklich erlaubt und erwünscht. Dies gilt auch für professionelle Kameraausrüstung.
 
-**Recht am eigenen Bild:** Mit dem Betreten des Veranstaltungsgeländes willigt der Besucher unwiderruflich ein, dass er im Rahmen der Veranstaltung fotografiert und gefilmt werden kann. Der Besucher stimmt der unentgeltlichen Verwendung dieser Aufnahmen durch den Veranstalter für Marketingzwecke (z. B. Website, Social Media, Presseberichte) zeitlich und räumlich uneingeschränkt zu.
+**Recht am eigenen Bild:** Während der Veranstaltung wird fotografiert und gefilmt. Der Veranstalter nutzt diese Aufnahmen für die Berichterstattung über das Festival (z. B. Website, Social Media, Presse). Wer auf einem Foto nicht zu sehen sein möchte, kann jederzeit widersprechen: eine kurze Mail an info@fruchtfolge.live genügt, dann nehmen wir das Bild raus. Näheres steht in unserer [Datenschutzerklärung](/datenschutz/).
 
 ## § 8 Haftung, Witterung & Höhere Gewalt
 
@@ -91,7 +91,7 @@ Sollte jedoch durch Witterungsumstände (z. B. schweres Unwetter, Sturm, Hagel) 
 ## § 9 Zahlungsmodalitäten
 
 Auf dem gesamten Veranstaltungsgelände (Eintrittskasse, Getränkestände,\
-Merchandising) wird ausschließlich Barzahlung akzeptiert. Es gibt keine Möglichkeit zur Kartenzahlung oder Bargeldabhebung auf dem Gelände.
+Merchandising) kann bar oder mit Karte bezahlt werden. Es gibt keine Möglichkeit zur Bargeldabhebung auf dem Gelände.
 
 ## § 10 Schlussbestimmungen
 

@@ -1,5 +1,5 @@
 ---
-title: "Über das Fruchtfolge Festival"
+title: "Über das Fruchtfolgefestival"
 description: "Wie aus einem spontanen Sommerabend auf Joes Hof ein Festival wurde, wofür wir stehen und wer der Verein dahinter ist."
 ---
 
@@ -16,7 +16,7 @@ Und genau das taten wir.
 
 Auch 2026 geht die Reise weiter. Auf unseren Hopfen folgt die nächste Feldfrucht – und mit ihr ein weiteres Kapitel des Festivals, das stetig wächst.
 
-## Das Fruchtfolge Festival ist bunt!
+## Das Fruchtfolgefestival ist bunt!
 
 So wie ein Acker nur dann wirklich aufblüht, wenn verschiedene Feldfrüchte in natürlicher Folge wachsen dürfen, braucht auch Musik Vielfalt, damit sie uns berührt und verbindet. Aber am Ende sind es nicht nur die Töne, die bunt sein sollen – es sind die Menschen. Genau deshalb ist das Fruchtfolgefestival viel mehr als ein Musikereignis. Es ist ein Ort, an dem Unterschiedlichkeit gefeiert wird und an dem wir gemeinsam zeigen: *Vielfalt macht uns stark.*
 

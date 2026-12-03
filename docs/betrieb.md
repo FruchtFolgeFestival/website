@@ -36,24 +36,26 @@ Diese Seite beschreibt, **wie die Webseite läuft**, **wo was eingestellt ist** 
 
 ## Workers-Builds-Einstellungen (Cloudflare)
 
-**Wo:** Cloudflare-Dashboard → **Workers & Pages** → **fruchtfolge** → **Settings** → **Build**
+**Wo:** Cloudflare-Dashboard → **Workers & Pages** → **fruchtfolge** → **Settings** → rechte Leiste **Builds**.
+Der Bereich hat **zwei Reiter: „Production“ und „Previews Base“**. Einstellungen und Variablen gelten jeweils nur für den gewählten Reiter.
 
-| Feld | Wert |
-|---|---|
-| Git repository | `FruchtFolgeFestival/website` |
-| Production branch | `main` |
-| Build command | `./build.sh` |
-| Deploy command | `npx wrangler deploy` |
-| Preview command | `npx wrangler preview` |
-| Root directory | `/` (leer lassen) |
-| Enable Preview Builds (unter *Branch control*) | **an** |
-
-**Build-Variablen** (unter *Build* → *Variables and secrets*):
-
-| Name | Wert | Bemerkung |
+| Feld | Reiter | Wert |
 |---|---|---|
-| `HUGO_VERSION` | `0.170.1` | muss genau dem Inhalt von `.hugo-version` entsprechen, sonst bricht `build.sh` mit klarer Meldung ab |
-| `SITE_URL` | bis zum DNS-Umzug: `https://fruchtfolge.technik-7e1.workers.dev/`, danach `https://fruchtfolge.live/` | nur für die Produktion relevant; Standard in `build.sh` ist `https://fruchtfolge.live/` |
+| Git repository | beide | `FruchtFolgeFestival/website` |
+| Production branch (Branch control) | Production | `main` |
+| Build command | beide | `./build.sh` |
+| Deploy command | Production | `npx wrangler deploy` |
+| Preview command | Previews Base | `npx wrangler preview` |
+| Root directory | beide | `/` |
+| Builds for Preview branches | Previews Base | **an** (und „Preview URLs“ aktiviert) |
+| Build watch paths | beide | Include `*`, Exclude leer (Standard) |
+
+**Build-Variablen** (jeweils unter *Variables and secrets* im Reiter; **nicht** unter „Runtime variables and secrets“):
+
+| Name | Reiter | Wert | Bemerkung |
+|---|---|---|---|
+| `HUGO_VERSION` | **Production und Previews Base** | `0.170.1` | muss genau dem Inhalt von `.hugo-version` entsprechen, sonst bricht `build.sh` mit klarer Meldung ab |
+| `SITE_URL` | Production | bis zum DNS-Umzug: `https://fruchtfolge.technik-7e1.workers.dev/`, danach `https://fruchtfolge.live/` | Standard in `build.sh` ist `https://fruchtfolge.live/` |
 
 Node.js: Das Build-Image liest `.node-version` (24). Eine Variable `NODE_VERSION` ist nicht nötig.
 
@@ -130,7 +132,7 @@ Grundregel: Versionen ändern sich nur an den dokumentierten Stellen. Jede Aktua
 1. Neue Version nachsehen: <https://github.com/gohugoio/hugo/releases> (Release Notes auf **Breaking Changes** und **Deprecations** lesen).
 2. Branch `update/hugo-X.Y.Z` erstellen und `.hugo-version` auf die neue Version setzen.
 3. Lokal mit der neuen Hugo-Version `./build.sh` und `BUILD_BRANCH=main ./build.sh` laufen lassen (Letzteres nur möglich, wenn die Datenschutzerklärung freigegeben ist). Wegen `--panicOnWarning` fallen veraltete Template-Funktionen sofort auf. Dann Templates anpassen.
-4. Pushen, PR nach `dev`. **Gleichzeitig** in Cloudflare die Build-Variable `HUGO_VERSION` auf die neue Version setzen (sie gilt für alle Branches). Tipp: Erst die Variable ändern, wenn der PR bereit ist. Ein Build mit nicht passender Version bricht mit klarer Meldung ab und ändert nichts an der laufenden Seite.
+4. Pushen, PR nach `dev`. **Gleichzeitig** in Cloudflare die Build-Variable `HUGO_VERSION` auf die neue Version setzen, und zwar in **beiden** Reitern (Production und Previews Base). Tipp: Erst die Variable ändern, wenn der PR bereit ist. Ein Build mit nicht passender Version bricht mit klarer Meldung ab und ändert nichts an der laufenden Seite.
 5. Vorschau prüfen, dann `dev → main`.
 
 ### Wrangler aktualisieren
@@ -185,20 +187,48 @@ Jedes Galerie-Foto erzeugt beim Build 3–4 Dateien (Vorschaubilder + Großansic
 
 ## Design-Werkstatt (nur Vorschau)
 
-In allen Vorschau-Builds (und lokal) gibt es unten rechts den Knopf **„Design-Werkstatt“**. Damit lassen sich Design-Varianten (dunkles Farbschema, Schrift, Startbereich, Trenner, Ecken, Schatten, Fotos, Körnung, Sticker) live auf allen Seiten ausprobieren. Die Auswahl gilt nur im eigenen Browser (`localStorage`).
+In allen Vorschau-Builds (und lokal) steht im gestreiften **Vorschau-Banner** oben der Knopf **„Design-Werkstatt“**. Die Leiste klappt direkt unter dem Banner auf und schwebt nicht über der Seite. Damit lassen sich Design-Varianten (dunkles Farbschema, Schrift, Startbereich, Trenner, Ecken, Schatten, Fotos, Körnung, Sticker) und **einzelne Farben** (Farbwähler mit Kontrast-Anzeige) live auf allen Seiten ausprobieren. Die Auswahl gilt nur im eigenen Browser (`localStorage`).
 
-- Dateien: `assets/css/werkstatt.css`, `assets/js/werkstatt.js`, `layouts/_partials/werkstatt-kopf.html`, Schriften in `static/fonts/werkstatt/`.
+- Dateien: `assets/css/werkstatt.css`, `assets/js/werkstatt.js`, `layouts/_partials/werkstatt-kopf.html`, der Knopf in `layouts/_partials/vorschau-banner.html`, Schriften in `static/fonts/werkstatt/`.
 - In der Produktion wird nichts davon geladen (`if not hugo.IsProduction` in `layouts/_partials/head.html`).
+- **Farben dauerhaft übernehmen:** Das geht ohne Code im CMS unter *Design-Farben* (`data/design.yaml`). Der Kopiertext der Werkstatt nennt die Felder. Details: [entscheidungen.md, ADR-15](entscheidungen.md#adr-15-farben-als-daten-datadesignyaml-im-cms-änderbar-mit-kontrast-prüfung-nov-2026).
 - **Eine Variante dauerhaft übernehmen:** Die entsprechenden Tokens aus `werkstatt.css` in `assets/css/main.css` übertragen (der Standard steht dort in `:root`). In `werkstatt.js` den neuen Standard als ersten Wert der Option eintragen. Danach diese Datei und [entscheidungen.md](entscheidungen.md) aktualisieren.
-- **Werkstatt ganz entfernen:** die Zeile mit `werkstatt-kopf.html` in `layouts/_partials/head.html` löschen, dazu die drei Dateien und `static/fonts/werkstatt/`.
+- **Werkstatt ganz entfernen:** die Zeile mit `werkstatt-kopf.html` in `layouts/_partials/head.html` und den Knopf `ws-knopf` in `layouts/_partials/vorschau-banner.html` löschen, dazu die drei Dateien und `static/fonts/werkstatt/`.
 
 ---
+
+## Lade-Logo
+
+Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen …) wächst das animierte Klee-Logo in der Mitte. Sobald die Animation fertig **und** die Seite geladen ist, fliegt es genau auf das Logo im Kopf, der Hintergrund blendet aus.
+
+- **Nicht** bei Klicks innerhalb der Seite, beim Neuladen, bei Zurück/Vor, ohne JavaScript und wenn im Gerät „Bewegung reduzieren“ an ist.
+- **Zeiten** (in `assets/js/site.js`, Funktion `ladeLogo`): Animation sichtbar fertig nach `ANIMATION` = 1140 ms; lädt die Seite länger, pulsiert das fertige Logo leicht; spätestens bei `HOECHSTENS` = 2500 ms ab Seitenaufruf dockt es an. Kommt die SVG-Datei nicht bis `BILD_BIS` = 1200 ms, blendet nur der Hintergrund aus. Tippen, Klicken, Scrollen oder eine Taste überspringen.
+- **Notbremse:** Läuft das Skript nicht zu Ende, blendet eine CSS-Animation in `main.css` den Lader nach knapp 4 s aus.
+- **Dateien:**
+  - `layouts/_partials/lade-logo.html` (Markup, nur wenn `lade_logo: true` in `data/festival.yaml`)
+  - `assets/js/theme.js` (Entscheidung vor dem ersten Zeichnen, Klasse `lade-logo` an `<html>`)
+  - `assets/js/site.js` (Ablauf)
+  - `assets/css/main.css` (Abschnitt „Lade-Logo“, inklusive Ausschnitt des Logos)
+  - `assets/images/marke/logo-animiert.svg` (die Animation)
+- **An/aus:** CMS → Einstellungen → „Lade-Logo beim Ankommen zeigen“.
+- **Testen:** Adresse mit `?lade-logo` öffnen (zeigt es immer), in der Vorschau auch über den Knopf „Lade-Logo zeigen“ in der Design-Werkstatt.
+- **Sicherheitsregeln:** Die SVG-Datei bringt ihr Animations-CSS selbst mit. Für `/images/marke/*` gilt deshalb in `static/_headers` eine eigene CSP (`style-src 'unsafe-inline'`, sonst nichts).
+- **Kosten:** 294 KB (übertragen etwa 73 KB), wird nur geladen, wenn das Lade-Logo wirklich erscheint. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
+
+**Neue Animation einbauen** (z. B. neuer SVGator-Export):
+
+1. Export als SVG (CSS-Animation) speichern, z. B. `LOGO.svg`.
+2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast).
+3. Liegt das Logo auf der Zeichenfläche anders als bisher (bisher x 371–829, y 373–827 von 1200), den Ausschnitt in `main.css` (`.lader-bild img`) anpassen. Ändert sich die sichtbare Dauer, `ANIMATION` in `site.js` anpassen.
+4. Das letzte Bild der Animation muss genau wie `assets/images/marke/logo.png` aussehen, sonst springt es beim Andocken.
+5. `./build.sh`, mit `?lade-logo` ansehen (Handy und Desktop, hell und dunkel).
 
 ## Troubleshooting
 
 | Problem | Ursache / Lösung |
 |---|---|
-| **Build rot** in Cloudflare | Cloudflare → Workers & Pages → fruchtfolge → **Deployments** → fehlgeschlagener Build → **View build log**. Häufige Ursachen: <br>• „Falsche Hugo-Version“ → Build-Variable `HUGO_VERSION` an `.hugo-version` anpassen. <br>• „Datenschutzerklärung ist noch ein ENTWURF“ → nur auf `main`, siehe oben. <br>• „Bild nicht gefunden“ → ein Bild wurde gelöscht/umbenannt, das noch verwendet wird. Pfad im CMS korrigieren. <br>• Hugo-`WARN`/`ERROR` → durch `--panicOnWarning` ist jede Warnung ein Fehler. Meldung lesen, Template oder Inhalt korrigieren. <br>• YAML-Fehler („yaml: line …“) → meist ein Tippfehler in einer Datei, die außerhalb des CMS bearbeitet wurde. |
+| **Build rot** in Cloudflare | Cloudflare → Workers & Pages → fruchtfolge → **Deployments** → fehlgeschlagener Build → **View build log**. Häufige Ursachen: <br>• „Falsche Hugo-Version“ → Build-Variable `HUGO_VERSION` an `.hugo-version` anpassen (in beiden Reitern, Production und Previews Base). <br>• Build läuft für den falschen Branch als Produktion → Production branch muss `main` sein (Settings → Builds → Reiter Production). <br>• „Datenschutzerklärung ist noch ein ENTWURF“ → nur auf `main`, siehe oben. <br>• „Design-Farben … nicht veröffentlichbar“ → eine Farbe in `data/design.yaml` fehlt oder hat zu wenig Kontrast. Die Meldung nennt die Paare. Im CMS unter *Design-Farben* korrigieren (die Vorschau zeigt dieselbe Liste als roten Kasten). <br>• „Bild nicht gefunden“ → ein Bild wurde gelöscht/umbenannt, das noch verwendet wird. Pfad im CMS korrigieren. <br>• Hugo-`WARN`/`ERROR` → durch `--panicOnWarning` ist jede Warnung ein Fehler. Meldung lesen, Template oder Inhalt korrigieren. <br>• YAML-Fehler („yaml: line …“) → meist ein Tippfehler in einer Datei, die außerhalb des CMS bearbeitet wurde. |
+| **Zusätzlicher roter Check „Workers Builds: <name>“** an jedem Commit, der Worker `<name>` existiert aber nicht (Dashboard: „Failed to find Worker“) | Verwaiste Build-Verknüpfung (Trigger) eines gelöschten oder nie fertig angelegten Workers. Sie bremst echte Builds (Free: 1 Build gleichzeitig). Im Dashboard nicht löschbar, nur über die API, mit einem **persönlichen** Token des Logins, der Mitglied im Technik-Konto ist (Berechtigung *Account · Workers CI · Edit*): <br>1. Build-Nummer aus dem Link des roten Checks nehmen und `GET https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/builds/builds/<BUILD_UUID>` abfragen → `trigger.trigger_uuid` und `trigger.external_script_id`. <br>2. **Gegenprobe:** Ein Build von `fruchtfolge` muss eine andere `external_script_id` haben. Sonst nichts löschen! <br>3. Alle Trigger des Geister-Workers: `GET …/builds/workers/<external_script_id>/triggers`. <br>4. Jeden davon löschen: `DELETE …/builds/triggers/<trigger_uuid>`. <br>5. Token wieder löschen. <br>So am 03.12.2026 für den Geister-Worker „website“ gemacht (entstanden bei der ersten Einrichtung). |
 | **Vorschau zeigt alten Stand** | 1. Hart neu laden (`Strg+Umschalt+R`). 2. Stand im Vorschau-Banner ansehen. 3. In Cloudflare unter *Deployments* prüfen, ob der Build für `dev` gelaufen und grün ist. 4. Läuft ein anderer Build gerade? (Free: nur 1 gleichzeitig, Builds warten in der Schlange.) 5. Notfalls im Dashboard **Retry build**. |
 | **CMS-Login schlägt fehl** | • Fenster geht auf und gleich wieder zu bzw. „Not allowed“ → Domain fehlt in `ALLOWED_DOMAINS` des Login-Workers (genau diese drei: `fruchtfolge.live`, `fruchtfolge.technik-7e1.workers.dev`, `dev-fruchtfolge.technik-7e1.workers.dev`). <br>• „redirect_uri mismatch“ → in der GitHub App muss die Callback-URL `https://sveltia-cms-auth.technik-7e1.workers.dev/callback` sein. <br>• „Bad credentials“ → `GITHUB_CLIENT_SECRET` im Login-Worker erneuern (GitHub App → *Generate a new client secret*). <br>• Login klappt, aber Speichern geht nicht → Person hat kein Schreibrecht (Team `redaktion`) oder die GitHub App ist nicht auf dem Repo installiert. <br>• CSP-Fehler in der Browser-Konsole unter `/admin` → `static/_headers` (Abschnitt `/admin/*`) anpassen, wenn sich die Adresse des Login-Workers geändert hat. |
 | **Seite 404** | • Adresse falsch geschrieben? Alte WordPress-Adressen werden über `static/_redirects` umgeleitet. Fehlende Weiterleitung dort ergänzen. <br>• Seite ist ein Entwurf (`draft: true`) → erscheint nur in der Vorschau. <br>• Ganze Domain zeigt Cloudflare-Fehler → Custom Domain am Worker prüfen (Workers & Pages → fruchtfolge → Settings → Domains & Routes). |

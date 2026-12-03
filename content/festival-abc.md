@@ -1,12 +1,13 @@
 ---
-title: "Das Fruchtfolge-ABC"
-description: "Alles Wichtige zum Fruchtfolge Festival von A bis Z: Anreise, Camping, Tickets, Essen, Awareness und mehr."
-layout: abc
-# Text nach der Liste
-schluss: |
+title: Das Fruchtfolge-ABC
+description: 'Alles Wichtige zum Fruchtfolgefestival von A bis Z: Anreise, Camping, Tickets, Essen, Awareness und mehr.'
+in_arbeit: true
+in_arbeit_text: Das Festival-ABC für 2027 kommt bald.
+schluss: |-
   **Und jetzt: Kommt vorbei, macht euch schmutzig, singt mit und mosht den Acker um.**
 
   Mit <3 von euren Fruchtfliegen 🍀
+layout: abc
 ---
 
 Servus, liebe Fruchtfliegen!

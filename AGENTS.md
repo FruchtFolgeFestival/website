@@ -7,7 +7,7 @@ Diese Datei gilt für alle KI-Agents (Claude Code, Codex, Copilot …), die an d
 - **Was:** Webseite des Fruchtfolgefestival Förderfreunde e.V. (kleines Stoner-/Psych-/Punk-Festival in Lindach bei Fürstenfeldbruck). Sprache von Seite, CMS und Doku: **Deutsch**.
 - **Stack:** Hugo (extended, Version in `.hugo-version`) → statische Dateien in `public/` → Cloudflare Workers mit Static Assets (Workers Builds, `wrangler.jsonc`). Redaktion über **Sveltia CMS** unter `/admin` (`static/admin/config.yml`), das direkt auf den Branch `dev` schreibt.
 - **Branches:** `main` = Produktion (<https://fruchtfolge.live>), `dev` = Vorschau (<https://dev-fruchtfolge.technik-7e1.workers.dev>). Veröffentlichen = Pull Request `dev → main` mit Merge-Commit, nur durch Menschen im Team `admins`.
-- **Ausführliche Doku:** `README.md`, `docs/betrieb.md` (Betrieb, Updates, Troubleshooting), `docs/entscheidungen.md` (warum es so ist), `docs/redaktion.md` (Bedienung des CMS).
+- **Ausführliche Doku:** `README.md`, `docs/betrieb.md` (Betrieb, Updates, Troubleshooting), `docs/entscheidungen.md` (warum es so ist), `docs/redaktion.md` (Bedienung des CMS), `docs/cms-aufgaben.md` (offene Inhalts-Aufgaben für die Redaktion, bei Änderungen an Inhalten mitpflegen).
 
 ## Befehle
 
@@ -24,20 +24,22 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 
 | Pfad | Inhalt | Im CMS als |
 |---|---|---|
-| `data/festival.yaml` | aktueller Jahrgang, Startbereich, Tickets, Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
-| `content/festivals/<jahr>.md` | Jahrgang: `jahr`, `art` (festival/vorgeschichte), `status` (geplant/vorbei), `datum_von`, `datum_bis`, `ort`, `untertitel`, `titelbild(_alt)`, `aftermovie`, `lineup[]`, `galerie[]`, `unterstuetzer[]`, Markdown-Text = Einleitung | Festival-Jahrgänge |
+| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets, Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
+| `content/festivals/<jahr>.md` | Jahrgang: `jahr`, `art` (festival/vorgeschichte), `status` (geplant/vorbei), `datum_von`, `datum_bis`, `ort`, `untertitel`, `titelbild(_alt)`, `aftermovie`, `lineup[]`, `galerie[]` (`bild`, `alt`, `credit`, optional `gruppe` = Zwischenüberschrift, z. B. Bandname), `unterstuetzer[]`, Markdown-Text = Einleitung | Festival-Jahrgänge |
 | `lineup[]` | `name`, `art` (act/programmpunkt), `herkunft[]` (ISO-Codes, siehe `data/laender.yaml`), `genre`, `beschreibung`, `bild`, `bild_alt`, `bild_credit`, `links[]` (`typ`, `url`), `tag`, `von`, `bis`, `buehne`. **Eine** Liste für Line-up **und** Timetable. | |
 | `content/festivals/_index.md` | Archiv-Übersicht, erreichbar unter `/archiv/` (`url: /archiv/`) | Seiten → Archiv |
 | `content/news/*.md` | `title`, `date`, `draft`, `bild`, `bild_alt`, `kurztext`, Text. URL = Dateiname. | Neuigkeiten |
+| `data/design.yaml` | Farben `hell`/`dunkel` (je 14 Felder, `#rrggbb`). Zuordnung Feld → CSS-Variable und Kontrast-Paare in `layouts/_partials/farben/liste.html`. Zu wenig Kontrast (< 4,5:1) = roter Kasten in der Vorschau, Abbruch in Produktion. | Design-Farben |
 | `data/abc.yaml` | `eintraege[]`: `begriff`, `text` (Markdown) | Festival-ABC |
 | `data/presse.yaml` | `artikel[]`: `titel`, `medium`, `datum`, `jahrgang`, `link` | Presse |
 | `data/sponsoring.yaml` | `pakete[]` (`name`, `preis`, `symbol`, `kurz`, `leistungen[]`), `pdf`, `pdf_titel`, `mail_betreff` | Sponsoring |
 | `data/laender.yaml` | ISO-Code → Ländername (Codes in Anführungszeichen, wegen `NO`) | (nur im Repo; Liste in `config.yml` synchron halten) |
-| `content/*.md` | normale Seiten (`title`, `description`, optional `layout`) | Seiten / Rechtliches |
+| `content/*.md` | normale Seiten (`title`, `description`, optional `layout`; bei *Seiten* außerdem `in_arbeit` + `in_arbeit_text` = „Seite wird überarbeitet“, ausgewertet in `_partials/abschnitte.html`) | Seiten / Rechtliches |
 | `assets/images/uploads/` | alle Bilder, Pfad in Inhalten `/images/uploads/…` | Medien |
 | `layouts/` | eigenes Theme (Hugo ≥ 0.146-Struktur: `baseof.html`, `home.html`, `page.html`, `_partials/`, `_shortcodes/`, `_markup/`) | |
-| `assets/css/main.css` | Design (Tokens in `:root`, dunkle Variante doppelt: Media-Query + `[data-theme="dark"]`) | |
+| `assets/css/main.css` | Design (Tokens in `:root`, dunkle Variante doppelt: Media-Query + `[data-theme="dark"]`). **Keine Farbwerte**, die kommen aus `data/design.yaml` über die Vorlage `assets/css/farben.css`. | |
 | `assets/css/werkstatt.css`, `assets/js/werkstatt.js` | Design-Werkstatt, **nur** in Nicht-Produktion | |
+| `assets/images/marke/logo-animiert.svg` | Animation für das Lade-Logo (aufbereitet mit `werkzeuge/logo-animiert.py`, Ablauf in `theme.js`/`site.js`, siehe `docs/betrieb.md` → Lade-Logo) | |
 | `static/_headers`, `static/_redirects` | Sicherheits-Header/CSP, 301-Weiterleitungen | |
 | `archiv-alt/` | Originaldaten der alten WordPress-Seite, wird nicht ausgeliefert | |
 
@@ -60,7 +62,7 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 
 - [ ] Änderung liegt auf `dev` oder einem Feature-Branch (nicht `main`), Commit-Message auf Deutsch und aussagekräftig.
 - [ ] `./build.sh` läuft ohne Warnungen; bei Template-Änderungen zusätzlich der Produktions-Build geprüft (ggf. mit vorübergehend `entwurf: false`, **nicht** committen).
-- [ ] Keine externen Ressourcen in `public/` (außer `/admin`): `grep -rhoE '<(script|link|img|iframe)[^>]*>' public --include=*.html --exclude-dir=admin | grep -E '(src|href)=("|)?(https?:)?//' | grep -v canonical` ist leer.
+- [ ] Keine externen Ressourcen in `public/` (außer `/admin`): `grep -rhoE '<(script|link|img|iframe)[^>]*>' public --include=*.html --exclude-dir=admin | grep -E '(src|href)=("|)?(https?:)?//' | grep -vE 'rel=("|)?(canonical|alternate)'` ist leer (canonical und der eigene RSS-Feed sind erlaubt).
 - [ ] Datenstruktur geändert? → `static/admin/config.yml` angepasst und gegen das Sveltia-Schema geprüft.
 - [ ] Seite auf Handy- (390 px) und Desktop-Breite angesehen, hell und dunkel, ohne horizontales Scrollen.
 - [ ] Bilder haben Alt-Text; neue Fotos haben Credit.

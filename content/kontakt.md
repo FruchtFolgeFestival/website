@@ -1,6 +1,6 @@
 ---
 title: "Sag doch mal hallo!"
-description: "So erreichst du das Fruchtfolge Festival: E-Mail, Postanschrift und Anfahrt."
+description: "So erreichst du das Fruchtfolgefestival: E-Mail, Postanschrift und Anfahrt."
 layout: kontakt
 ---
 

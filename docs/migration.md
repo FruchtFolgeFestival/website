@@ -62,25 +62,38 @@ Unveränderte Adressen: `/`, `/sponsoring/`, `/impressum/`.
 
 Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PRÜFEN: …]`** markiert. Suche im Repo: `grep -rn "BITTE" content data`.
 
+**Für die Redaktion** gibt es dieselben Punkte als Schritt-für-Schritt-Liste mit den genauen Stellen im CMS: [cms-aufgaben.md](cms-aufgaben.md).
+
 **Muss vor dem Go-live erledigt sein:**
 
-- [ ] **Datenschutzerklärung** (`content/datenschutz.md`): Platzhalter füllen, vom Vorstand freigeben, dann `entwurf: false`. Vorher geht die Produktion absichtlich nicht live.
+- [x] ~~**Datenschutzerklärung** (`content/datenschutz.md`): Platzhalter füllen, vom Vorstand freigeben, dann `entwurf: false`. Vorher geht die Produktion absichtlich nicht live.~~ (freigegeben am 03.12.2026 von Johannes, 1. Vorstand)
+  - [x] ~~Platzhalter füllen~~ (03.12.2026, mit Johannes): Datenschutzbeauftragte:r gestrichen (keine Pflicht, weit unter 20 Personen), Cloudflare (DPA über Nutzungsbedingungen, Data Privacy Framework + Standardvertragsklauseln), Google Workspace, Aufbewahrungsfristen für Mails, eigener Abschnitt Eventfrog, Festival-App, Redaktionsbereich, Fotos, Anschrift BayLDA.
+  - [x] ~~**Google Workspace:** In der Admin-Konsole bestätigen, dass der „Zusatz zur Verarbeitung von Cloud-Daten“ akzeptiert ist (☰ → *Konto* → *Kontoeinstellungen* → *Rechtliches und Compliance*, nur Super-Admin). Sonst stimmt Abschnitt 5 nicht.~~ (bestätigt 03.12.2026: Zusatz wurde im Mai 2026 vom Super-Admin akzeptiert)
+  - [x] ~~Vorstand liest den Text, setzt „Stand“ auf das Freigabedatum und schaltet `entwurf` aus.~~ (03.12.2026)
 
 **Sollte bald erledigt werden:**
 
-- [ ] **Mitmachen** (`content/mitmachen.md`): Aufgaben für Helfer:innen, was Helfer:innen bekommen, Mitgliedsbeitrag/Aufnahmeantrag, Kurztext für die Startseite.
-- [ ] **Galerie** (`content/galerie.md`): Hinweis, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte.
-- [ ] **Jahrgang 2025** (`content/festivals/2025.md`): Datum der Geburtstagsfeier, wer gespielt hat, Fotograf:in der 9 Fotos (Credits).
-- [ ] **Bildnachweise 2026**: Bei AKaRinde („JacQue Photography“) und Heckspoiler („@nicknofuture“) wurden die Namen **aus den Dateinamen abgeleitet**. Bitte prüfen. Bei den anderen Bandfotos ist kein Credit bekannt.
-- [ ] **Presse** (`data/presse.yaml`): Die Titel der drei Artikel wurden **aus den Link-Adressen abgeleitet** (die alte Seite zeigte nur „Artikel: Merkur“ usw.). Erscheinungsdaten fehlen. Die Zuordnung zum Jahrgang 2026 ist eine Annahme (sie standen auf der Seite von 2026; der Merkur-Artikel könnte von 2025 sein).
-- [ ] **Unterstützer 2026**: Links zu den Unterstützern fehlen. Der Name „VPBy“ steht so im Logo; ausgeschriebener Name bitte ergänzen.
-- [ ] **7 Acts ohne Foto** (Fritz Sauerkraut, Powasser & Moskau78, DNVZ, Dessert Oracle, Orchid Tribe, Räckler, Fromage from Arsch): Fotos, Links und Kurzbeschreibungen fehlen. Sie stehen im Line-up unter „Außerdem dabei“.
-- [ ] **Festival-ABC vor 2027 aktualisieren:** Einige Einträge beziehen sich auf 2026 und müssen für 2027 geprüft werden: *Line-up* (Bands 2026), *Tickets* (Preise, Vorverkaufsende 27.08.2026), *Anreise mit dem Auto* (Baustelle B471), *Anreise mit Bus & Bahn* (S4-Sperrung „an genau dem Wochenende“), *Einlass & Einlasszeiten*, *Awareness* („dieses Jahr“), *Was kostet ein Bier?*
-- [ ] **„Fromage from Arsch“ oder „Fromage vom Arsch“?** Timetable und ABC der alten Seite widersprechen sich. Übernommen wurde „from“ (Timetable).
-- [ ] **Widerspruch AGB ↔ ABC:** AGB § 9 sagt „ausschließlich Barzahlung, keine Kartenzahlung“. Das ABC (B wie Bargeld, K wie Kartenzahlung) sagt „Wir haben jetzt auch Kartenzahlung“. Die AGB wurden **nicht** geändert (Rechtstext). Bitte vom Vorstand klären.
-- [ ] **Widerspruch Über uns ↔ 2025:** Auf „Über uns“ steht „2025 … starteten wir das erste Fruchtfolgefestival in FFB“. Laut Verein war 2025 eine Geburtstagsfeier und 2026 das erste offizielle Festival. Der Text wurde unverändert übernommen. Bitte bei Gelegenheit anpassen.
+- [x] ~~**Mitmachen** (`content/mitmachen.md`): Aufgaben für Helfer:innen, was Helfer:innen bekommen, Mitgliedsbeitrag/Aufnahmeantrag, Kurztext für die Startseite.~~ (03.12.2026: Text nach Johannes' Stichpunkten, Mitgliedsantrag als PDF unter `/dokumente/mitgliedsantrag-fruchtfolgefestival.pdf`, neue Seite `/beitragsordnung/` in der Fußzeile und im CMS unter Rechtliches; Telefonnummer 0156 79824683 im Impressum)
+- [x] ~~**Galerie** (`content/galerie.md`): Hinweis, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte.~~ (03.12.2026: Mail an info@fruchtfolge.live)
+- [x] ~~**Jahrgang 2025** (`content/festivals/2025.md`): Datum der Geburtstagsfeier, wer gespielt hat, Fotograf:in der 9 Fotos (Credits).~~ (03.12.2026: 5./6.9.2025, Line-up und Timetable vom Plakat, alle Fotos Steve Drogemüller)
+- [x] ~~**Bildnachweise 2026**: Pressefotos ohne gesicherten Credit (AKaRinde, Heckspoiler u. a.).~~ (03.12.2026: alle Line-up-Fotos 2026 durch eigene Festivalfotos von Steve Drogemüller bzw. Alex Meine ersetzt, Credits damit geklärt)
+- [x] ~~**Presse** (`data/presse.yaml`): Titel und Erscheinungsdaten fehlen.~~ (03.12.2026: Originaltitel und Daten von Johannes, alle drei Artikel von 2026)
+- [x] ~~**Unterstützer 2026**: Links fehlen, „VPBy“ ausschreiben.~~ (03.12.2026: alle vier verlinkt, „VPBy – Verband für Popkultur in Bayern e.V.“)
+- [x] ~~**7 Acts ohne Foto**: Fotos fehlen.~~ (03.12.2026: Bandfotos aus den Festivalfotos von Steve Drogemüller bzw. Alex Meine, Fromage vom Arsch). Links und Kurzbeschreibungen fehlen weiterhin.
+- [x] ~~**Mad Mother → Stonesquared**~~ (03.12.2026): Mad Mother haben krankheitsbedingt abgesagt, Stonesquared sind eingesprungen (Line-up, Timetable, ABC). Genre, Herkunft und Links von Stonesquared: [BITTE ERGÄNZEN].
+- [x] ~~**Galerie 2026**~~ (03.12.2026): 152 kuratierte Fotos von Steve Drogemüller und Alex Meine, unterteilt nach Festival, Bands und „Von oben“ (neues Feld `gruppe`). Kontaktabzug für den Vorstand zum Durchsehen.
+- [x] ~~**Galerie 2026 nachziehen** (Fotos über 10 MB).~~ (03.12.2026, Johannes: Galerie ist so fertig)
+- [x] ~~**Powasser & Moskau78:** Fotos mit U18-Band okay?~~ (03.12.2026, Johannes: Freigabe über die unterschriebenen Bandverträge)
+- [x] ~~**Timetable 2026 prüfen** (Fromage vom Arsch, Träsh).~~ (03.12.2026, Johannes: Timetable ist korrekt, die Kamerauhr ging falsch)
+- [ ] **Festival-ABC vor 2027 aktualisieren** (frühestens, wenn Kostenkalkulation und Genehmigung 2027 stehen, also in einigen Monaten): Einige Einträge beziehen sich auf 2026: *Line-up*, *Tickets* (Preise, Vorverkaufsende 27.08.2026), *Anreise mit dem Auto* (Baustelle B471), *Anreise mit Bus & Bahn* (S4-Sperrung), *Einlass & Einlasszeiten*, *Awareness* („dieses Jahr“), *Was kostet ein Bier?*
+- [x] ~~**„Fromage from Arsch“ oder „Fromage vom Arsch“?** Timetable und ABC der alten Seite widersprechen sich. Übernommen wurde „from“ (Timetable).~~ (laut Johannes am 17.11.2026: „Fromage vom Arsch“, im Line-up 2026 korrigiert)
+- [x] ~~**Widerspruch AGB ↔ ABC** (Kartenzahlung).~~ (03.12.2026: auf ausdrücklichen Auftrag von Johannes, 1. Vorstand, AGB § 9 auf „bar oder mit Karte“ geändert. Festival-ABC bleibt deaktiviert, bis 2027 durchgeplant ist.)
+- [x] ~~**Über uns ↔ 2025.**~~ (03.12.2026, Johannes: Auf der Webseite gilt 2025 als erstes Festival, Text bleibt so)
+- [ ] **Lizenz Lade-Logo (SVGator):** Lade-Logo am 03.12.2026 auf Wunsch von Johannes **ausgeschaltet** (`lade_logo: false`), bis es mit passendem Tarif ohne Wasserzeichen neu exportiert ist. Siehe [cms-aufgaben.md, Abschnitt D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
+- [x] ~~**AGB § 7 „unwiderruflich“.**~~ (03.12.2026, Auftrag Johannes: Absatz „Recht am eigenen Bild“ neu, mit Widerspruch per Mail und Verweis auf die Datenschutzerklärung)
+- [ ] **Festival-App, Datenschutz (Update 2027):** Die App unter app.fruchtfolge.live verweist auf die Datenschutzerklärung der Webseite, die beschreibt die App aber nicht. Mit dem nächsten App-Update entweder eine eigene Datenschutzerklärung in der App oder einen eigenen Abschnitt hier ergänzen (welche Daten die App verarbeitet, z. B. Konten, Bestellungen).
 - [ ] **Jahrgang 2027**: Line-up, Tickets, Titelbild, Untertitel. Die Startseite zeigt bis dahin den Termin (3./4.9.2027) und den Rückblick auf 2026.
-- [ ] **Startbereich der Startseite**: Hintergrundfoto ist ein Foto der Geburtstagsfeier 2025; bei Bedarf austauschen (*Einstellungen → Startbereich*).
+- [x] ~~**Startbereich der Startseite**: Hintergrundfoto der Geburtstagsfeier 2025 austauschen.~~ (03.12.2026: feierndes Publikum bei Nacht 2026, Foto Alex Meine; im CMS unter *Einstellungen → Startbereich* jederzeit änderbar)
 
 ## Abschaltplan für Bluehost
 

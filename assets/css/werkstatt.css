@@ -56,10 +56,10 @@
 :root[data-w-corners="bogen"] .seed ul { text-align: left; }
 
 /* ---------- Schatten (Standard: Regenbogen-Stapel) ---------- */
-:root[data-w-shadow="flach"] { --shadow: none; }
-:root[data-w-shadow="versatz"] { --shadow: 6px 6px 0 var(--line); }
+:root[data-w-shadow="flach"] { --shadow: none; --shadow-reach: 0px; }
+:root[data-w-shadow="versatz"] { --shadow: 6px 6px 0 var(--line); --shadow-reach: 6px; }
 :root[data-w-shadow="versatz"] .hero .btn-primary { box-shadow: 5px 5px 0 var(--pop); }
-:root[data-w-shadow="neon"] { --shadow: 0 0 0 3px var(--accent), 0 0 28px 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+:root[data-w-shadow="neon"] { --shadow: 0 0 0 3px var(--accent), 0 0 28px 2px color-mix(in srgb, var(--accent) 55%, transparent); --shadow-reach: 14px; }
 
 /* ---------- Details ---------- */
 :root[data-w-grain="aus"] .page::after { display: none; }
@@ -130,17 +130,21 @@
 /* =====================================================================
    Die Werkstatt-Leiste selbst (feste Farben, unabhängig vom Design)
    ===================================================================== */
-.ws-start {
-  position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 200;
-  font: 700 15px/1.2 "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #14110e; background: #7cff3a;
-  border: 2px solid #14110e; border-radius: 999px; padding: 11px 16px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35);
+/* Knopf im Vorschau-Banner (layouts/_partials/vorschau-banner.html) */
+.ws-knopf {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font: 700 13px/1.2 "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #14110e; background: #7cff3a;
+  border: 0; border-radius: 999px; padding: 7px 12px;
 }
-.ws-start:focus-visible, .ws-panel :focus-visible { outline: 3px solid #7cff3a; outline-offset: 2px; }
+.ws-knopf svg { width: 15px; height: 15px; }
+.ws-knopf[aria-expanded="true"] { background: #efe6d4; }
+.ws-knopf:focus-visible, .ws-panel :focus-visible { outline: 3px solid #7cff3a; outline-offset: 2px; }
+/* Leiste klappt direkt unter dem Banner auf (das Banner ist sticky, die Leiste wandert mit) */
 .ws-panel {
-  position: fixed; z-index: 210; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px));
-  width: min(380px, calc(100vw - 28px)); max-height: min(80vh, 760px); overflow: auto; overscroll-behavior: contain;
+  position: absolute; z-index: 1; top: calc(100% + 10px); right: 0;
+  width: min(380px, calc(100vw - 16px)); max-height: min(75vh, 720px); overflow: auto; overscroll-behavior: contain;
   background: #1e1914; color: #efe6d4; border: 1px solid #3b3229; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.5);
-  font: 400 14px/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif; color-scheme: dark;
+  font: 400 14px/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif; color-scheme: dark; text-align: left;
 }
 .ws-panel[hidden] { display: none; }
 .ws-head { position: sticky; top: 0; background: #1e1914; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #3b3229; z-index: 1; }
@@ -157,9 +161,23 @@
 .ws-chips input:checked + label { border-color: #7cff3a; box-shadow: inset 0 0 0 1px #7cff3a; background: #2f2a1c; }
 .ws-chips input:focus-visible + label { outline: 2px solid #7cff3a; outline-offset: 2px; }
 .ws-chips .ws-star { color: #7cff3a; font-size: 11px; }
+.ws-legend { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #a99b85; margin: 0 0 6px; font-weight: 700; }
+.ws-farben { display: grid; gap: 8px; }
+.ws-farbliste { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ws-farbe { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 5px 7px; border-radius: 7px; background: #29221b; border: 1px solid #3b3229; cursor: pointer; font-size: 12px; line-height: 1.25; min-width: 0; }
+.ws-farbe input { grid-row: span 2; width: 30px; height: 30px; padding: 0; border: 1px solid #a99b85; border-radius: 6px; background: none; cursor: pointer; }
+.ws-farbe input::-webkit-color-swatch-wrapper { padding: 0; }
+.ws-farbe input::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.ws-farbe input::-moz-color-swatch { border: 0; border-radius: 5px; }
+.ws-farbe span { overflow-wrap: anywhere; }
+.ws-farbe code { font: 11px/1.2 ui-monospace, Menlo, Consolas, monospace; color: #a99b85; }
+.ws-farbe:focus-within { outline: 2px solid #7cff3a; outline-offset: 1px; }
+.ws-kontrast { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12px; }
+.ws-kontrast .ws-gut { color: #7cff3a; }
+.ws-kontrast .ws-schlecht { color: #ffb4a8; }
 .ws-panel textarea { width: 100%; min-height: 110px; resize: vertical; background: #120f0c; color: #efe6d4; border: 1px dashed #3b3229; border-radius: 8px; padding: 8px; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; }
 .ws-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ws-btn { font: 700 13px/1.2 "Atkinson Hyperlegible Next", system-ui, sans-serif; padding: 8px 11px; border-radius: 7px; border: 1px solid #3b3229; background: #29221b; color: #efe6d4; cursor: pointer; }
 .ws-btn.ws-primary { background: #7cff3a; color: #14110e; border-color: #7cff3a; }
 .ws-status { margin: 0; min-height: 1.2em; color: #7cff3a; font-size: 12px; }
-@media print { .ws-start, .ws-panel { display: none !important; } }
+@media print { .ws-knopf, .ws-panel { display: none !important; } }

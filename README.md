@@ -1,4 +1,4 @@
-# Fruchtfolge Festival – Webseite
+# Fruchtfolgefestival – Webseite
 
 Die Webseite des **Fruchtfolgefestival Förderfreunde e.V.**: ein kleines Stoner-, Psych- und Punk-Rock-Festival auf dem Acker in Lindach bei Fürstenfeldbruck.
 
@@ -53,9 +53,9 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 ├── content/            Seiten als Markdown (Startseite, Über uns, Rechtstexte …)
 │   ├── festivals/      ein Jahrgang pro Datei (2025.md, 2026.md, 2027.md)
 │   └── news/           Neuigkeiten
-├── data/               strukturierte Daten (Einstellungen, ABC, Presse, Sponsoring, Ländercodes)
+├── data/               strukturierte Daten (Einstellungen, Design-Farben, ABC, Presse, Sponsoring, Ländercodes)
 ├── assets/
-│   ├── css/            main.css (Design) und werkstatt.css (nur Vorschau)
+│   ├── css/            main.css (Design), farben.css (Farben aus data/design.yaml), werkstatt.css (nur Vorschau)
 │   ├── js/             theme.js, site.js (Menü, Hell/Dunkel, Lightbox), werkstatt.js (nur Vorschau)
 │   └── images/         Logo und alle hochgeladenen Bilder (werden von Hugo verkleinert)
 ├── layouts/            eigenes Hugo-Theme (Templates)
@@ -63,6 +63,7 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 │   └── admin/          Sveltia CMS (index.html, config.yml, sveltia-cms.js)
 ├── archiv-alt/         Originaldaten der alten WordPress-Seite (wird NICHT ausgeliefert)
 ├── docs/               Dokumentation
+├── werkzeuge/          Hilfsskripte (z. B. Lade-Logo aus einem SVGator-Export aufbereiten)
 ├── build.sh            Build-Skript für Cloudflare und lokal
 ├── wrangler.jsonc      Cloudflare-Konfiguration
 ├── hugo.toml           Hugo-Konfiguration und Menüs
@@ -75,6 +76,7 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 | Datei | Für wen | Inhalt |
 |---|---|---|
 | [docs/redaktion.md](docs/redaktion.md) | Redaktion | Anmelden, Inhalte ändern, Vorschau, Veröffentlichen |
+| [docs/cms-aufgaben.md](docs/cms-aufgaben.md) | Redaktion | Was im CMS noch fehlt oder überarbeitet werden muss |
 | [docs/betrieb.md](docs/betrieb.md) | Admins | Konten, Cloudflare-Einstellungen, DNS, Updates, Störungen |
 | [docs/einrichtung.md](docs/einrichtung.md) | Admins | Einmalige Ersteinrichtung als Checkliste |
 | [docs/entscheidungen.md](docs/entscheidungen.md) | alle Technik-Leute | Warum die Technik so ist, wie sie ist |

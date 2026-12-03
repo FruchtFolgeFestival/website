@@ -64,6 +64,8 @@ Links siehst du die **Bereiche**:
 
 **Speichern:** Knopf **„Speichern“** oben rechts oder `Strg + S` (Mac: `⌘ + S`).
 
+**Was gerade noch fehlt**, steht als Aufgabenliste in **[cms-aufgaben.md](cms-aufgaben.md)**.
+
 **Pflichtfelder** sind markiert. Unter vielen Feldern steht ein grauer **Hinweis**, was hineingehört.
 
 `[Screenshot: CMS-Übersicht mit den Bereichen links]`
@@ -72,7 +74,7 @@ Links siehst du die **Bereiche**:
 
 ### Line-up eintragen
 
-1. **Festival-Jahrgänge** → den Jahrgang öffnen (z. B. „Fruchtfolge Festival 2027“).
+1. **Festival-Jahrgänge** → den Jahrgang öffnen (z. B. „Fruchtfolgefestival 2027“).
 2. Runterscrollen zu **„Line-up und Timetable“** → **„Eintrag hinzufügen“**.
 3. Ausfüllen:
    - **Name** (Pflicht)
@@ -92,7 +94,9 @@ Links siehst du die **Bereiche**:
   - **Ticket-Status** auf „Jetzt erhältlich“ stellen
   - **Ticket-Link** eintragen (z. B. von Eventfrog, beginnt mit `https://`)
   - Dann erscheint auf der Startseite der Knopf **„Tickets kaufen“**.
-- **Text oben auf der Startseite:** **Einstellungen** → **Startbereich der Startseite** (Überschrift, Text, Hintergrundfoto).
+- **Text oben auf der Startseite:** **Einstellungen** → **Startbereich der Startseite** (Überzeile, Überschrift, Text, Hintergrundfoto).
+  - Die **Überzeile** ist die kleine farbige Zeile über der Überschrift (z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“). Text ändern oder das Feld leeren, dann gibt es keine Zeile.
+- **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. In der Vorschau zeigt der Knopf **„Lade-Logo zeigen“** in der Design-Werkstatt es jederzeit noch einmal.
 
 ### Eintrag im Festival-ABC hinzufügen oder ändern
 
@@ -118,14 +122,14 @@ Die Galerie sammelt automatisch die Fotos aller Jahrgänge.
 2. Foto hochladen, **Bildbeschreibung** und **Foto von** ausfüllen (beides Pflicht).
 3. **Speichern.** Die Fotos erscheinen auf der Jahrgangsseite und unter **Galerie**.
 
+**Viele Fotos?** Trag bei jedem Foto unter **Gruppe** ein, wozu es gehört, z. B. den Bandnamen oder „Festival“. Fotos mit derselben Gruppe stehen dann zusammen unter einer Zwischenüberschrift, in der Reihenfolge, in der die erste Gruppe in der Liste auftaucht. Fotos ohne Gruppe landen am Ende unter „Weitere Fotos“. Auf der Startseite wird nicht unterteilt.
+
 ### Eine Neuigkeit schreiben
 
 1. **Neuigkeiten** → **„Neu“**.
 2. **Titel**, **Datum**, **Teaserbild** mit **Bildbeschreibung**, **Kurztext** (1–2 Sätze für die Übersicht) und **Text**.
 3. **Entwurf:** Steht der Schalter auf **an**, erscheint der Beitrag **nur in der Vorschau**. Zum Veröffentlichen ausschalten.
 4. **Speichern.** Die Startseite zeigt immer die drei neuesten Beiträge.
-
-> Es gibt einen Beispielbeitrag „So sieht ein News-Beitrag aus“. Er steht auf Entwurf und erscheint nie auf der echten Seite. Du kannst ihn als Vorlage nehmen oder löschen.
 
 ### Eine Seite ändern (z. B. Über uns, Mitmachen)
 
@@ -136,6 +140,31 @@ Die Galerie sammelt automatisch die Fotos aller Jahrgänge.
 > Auf der Seite **Mitmachen** stehen noch Platzhalter wie `[BITTE ERGÄNZEN: …]`. Ersetz sie durch echte Infos. Die Überschriften „Helfer:in werden“ und „Mitglied werden“ bitte nicht umbenennen, die Startseite verlinkt darauf.
 
 **Rechtliches** (Impressum, AGB, Satzung, Datenschutz) bitte **nur nach Absprache mit dem Vorstand** ändern.
+
+### Eine Seite vorübergehend ausblenden („Seite wird überarbeitet“)
+
+Beispiel: Das Festival-ABC soll für 2027 überarbeitet werden, aber die alten Infos sollen solange nicht online stehen.
+
+1. **Seiten** → Seite öffnen (z. B. **Festival-ABC**).
+2. Schalter **„Seite wird überarbeitet“** anmachen.
+3. Optional ein kurzer **„Hinweis während der Überarbeitung“**, z. B. „Das Festival-ABC für 2027 kommt bald.“ Leer lassen ergibt „Diese Seite wird gerade überarbeitet. Schau bald wieder vorbei!“.
+4. **Speichern** und einem Admin Bescheid geben (damit es auch auf der echten Seite ankommt).
+
+Was dann passiert:
+
+- **Echte Seite:** Die Adresse bleibt erreichbar und im Menü. Statt des Inhalts steht nur der kurze Hinweis und ein Knopf „Zur Startseite“.
+- **Vorschau:** Zeigt den **vollen** Inhalt, darüber einen grünen Hinweis „Wird überarbeitet“. So könnt ihr in Ruhe weiterarbeiten.
+- **Fertig?** Schalter wieder **aus**, speichern, einem Admin Bescheid geben.
+
+Den Schalter gibt es bei: Über uns, Kontakt, Mitmachen, Festival-ABC, Sponsoring, Galerie und Archiv. Nicht bei der Startseite und nicht bei den Rechtstexten.
+
+### Farben der Seite ändern
+
+1. **Ausprobieren** in der Vorschau: Knopf **Design-Werkstatt** im gestreiften Banner → Abschnitt **Farben**. Jede Farbe hat einen Farbwähler. Darunter steht, ob der **Kontrast** reicht (✓) oder nicht (✗). Bearbeitet wird immer das gerade sichtbare Schema; für das andere oben auf **Hell** bzw. **Dunkel** stellen.
+2. Wenn es passt: **„Auswahl kopieren“**. Im kopierten Text steht unter „Farben Hell“ bzw. „Farben Dunkel“, welche Farbe welchen Wert bekommt.
+3. **Übernehmen** im CMS: **Design-Farben** → **Farben** → bei **Hell** oder **Dunkel** die Werte eintragen (Feld anklicken, Farbe wählen oder den Wert wie `#a3286b` eintippen). **Speichern.**
+
+> **Kontrast:** Text muss sich deutlich vom Hintergrund abheben (mindestens 4,5 : 1), damit alle ihn lesen können. Ist das nicht so, zeigt die Vorschau oben einen **roten Kasten** mit den betroffenen Farben, und die echte Seite lässt sich **nicht veröffentlichen**, bis es korrigiert ist.
 
 ### Presseartikel eintragen
 
@@ -148,15 +177,15 @@ Die Galerie sammelt automatisch die Fotos aller Jahrgänge.
 Beispiel: Das Festival 2027 ist vorbei, jetzt kommt 2028.
 
 1. **Neuen Jahrgang anlegen:** **Festival-Jahrgänge** → **„Neu“**.
-   - **Titel**: `Fruchtfolge Festival 2028`
+   - **Titel**: `Fruchtfolgefestival 2028`
    - **Jahr**: `2028` (wird auch der Dateiname)
    - **Art**: Festival
    - **Status**: **Geplant**
    - **Erster Tag** / **Letzter Tag**, sobald bekannt
    - Line-up, Fotos und Unterstützer bleiben erst einmal leer. Die Seite zeigt dann „Das Line-up wird bald bekanntgegeben“.
    - **Speichern.**
-2. **Als aktuell setzen:** **Einstellungen** → **Allgemeine Einstellungen** → **Aktueller Jahrgang** → `Fruchtfolge Festival 2028` wählen. **Speichern.**
-3. **Alten Jahrgang abschließen:** **Festival-Jahrgänge** → `Fruchtfolge Festival 2027` → **Status** auf **Vorbei** stellen. Jetzt gerne Aftermovie-Link, Fotos und Presse ergänzen. **Speichern.** Der Jahrgang erscheint im **Archiv**.
+2. **Als aktuell setzen:** **Einstellungen** → **Allgemeine Einstellungen** → **Aktueller Jahrgang** → `Fruchtfolgefestival 2028` wählen. **Speichern.**
+3. **Alten Jahrgang abschließen:** **Festival-Jahrgänge** → `Fruchtfolgefestival 2027` → **Status** auf **Vorbei** stellen. Jetzt gerne Aftermovie-Link, Fotos und Presse ergänzen. **Speichern.** Der Jahrgang erscheint im **Archiv**.
 4. **Startseite anpassen:** **Einstellungen** → **Startbereich**: Überschrift und Text für die neue Saison, ggf. neues Hintergrundfoto. **Tickets**: Status auf „Bald erhältlich“.
 5. **Festival-ABC prüfen:** Stimmen Preise, Einlasszeiten, Anreise-Hinweise (Baustellen!) und das Line-up noch?
 6. In der **Vorschau** prüfen und einem Admin Bescheid geben.
@@ -169,7 +198,7 @@ Beispiel: Das Festival 2027 ist vorbei, jetzt kommt 2028.
 - Nach dem Speichern dauert es **etwa 1–3 Minuten**, bis die Änderung dort zu sehen ist. Lade die Seite dann neu (bei Bedarf mit `Strg + Umschalt + R` bzw. `⌘ + Umschalt + R`).
 - Oben steht ein gestreiftes Banner **„Vorschau – nicht die echte Seite“** mit **Stand** (Datum und Uhrzeit des letzten Builds). Steht dort eine ältere Uhrzeit als dein Speichern, ist die Vorschau noch nicht fertig. Kurz warten.
 - Die Vorschau zeigt auch **Entwürfe** (z. B. News mit „Entwurf an“). Die echte Seite zeigt sie nicht.
-- Unten rechts gibt es die **Design-Werkstatt**: Dort kannst du Farben, Schriften und Formen ausprobieren. Das betrifft nur deinen Browser und ändert nichts an der echten Seite. Wenn ihr euch auf etwas einigt: **„Auswahl kopieren“** und an einen Admin schicken.
+- Im gestreiften Banner oben gibt es den Knopf **Design-Werkstatt**: Dort kannst du Farben (mit Kontrast-Prüfung), Schriften und Formen ausprobieren. Das betrifft nur deinen Browser und ändert nichts an der echten Seite. Wenn ihr euch auf etwas einigt: **„Auswahl kopieren“** und an einen Admin schicken.
 - Die Vorschau ist öffentlich erreichbar, wird aber nicht von Suchmaschinen erfasst. Bitte nicht als Link teilen.
 
 ## 6. Veröffentlichen
@@ -208,6 +237,7 @@ Veröffentlichen heißt: Ein **Pull Request** von `dev` nach `main` wird **gemer
 | Ich habe etwas Falsches **gespeichert** | Einfach korrigieren und erneut speichern. Alles ist versioniert: Jeder alte Stand bleibt bei GitHub erhalten. Ein Admin kann ältere Stände zurückholen. |
 | Ich habe etwas **gelöscht** | Einem Admin Bescheid geben. Gelöschtes lässt sich über die Versionsgeschichte wiederherstellen. |
 | Die **Vorschau** zeigt meine Änderung nach 5 Minuten noch nicht | Seite hart neu laden (`Strg + Umschalt + R`). Steht im Banner immer noch ein alter Stand, ist der Build wohl fehlgeschlagen. Einem Admin Bescheid geben. |
+| In der Vorschau steht oben ein **roter Kasten „Design-Farben“** | Eine Farbe hat zu wenig Kontrast oder fehlt. Im Kasten steht, welche. Im CMS unter **Design-Farben** korrigieren (in der Design-Werkstatt kannst du vorher ausprobieren, welche Farbe passt). |
 | In der Vorschau steht ein **rotes Feld „Bild fehlt“** | Ein Bild wurde gelöscht oder umbenannt, ist aber noch irgendwo eingetragen. Das Bild im betreffenden Feld neu auswählen. |
 | Ich komme **nicht ins CMS** | Prüfen, ob du die Einladung in die GitHub-Organisation angenommen hast. Sonst einem Admin Bescheid geben. |
 | Ich bin **unsicher** | Lieber fragen: technik@fruchtfolge.live |

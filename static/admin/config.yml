@@ -77,11 +77,13 @@ collections:
             search_fields: [title, jahr]
             display_fields: [title]
             hint: "Dieser Jahrgang erscheint auf der Startseite (Termin, Line-up, Unterstützer). Für ein neues Jahr zuerst unter „Festival-Jahrgänge“ anlegen."
+          - { name: lade_logo, label: "Lade-Logo beim Ankommen zeigen", widget: boolean, default: true, required: false, hint: "Das Klee-Logo wächst beim ersten Aufruf in der Mitte und fliegt dann nach oben links. Nicht bei Klicks innerhalb der Seite und nicht, wenn im Gerät „Bewegung reduzieren“ an ist." }
           - name: startseite
             label: "Startbereich der Startseite"
             widget: object
             collapsed: false
             fields:
+              - { name: ueberzeile, label: Überzeile, widget: string, required: false, hint: "Kleine Zeile über der Überschrift, z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“. Leer lassen = keine Zeile." }
               - { name: ueberschrift, label: Überschrift, widget: string, hint: "Große Überschrift ganz oben, z. B. „Nach dem Festival ist vor dem Festival“." }
               - { name: text, label: Text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [], required: false, hint: "Ein bis zwei Sätze unter der Überschrift. **Fett** für das Datum." }
               - { name: titelbild, label: Hintergrundfoto, widget: image, required: false, hint: "Querformat. Wird automatisch eingefärbt. Nur Fotos, auf denen erkennbare Personen einverstanden sind." }
@@ -126,6 +128,39 @@ collections:
           - { name: beschreibung, label: Beschreibung für Suchmaschinen, widget: text, hint: "Etwa 150 Zeichen. Erscheint z. B. bei Google unter dem Titel." }
 
   # ---------------------------------------------------------------------------
+  - name: design
+    label: "Design-Farben"
+    description: "Farben der Webseite für Hell und Dunkel. Vorher in der Vorschau mit der Design-Werkstatt (Abschnitt Farben) ausprobieren. Text braucht genug Kontrast (mindestens 4,5:1). Sonst erscheint in der Vorschau ein roter Kasten, und die echte Seite lässt sich nicht veröffentlichen."
+    icon: palette
+    files:
+      - name: farben
+        label: "Farben"
+        file: data/design.yaml
+        fields:
+          - name: hell
+            label: "Hell (Klee & Acker)"
+            widget: object
+            fields: &farbfelder
+              - { name: hintergrund, label: "Hintergrund", widget: color, allowInput: true }
+              - { name: hintergrund_2, label: "Hintergrund 2", widget: color, allowInput: true, hint: "Jeder zweite Abschnitt, damit sich Abschnitte abheben." }
+              - { name: karten, label: "Karten und Kästen", widget: color, allowInput: true }
+              - { name: text, label: "Text und Linien", widget: color, allowInput: true }
+              - { name: text_leise, label: "Leiser Text", widget: color, allowInput: true, hint: "Untertitel, Bildnachweise, Genres." }
+              - { name: akzent, label: "Akzent", widget: color, allowInput: true, hint: "Knöpfe, Daten, Jahreszahlen, Preise, Buchstaben im ABC." }
+              - { name: text_auf_akzent, label: "Text auf Akzent", widget: color, allowInput: true, hint: "Schrift auf Knöpfen in der Akzentfarbe." }
+              - { name: zweitfarbe, label: "Zweitfarbe", widget: color, allowInput: true, hint: "Zweite Stufe des Regenbogen-Schattens, Symbole bei den Sponsoring-Paketen." }
+              - { name: drittfarbe, label: "Drittfarbe", widget: color, allowInput: true, hint: "Dritte Stufe des Regenbogen-Schattens." }
+              - { name: kopf_fuss, label: "Kopf und Fuß", widget: color, allowInput: true, hint: "Kopfzeile, Seitenkopf, Fußzeile." }
+              - { name: text_auf_kopf_fuss, label: "Text auf Kopf und Fuß", widget: color, allowInput: true }
+              - { name: text_leise_auf_kopf_fuss, label: "Leiser Text auf Kopf und Fuß", widget: color, allowInput: true }
+              - { name: leuchtfarbe, label: "Leuchtfarbe", widget: color, allowInput: true, hint: "Hervorhebungen auf dunklem Grund, Fokus-Rahmen für Tastatur-Nutzer:innen." }
+              - { name: text_auf_leuchtfarbe, label: "Text auf Leuchtfarbe", widget: color, allowInput: true }
+          - name: dunkel
+            label: "Dunkel (Zwielicht)"
+            widget: object
+            fields: *farbfelder
+
+  # ---------------------------------------------------------------------------
   - name: festivals
     label: "Festival-Jahrgänge"
     label_singular: Jahrgang
@@ -141,7 +176,7 @@ collections:
       default: { field: jahr, direction: descending }
     preview_path: /festivals/{{slug}}/
     fields:
-      - { name: title, label: Titel, widget: string, hint: "z. B. „Fruchtfolge Festival 2027“" }
+      - { name: title, label: Titel, widget: string, hint: "z. B. „Fruchtfolgefestival 2027“" }
       - { name: jahr, label: Jahr, widget: number, value_type: int, min: 2020, max: 2100, hint: "Wird auch als Dateiname benutzt (z. B. 2027)." }
       - name: art
         label: "Art"
@@ -160,7 +195,7 @@ collections:
       - { name: datum_von, label: Erster Tag, widget: datetime, type: date, required: false }
       - { name: datum_bis, label: Letzter Tag, widget: datetime, type: date, required: false }
       - { name: ort, label: Ort, widget: string, default: "Lindach bei Fürstenfeldbruck" }
-      - { name: untertitel, label: Untertitel, widget: string, required: false, hint: "Kurze Zeile unter dem Titel, z. B. „Das erste offizielle Fruchtfolge Festival“." }
+      - { name: untertitel, label: Untertitel, widget: string, required: false, hint: "Kurze Zeile unter dem Titel, z. B. „Das erste offizielle Fruchtfolgefestival“." }
       - { name: description, label: Beschreibung für Suchmaschinen, widget: text, required: false, hint: "Etwa 150 Zeichen." }
       - { name: titelbild, label: Titelbild, widget: image, required: false, hint: "Wird im Archiv und beim Teilen in sozialen Netzwerken gezeigt." }
       - { name: titelbild_alt, label: Bildbeschreibung Titelbild, widget: string, required: false }
@@ -258,6 +293,7 @@ collections:
           - { name: bild, label: Foto, widget: image }
           - { name: alt, label: Bildbeschreibung (Alt-Text), widget: string, hint: "Pflicht: Was ist zu sehen? z. B. „Publikum vor der Bühne am Abend“." }
           - { name: credit, label: Foto von, widget: string, hint: "Pflicht: Name der Fotografin / des Fotografen." }
+          - { name: gruppe, label: Gruppe, widget: string, required: false, hint: "Optional: Bandname oder „Festival“. Fotos mit gleicher Gruppe stehen zusammen unter einer Zwischenüberschrift (in der Reihenfolge des ersten Fotos)." }
       - name: unterstuetzer
         label: "Unterstützer"
         label_singular: Unterstützer
@@ -399,6 +435,8 @@ collections:
         fields: &seitenfelder
           - { name: title, label: Titel, widget: string }
           - { name: description, label: Kurzbeschreibung, widget: text, required: false, hint: "Erscheint unter dem Titel und bei Suchmaschinen (ca. 150 Zeichen)." }
+          - &in_arbeit { name: in_arbeit, label: "Seite wird überarbeitet (auf der echten Seite ausblenden)", widget: boolean, default: false, required: false, hint: "An: Besucher:innen sehen statt des Inhalts nur den kurzen Hinweis unten. Die Vorschau zeigt weiter alles. Ausschalten, wenn die Seite fertig ist, und einem Admin Bescheid geben." }
+          - &in_arbeit_text { name: in_arbeit_text, label: "Hinweis während der Überarbeitung", widget: text, required: false, hint: "Optional, z. B. „Das Festival-ABC für 2027 kommt bald.“ Leer = „Diese Seite wird gerade überarbeitet. Schau bald wieder vorbei!“" }
           - { name: body, label: Text, widget: markdown }
       - name: kontakt
         label: "Kontakt (Adresse, E-Mail, Anfahrt: siehe Einstellungen)"
@@ -416,6 +454,8 @@ collections:
           - { name: mitglied_teaser, label: Kurztext Mitgliedschaft (Startseite), widget: text }
           - { name: helfer_betreff, label: Mail-Betreff Helfer:innen, widget: string }
           - { name: mitglied_betreff, label: Mail-Betreff Mitgliedschaft, widget: string }
+          - *in_arbeit
+          - *in_arbeit_text
           - { name: body, label: Text, widget: markdown, hint: "Die Überschriften „Helfer:in werden“ und „Mitglied werden“ bitte nicht umbenennen: Die Startseite verlinkt darauf." }
       - name: festival-abc
         label: "Festival-ABC (Einleitung – Einträge: siehe Festival-ABC)"
@@ -424,6 +464,8 @@ collections:
         fields:
           - { name: title, label: Titel, widget: string }
           - { name: description, label: Kurzbeschreibung, widget: text, required: false }
+          - *in_arbeit
+          - *in_arbeit_text
           - { name: body, label: Einleitung, widget: markdown }
           - { name: schluss, label: Text nach der Liste, widget: markdown, required: false }
       - name: sponsoring-seite
@@ -465,6 +507,11 @@ collections:
         label: "Satzung"
         file: content/satzung.md
         preview_path: /satzung/
+        fields: *rechtsfelder
+      - name: beitragsordnung
+        label: "Beitragsordnung"
+        file: content/beitragsordnung.md
+        preview_path: /beitragsordnung/
         fields: *rechtsfelder
       - name: datenschutz
         label: "Datenschutz"

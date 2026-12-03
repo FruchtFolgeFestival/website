@@ -120,3 +120,49 @@ Stand: 20.11.2026
   - Startbereich **Foto-Duoton**, Trenner **Welle** (die Welle ist die Kante zwischen den Abschnitten), Ecken **„Lavalampe“** (organisch), Schatten **„Regenbogen-Stapel“**, Papier-Körnung, schräger Datums-Sticker.
   - Referenzen: Siebdruck-Gigposter der Desert-Rock-Szene, risografierte Dorffest-Flyer, Saatgut-Tüten (Sponsoring-Stufen Samen → Baum).
 - **Folgen:** Alle Varianten bleiben in der Vorschau über die **Design-Werkstatt** ausprobierbar (nur Vorschau, siehe [betrieb.md](betrieb.md#design-werkstatt-nur-vorschau)).
+
+## ADR-13: Handy-Menü unten, Design-Werkstatt im Vorschau-Banner (Nov. 2026)
+
+- **Kontext:** Auf dem Handy war das Menü oben im Kopf, schlecht mit dem Daumen erreichbar. Der Knopf der Design-Werkstatt schwebte unten rechts über der Seite und hätte sich mit einem Menü-Knopf dort überschnitten.
+- **Entscheidung** (nach Mockup, Nov. 2026):
+  - **Handy (unter 960 px):** Unten rechts steht ein Knopf **„Menü“**. Sobald gescrollt wird, morpht er zu einem **runden Kreis mit Hamburger-Symbol**; ganz oben zeigt er wieder „Menü“. Antippen öffnet das Hauptmenü als **Blatt von unten**, der Knopf wird zum **X**. Schließen auch über den Schleier, Esc oder einen Link. Die Fußzeilen-Links (Impressum, Datenschutz …) stehen klein unter dem Menü.
+  - **Desktop:** unverändert, Menü im Kopf.
+  - **Design-Werkstatt:** Knopf im Vorschau-Banner, Leiste klappt darunter auf (Handy und Desktop).
+- **Umsetzung:** `layouts/_partials/kopf.html` (Knopf und Schleier liegen im `<header>`, weil der Kopf eine eigene Stapel-Ebene bildet), CSS in `assets/css/main.css` (Abschnitt „Handy: Menü-Knopf …“), Verhalten in `assets/js/site.js` (Funktion `menue`).
+- **Barrierefreiheit:** Der Knopf hat immer eine Beschriftung für Screenreader („Menü öffnen/schließen“) und `aria-expanded`, ist mindestens 56 px groß, der Fokus springt ins Menü und bleibt darin, bis es geschlossen wird. Ohne JavaScript steht das Menü normal im Kopf, und es gibt keinen schwebenden Knopf.
+- **Verworfen:** Menü als ganzer Bildschirm (im Mockup ausprobierbar), Menü oben ausklappend (bisherige Lösung).
+
+## ADR-14: Schalter „Seite wird überarbeitet“ statt Entwurf (Nov. 2026)
+
+- **Kontext:** Die Redaktion will Seiten (z. B. das Festival-ABC vor einem neuen Jahrgang) zeitweise ausblenden, in Ruhe überarbeiten und dann wieder zeigen.
+- **Entscheidung:** CMS-Feld `in_arbeit` (Schalter) plus optional `in_arbeit_text` bei den normalen Seiten (Sammlung *Seiten*, außer Startseite). Ausgewertet zentral in `layouts/_partials/abschnitte.html`:
+  - **Produktion:** Statt der Abschnitte steht nur der Hinweis und ein Knopf „Zur Startseite“. Adresse, Menü und Sitemap bleiben.
+  - **Vorschau:** voller Inhalt, darüber ein deutlicher Hinweis.
+- **Verworfen:**
+  - `draft: true`: Die Seite wäre in der Produktion eine 404, Menü und interne Links (z. B. Kontakt → ABC) würden ins Leere zeigen.
+  - Einzelne ABC-Einträge ausblenden: feiner, aber mehr Klicks und leicht zu vergessen. Kann später ergänzt werden.
+- **Nicht für Rechtstexte:** Impressum, Datenschutz usw. müssen immer erreichbar sein.
+
+## ADR-15: Farben als Daten (`data/design.yaml`), im CMS änderbar, mit Kontrast-Prüfung (Nov. 2026)
+
+- **Kontext:** Die Farben sollen ohne Code-Änderung anpassbar sein, in der Design-Werkstatt ausprobierbar und im CMS dauerhaft einstellbar. Gleichzeitig gilt: Kontrast ≥ 4,5 : 1 in beiden Farbschemata (AGENTS.md, Regel 11).
+- **Entscheidung:**
+  - Die 14 Farbwerte je Schema (hell/dunkel) stehen **nur** in `data/design.yaml` (CMS: *Design-Farben*, Farbwähler). `assets/css/farben.css` ist eine Hugo-Vorlage, die daraus CSS-Variablen macht. `head.html` hängt sie vor `main.css` (eine Datei, keine Inline-Styles, CSP bleibt streng). `main.css` enthält keine Farbwerte mehr, nur abgeleitete Tokens (`--line: var(--ink)` usw.).
+  - Zuordnung Feld → CSS-Variable und die Kontrast-Paare stehen an **einer** Stelle: `layouts/_partials/farben/liste.html`. Template, Prüfung und Werkstatt lesen sie von dort.
+  - **Prüfung** (`farben/pruefung.html`, Formel nach WCAG 2 in `farben/kontrast.html`): fehlende/ungültige Farben und zu wenig Kontrast. **Vorschau:** roter Kasten oben auf jeder Seite. **Produktion:** Build bricht mit Liste der Probleme ab (wie bei der Datenschutzerklärung). Der PR-Check „Produktion probebauen“ zeigt das schon vor dem Merge.
+  - **Werkstatt:** Farbwähler für das gerade sichtbare Schema, setzt die Variablen per CSSOM an `<html>` (`style.setProperty`, von der CSP erlaubt), zeigt Kontrast live und schreibt geänderte Werte in den Kopiertext.
+- **Folgen:** Wer eine neue Farbe einführt, ändert `farben/liste.html`, `data/design.yaml` (hell + dunkel) und `static/admin/config.yml` (Anker `&farbfelder`). Die dunklen Werkstatt-Mischungen (Glut, Aubergine) bleiben feste Vorlagen in `werkstatt.css`.
+
+## ADR-16: Lade-Logo beim Ankommen, dockt ans Kopf-Logo an (Nov. 2026)
+
+- **Kontext:** Der Verein hat eine Animation des Klee-Logos (SVGator-Export). Sie soll beim Laden gezeigt werden und danach ins Logo im Kopf übergehen. Gleichzeitig gilt: keine externen Ressourcen, strenge CSP, barrierearm, die Seite soll schnell bleiben.
+- **Entscheidung** (nach Mockup mit Einstellungen, Standardwerte übernommen):
+  - **Nur beim Ankommen von außen**, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück. Entschieden in `theme.js` vor dem ersten Zeichnen über `document.referrer` und den Navigationstyp. **Kein Speichern im Browser**, deshalb keine Änderung der Datenschutzerklärung nötig.
+  - **Tempo „schneller“:** Dauer der Datei 2 s statt 3 s, sichtbar fertig nach etwa 1,14 s.
+  - **Andocken**, wenn Animation fertig **und** Seite geladen ist, **spätestens nach 2,5 s**. Danach lädt die Seite sichtbar weiter. Andocken als FLIP (Transform von der Mitte auf das Rechteck des Kopf-Logos), Hintergrund in der Kopf-Farbe (`--dark`).
+  - **Barrierefreiheit:** bei `prefers-reduced-motion` kein Lade-Logo; `aria-hidden`; jede Eingabe überspringt; ohne JavaScript nichts davon.
+  - **Datei:** eigene SVG als `<img loading="lazy">` (das ausgeblendete Bild wird nicht geladen). Das eingebettete CSS wird beim Aufbereiten ausgepackt (`werkzeuge/logo-animiert.py`), weil die CSP keine `data:`-Stylesheets erlaubt; für `/images/marke/*` gilt eine eigene CSP mit `style-src 'unsafe-inline'`.
+  - **Abschaltbar** im CMS (Einstellungen → Lade-Logo).
+- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch. Die Lizenzfrage (SVGator-Wasserzeichen ausgeblendet) ist offen, siehe [cms-aufgaben.md, D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
+- **Verworfen:** Lade-Logo bei jedem Seitenwechsel (zu oft, kostet jedes Mal Zeit); „Sitzung merken“ per `sessionStorage` (wäre zusätzliche Speicherung).
+

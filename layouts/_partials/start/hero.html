@@ -15,8 +15,8 @@
   {{- end }}
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <p class="eyebrow">Fruchtfolge Festival{{ with $f }}{{ with .Params.ort }} · {{ . }}{{ end }}{{ end }}</p>
-      <h1 id="hero-titel">{{ $s.ueberschrift | default "Fruchtfolge Festival" }}</h1>
+      {{- with $s.ueberzeile }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1 id="hero-titel">{{ $s.ueberschrift | default "Fruchtfolgefestival" }}</h1>
       {{- with $s.text }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
       <div class="cta">
         {{- $t := $d.tickets }}
@@ -38,7 +38,7 @@
     <div class="hero-art">
       {{- if not hugo.IsProduction }}
       {{- with resources.Get "images/marke/logo.png" }}{{ with .Process "resize 760x webp q85" }}
-      <img class="hero-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Logo des Fruchtfolge Festivals: Rotklee mit den Buchstaben FFF und Wurzeln">
+      <img class="hero-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Logo des Fruchtfolgefestivals: Rotklee mit den Buchstaben FFF und Wurzeln">
       {{- end }}{{ end }}
       {{- end }}
       <p class="sticker"><span>{{ partial "datum.html" (dict "von" .Params.datum_von "bis" .Params.datum_bis "kurz" true) | replaceRE `\d{4}$` "" }}</span><span class="jahr">{{ .Params.jahr }}</span></p>
