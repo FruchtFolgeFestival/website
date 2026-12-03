@@ -2,7 +2,7 @@
 title: "Allgemeine Geschäftsbedingungen (AGB)"
 description: "Allgemeine Geschäftsbedingungen für den Erwerb von Tickets und den Besuch des Fruchtfolgefestivals."
 ---
-<!-- Rechtstext: Inhalt 1:1 von der alten Webseite übernommen (Stand Dezember 2025), nur die Formatierung wurde angepasst.
+<!-- Rechtstext: Inhalt 1:1 von der alten Webseite übernommen (Stand Dezember 2025), nur die Formatierung wurde angepasst. 03.12.2026: § 9 auf Bar- und Kartenzahlung geändert (Auftrag 1. Vorstand).
      Inhaltliche Änderungen bitte nur nach Abstimmung mit dem Vorstand. -->
 
 **Allgemeine Geschäftsbedingungen (AGB) – Fruchtfolgefestival**
@@ -12,7 +12,7 @@ Fruchtfolgefestival Förderfreunde e.V.
 
 Lindach 4\
 82256 Fürstenfeldbruck\
-Stand: Dezember 2025
+Stand: Dezember 2026
 
 ## § 1 Geltungsbereich & Hausrecht
 
@@ -91,7 +91,7 @@ Sollte jedoch durch Witterungsumstände (z. B. schweres Unwetter, Sturm, Hagel) 
 ## § 9 Zahlungsmodalitäten
 
 Auf dem gesamten Veranstaltungsgelände (Eintrittskasse, Getränkestände,\
-Merchandising) wird ausschließlich Barzahlung akzeptiert. Es gibt keine Möglichkeit zur Kartenzahlung oder Bargeldabhebung auf dem Gelände.
+Merchandising) kann bar oder mit Karte bezahlt werden. Es gibt keine Möglichkeit zur Bargeldabhebung auf dem Gelände.
 
 ## § 10 Schlussbestimmungen
 
