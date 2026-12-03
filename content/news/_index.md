@@ -1,6 +1,6 @@
 ---
 title: "Neuigkeiten"
-description: "Neuigkeiten vom Fruchtfolge Festival."
+description: "Neuigkeiten vom Fruchtfolgefestival."
 # Nur die News haben einen RSS-Feed (/news/index.xml).
 outputs: ["html", "rss"]
 ---

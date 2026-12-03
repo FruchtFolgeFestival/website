@@ -1,6 +1,6 @@
 ---
 title: "Galerie"
-description: "Fotos vom Fruchtfolge Festival, nach Jahren sortiert."
+description: "Fotos vom Fruchtfolgefestival, nach Jahren sortiert."
 layout: galerie
 ---
 

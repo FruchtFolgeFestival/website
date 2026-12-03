@@ -1,7 +1,7 @@
 ---
 title: "Datenschutzerklärung"
 linkTitle: "Datenschutz"
-description: "Wie das Fruchtfolge Festival mit personenbezogenen Daten umgeht."
+description: "Wie das Fruchtfolgefestival mit personenbezogenen Daten umgeht."
 rechtstext: true
 # ENTWURF-Schalter: Solange hier "true" steht, bricht der Produktions-Build ab
 # (die Seite geht also nicht live). In der Vorschau erscheint ein deutlicher Hinweis.

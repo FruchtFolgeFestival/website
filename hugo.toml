@@ -8,7 +8,7 @@
 #   Vorschau (alle anderen Branches): "/"
 
 baseURL = "https://fruchtfolge.live/"
-title = "Fruchtfolge Festival"
+title = "Fruchtfolgefestival"
 # "locale" ersetzt seit Hugo 0.158 das veraltete "languageCode" (siehe docs/entscheidungen.md).
 locale = "de-DE"
 defaultContentLanguage = "de"

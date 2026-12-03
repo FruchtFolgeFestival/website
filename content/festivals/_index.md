@@ -1,6 +1,6 @@
 ---
 title: "Archiv"
-description: "Alle bisherigen Jahrgänge des Fruchtfolge Festivals mit Line-up, Fotos und Presse."
+description: "Alle bisherigen Jahrgänge des Fruchtfolgefestivals mit Line-up, Fotos und Presse."
 # Die Übersicht der Jahrgänge ist unter /archiv/ erreichbar.
 url: /archiv/
 ---

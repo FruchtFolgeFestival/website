@@ -1,6 +1,6 @@
 ---
 title: Das Fruchtfolge-ABC
-description: 'Alles Wichtige zum Fruchtfolge Festival von A bis Z: Anreise, Camping, Tickets, Essen, Awareness und mehr.'
+description: 'Alles Wichtige zum Fruchtfolgefestival von A bis Z: Anreise, Camping, Tickets, Essen, Awareness und mehr.'
 in_arbeit: true
 in_arbeit_text: Das Festival-ABC für 2027 kommt bald.
 schluss: |-

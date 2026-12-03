@@ -1,4 +1,4 @@
-// Fruchtfolge Festival – kleine Helfer ohne externe Bibliotheken:
+// Fruchtfolgefestival – kleine Helfer ohne externe Bibliotheken:
 // 1. Hell/Dunkel-Knopf  2. Mobiles Menü  3. Lightbox für Galerien  4. Lade-Logo
 (function () {
   var html = document.documentElement;
