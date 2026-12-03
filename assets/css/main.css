@@ -180,9 +180,11 @@ html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s
 .top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand img { flex: none; width: 44px; height: auto; aspect-ratio: 1; }
-.brand span { font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case); font-size: calc(var(--d-scale) * 1.45rem); line-height: .9; letter-spacing: var(--d-track); }
+.brand span { font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case); font-size: calc(var(--d-scale) * 1.45rem); line-height: .9; letter-spacing: var(--d-track); white-space: nowrap; }
 .spacer { flex: 1; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+/* Schmaler Desktop: Schriftzug „Fruchtfolgefestival“ ist einzeilig, Menü rückt enger, damit es in eine Zeile passt */
+@media (min-width: 960px) and (max-width: 1099px) { .nav ul { column-gap: 12px; } }
 .nav a { text-decoration: none; font-weight: 700; font-size: .95rem; padding-block: 4px; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"], .nav a.aktiv { border-bottom-color: var(--pop); }
 .icon-btn { font: inherit; font-weight: 700; background: transparent; color: inherit; border: 2px solid currentColor; border-radius: var(--r-btn); cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; flex: none; }
