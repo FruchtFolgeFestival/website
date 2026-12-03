@@ -70,8 +70,8 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### B2. Unterstützer 2026
 **CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Unterstützer
 
-- [ ] **Links** zu den vier Unterstützern eintragen (Webseiten).
-- [ ] Bei **„VPBy“** den ausgeschriebenen Namen ergänzen.
+- [x] ~~**Links** zu den vier Unterstützern eintragen (Webseiten).~~ (erledigt 03.12.2026)
+- [x] ~~Bei **„VPBy“** den ausgeschriebenen Namen ergänzen.~~ (erledigt 03.12.2026)
 
 ### B3. Presse
 **CMS:** Presse → **Presseberichte**
