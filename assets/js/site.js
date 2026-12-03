@@ -105,8 +105,8 @@
       var vorschau = a.querySelector('img');
       img.src = a.getAttribute('href');
       img.alt = vorschau ? vorschau.alt : '';
+      // Bildbeschreibung nur als Alt-Text für Screenreader, nicht sichtbar (Wunsch des Vorstands)
       var teile = [];
-      if (img.alt) teile.push(img.alt);
       if (a.dataset.credit) teile.push(a.dataset.credit);
       teile.push((pos + 1) + ' / ' + gruppe.length);
       cap.textContent = teile.join(' · ');
