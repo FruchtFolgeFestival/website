@@ -53,8 +53,8 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### A5. Bildnachweise 2026 prüfen
 **CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Line-up und Timetable
 
-- [ ] **AKaRinde** → „Foto von“: steht „JacQue Photography (laut Dateiname, bitte prüfen)“. Prüfen und den Klammerzusatz löschen.
-- [ ] **Heckspoiler** → „Foto von“: steht „@nicknofuture (laut Dateiname, bitte prüfen)“. Prüfen und den Klammerzusatz löschen.
+- [x] ~~**AKaRinde** → „Foto von“: steht „JacQue Photography (laut Dateiname, bitte prüfen)“. Prüfen und den Klammerzusatz löschen.~~ (03.12.2026: durch Festivalfoto von Steve Drogemüller ersetzt)
+- [x] ~~**Heckspoiler** → „Foto von“: steht „@nicknofuture (laut Dateiname, bitte prüfen)“. Prüfen und den Klammerzusatz löschen.~~ (03.12.2026: durch Festivalfoto von Steve Drogemüller ersetzt)
 
 ---
 
