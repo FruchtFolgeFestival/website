@@ -67,11 +67,14 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 **Muss vor dem Go-live erledigt sein:**
 
 - [ ] **Datenschutzerklärung** (`content/datenschutz.md`): Platzhalter füllen, vom Vorstand freigeben, dann `entwurf: false`. Vorher geht die Produktion absichtlich nicht live.
+  - [x] ~~Platzhalter füllen~~ (03.12.2026, mit Johannes): Datenschutzbeauftragte:r gestrichen (keine Pflicht, weit unter 20 Personen), Cloudflare (DPA über Nutzungsbedingungen, Data Privacy Framework + Standardvertragsklauseln), Google Workspace, Aufbewahrungsfristen für Mails, eigener Abschnitt Eventfrog, Festival-App, Redaktionsbereich, Fotos, Anschrift BayLDA.
+  - [ ] **Google Workspace:** In der Admin-Konsole bestätigen, dass der „Zusatz zur Verarbeitung von Cloud-Daten“ akzeptiert ist (☰ → *Konto* → *Kontoeinstellungen* → *Rechtliches und Compliance*, nur Super-Admin). Sonst stimmt Abschnitt 5 nicht.
+  - [ ] Vorstand liest den Text, setzt „Stand“ auf das Freigabedatum und schaltet `entwurf` aus.
 
 **Sollte bald erledigt werden:**
 
 - [ ] **Mitmachen** (`content/mitmachen.md`): Aufgaben für Helfer:innen, was Helfer:innen bekommen, Mitgliedsbeitrag/Aufnahmeantrag, Kurztext für die Startseite.
-- [ ] **Galerie** (`content/galerie.md`): Hinweis, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte.
+- [x] ~~**Galerie** (`content/galerie.md`): Hinweis, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte.~~ (03.12.2026: Mail an info@fruchtfolge.live)
 - [ ] **Jahrgang 2025** (`content/festivals/2025.md`): Datum der Geburtstagsfeier, wer gespielt hat, Fotograf:in der 9 Fotos (Credits).
 - [ ] **Bildnachweise 2026**: Bei AKaRinde („JacQue Photography“) und Heckspoiler („@nicknofuture“) wurden die Namen **aus den Dateinamen abgeleitet**. Bitte prüfen. Bei den anderen Bandfotos ist kein Credit bekannt.
 - [ ] **Presse** (`data/presse.yaml`): Die Titel der drei Artikel wurden **aus den Link-Adressen abgeleitet** (die alte Seite zeigte nur „Artikel: Merkur“ usw.). Erscheinungsdaten fehlen. Die Zuordnung zum Jahrgang 2026 ist eine Annahme (sie standen auf der Seite von 2026; der Merkur-Artikel könnte von 2025 sein).
@@ -82,6 +85,8 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 - [ ] **Widerspruch AGB ↔ ABC:** AGB § 9 sagt „ausschließlich Barzahlung, keine Kartenzahlung“. Das ABC (B wie Bargeld, K wie Kartenzahlung) sagt „Wir haben jetzt auch Kartenzahlung“. Die AGB wurden **nicht** geändert (Rechtstext). Bitte vom Vorstand klären.
 - [ ] **Widerspruch Über uns ↔ 2025:** Auf „Über uns“ steht „2025 … starteten wir das erste Fruchtfolgefestival in FFB“. Laut Verein war 2025 eine Geburtstagsfeier und 2026 das erste offizielle Festival. Der Text wurde unverändert übernommen. Bitte bei Gelegenheit anpassen.
 - [ ] **Lizenz Lade-Logo (SVGator):** siehe [cms-aufgaben.md, Abschnitt D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
+- [ ] **AGB § 7 „unwiderruflich“ prüfen:** Die AGB sagen, Besucher:innen willigen mit dem Betreten „unwiderruflich“ in Foto- und Filmaufnahmen ein. Eine Einwilligung nach DSGVO ist aber jederzeit widerrufbar (Art. 7 Abs. 3). Die Datenschutzerklärung stützt Fotos deshalb auf berechtigtes Interesse mit Widerspruchsmöglichkeit. Die AGB bei der nächsten Überarbeitung vom Vorstand anpassen lassen.
+- [ ] **Festival-App, Datenschutz (Update 2027):** Die App unter app.fruchtfolge.live verweist auf die Datenschutzerklärung der Webseite, die beschreibt die App aber nicht. Mit dem nächsten App-Update entweder eine eigene Datenschutzerklärung in der App oder einen eigenen Abschnitt hier ergänzen (welche Daten die App verarbeitet, z. B. Konten, Bestellungen).
 - [ ] **Jahrgang 2027**: Line-up, Tickets, Titelbild, Untertitel. Die Startseite zeigt bis dahin den Termin (3./4.9.2027) und den Rückblick auf 2026.
 - [ ] **Startbereich der Startseite**: Hintergrundfoto ist ein Foto der Geburtstagsfeier 2025; bei Bedarf austauschen (*Einstellungen → Startbereich*).
 

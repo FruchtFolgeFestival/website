@@ -22,7 +22,9 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### A1. Datenschutzerklärung freigeben (Vorstand)
 **CMS:** Rechtliches → **Datenschutz**
 
-- [ ] Alle `[BITTE ERGÄNZEN]`/`[BITTE PRÜFEN]`-Stellen klären (13 Stellen): Datum der Freigabe, Datenschutzbeauftragte:r, Cloudflare-Vertrag und Speicherdauer, Google-Workspace-Vertrag, Löschfristen, Eventfrog, Link zur Datenschutzerklärung der App, Redaktionsbereich, Rechtsgrundlage für Fotos, Anschrift der Aufsichtsbehörde.
+- [x] ~~Alle `[BITTE ERGÄNZEN]`/`[BITTE PRÜFEN]`-Stellen klären~~ (erledigt am 03.12.2026, offen ist nur noch das Datum der Freigabe).
+- [ ] Google Workspace: bestätigen, dass der „Zusatz zur Verarbeitung von Cloud-Daten“ akzeptiert ist (Admin-Konsole → ☰ → Konto → Kontoeinstellungen → Rechtliches und Compliance).
+- [ ] Beim Freigeben **Stand** auf das Freigabedatum setzen.
 - [ ] Wenn der Vorstand den Text freigegeben hat: Schalter **„Entwurf (noch nicht freigegeben)“ ausschalten** und speichern.
 - **Wichtig:** Solange der Schalter an ist, kann die Webseite **nicht** veröffentlicht werden. Das ist eine Absicherung.
 - Hilfe: [datenschutz-checkliste.md](datenschutz-checkliste.md)
@@ -39,7 +41,7 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### A3. Galerie
 **CMS:** Seiten → **Galerie (Einleitung …)**
 
-- [ ] Hinweis ergänzen, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte (z. B. „Schreib uns an info@fruchtfolge.live, dann nehmen wir es raus.“). Am besten mit dem Vorstand abstimmen.
+- [x] ~~Hinweis ergänzen, an wen man sich wendet, wenn man auf einem Foto nicht zu sehen sein möchte (z. B. „Schreib uns an info@fruchtfolge.live, dann nehmen wir es raus.“). Am besten mit dem Vorstand abstimmen.~~ (erledigt am 03.12.2026)
 
 ### A4. Jahrgang 2025 (Geburtstagsfeier)
 **CMS:** Festival-Jahrgänge → **2025: Der Anfang**
