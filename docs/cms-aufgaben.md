@@ -51,7 +51,7 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 - [ ] **Fotos:** Bei allen **9 Fotos** das Feld **„Foto von“** ausfüllen (steht noch auf `[BITTE ERGÄNZEN]` und ist in der Galerie sichtbar).
 
 ### A5. Bildnachweise 2026 prüfen
-**CMS:** Festival-Jahrgänge → **Fruchtfolge Festival 2026** → Line-up und Timetable
+**CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Line-up und Timetable
 
 - [ ] **AKaRinde** → „Foto von“: steht „JacQue Photography (laut Dateiname, bitte prüfen)“. Prüfen und den Klammerzusatz löschen.
 - [ ] **Heckspoiler** → „Foto von“: steht „@nicknofuture (laut Dateiname, bitte prüfen)“. Prüfen und den Klammerzusatz löschen.
@@ -61,13 +61,13 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ## B. Bald erledigen
 
 ### B1. Line-up 2026 vervollständigen
-**CMS:** Festival-Jahrgänge → **Fruchtfolge Festival 2026** → Line-up und Timetable
+**CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Line-up und Timetable
 
 - [ ] Für die 7 Acts **ohne Foto** nach Möglichkeit Bild, Bildbeschreibung, „Foto von“, Kurzbeschreibung und Links ergänzen: Fritz Sauerkraut, Powasser & Moskau78, DNVZ, Dessert Oracle, Orchid Tribe, Räckler, Fromage from Arsch. (Ohne Foto stehen sie unter „Außerdem dabei“.)
 - [ ] Bandname klären: **„Fromage from Arsch“** oder **„Fromage vom Arsch“**? Die alte Seite hatte beides. Dann im Line-up 2026 **und** im Festival-ABC (Eintrag „Line-up“) einheitlich schreiben.
 
 ### B2. Unterstützer 2026
-**CMS:** Festival-Jahrgänge → **Fruchtfolge Festival 2026** → Unterstützer
+**CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Unterstützer
 
 - [ ] **Links** zu den vier Unterstützern eintragen (Webseiten).
 - [ ] Bei **„VPBy“** den ausgeschriebenen Namen ergänzen.
@@ -89,7 +89,7 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ## C. Vor dem Festival 2027
 
 ### C1. Jahrgang 2027
-**CMS:** Festival-Jahrgänge → **Fruchtfolge Festival 2027**
+**CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2027**
 
 - [ ] Line-up eintragen, sobald es feststeht (Anleitung: [redaktion.md → Line-up eintragen](redaktion.md#line-up-eintragen)).
 - [ ] Untertitel, Titelbild und Unterstützer 2027.

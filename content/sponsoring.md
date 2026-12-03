@@ -1,6 +1,6 @@
 ---
 title: "Sponsoring"
-description: "Sponsoring beim Fruchtfolge Festival: vom Samen bis zum Baum. Pakete, Leistungen und Kontakt."
+description: "Sponsoring beim Fruchtfolgefestival: vom Samen bis zum Baum. Pakete, Leistungen und Kontakt."
 layout: sponsoring
 ---
 

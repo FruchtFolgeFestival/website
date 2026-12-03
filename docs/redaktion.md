@@ -74,7 +74,7 @@ Links siehst du die **Bereiche**:
 
 ### Line-up eintragen
 
-1. **Festival-Jahrgänge** → den Jahrgang öffnen (z. B. „Fruchtfolge Festival 2027“).
+1. **Festival-Jahrgänge** → den Jahrgang öffnen (z. B. „Fruchtfolgefestival 2027“).
 2. Runterscrollen zu **„Line-up und Timetable“** → **„Eintrag hinzufügen“**.
 3. Ausfüllen:
    - **Name** (Pflicht)
@@ -95,7 +95,7 @@ Links siehst du die **Bereiche**:
   - **Ticket-Link** eintragen (z. B. von Eventfrog, beginnt mit `https://`)
   - Dann erscheint auf der Startseite der Knopf **„Tickets kaufen“**.
 - **Text oben auf der Startseite:** **Einstellungen** → **Startbereich der Startseite** (Überzeile, Überschrift, Text, Hintergrundfoto).
-  - Die **Überzeile** ist die kleine farbige Zeile über der Überschrift (z. B. „Fruchtfolge Festival · Lindach bei Fürstenfeldbruck“). Text ändern oder das Feld leeren, dann gibt es keine Zeile.
+  - Die **Überzeile** ist die kleine farbige Zeile über der Überschrift (z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“). Text ändern oder das Feld leeren, dann gibt es keine Zeile.
 - **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. In der Vorschau zeigt der Knopf **„Lade-Logo zeigen“** in der Design-Werkstatt es jederzeit noch einmal.
 
 ### Eintrag im Festival-ABC hinzufügen oder ändern
@@ -175,15 +175,15 @@ Den Schalter gibt es bei: Über uns, Kontakt, Mitmachen, Festival-ABC, Sponsorin
 Beispiel: Das Festival 2027 ist vorbei, jetzt kommt 2028.
 
 1. **Neuen Jahrgang anlegen:** **Festival-Jahrgänge** → **„Neu“**.
-   - **Titel**: `Fruchtfolge Festival 2028`
+   - **Titel**: `Fruchtfolgefestival 2028`
    - **Jahr**: `2028` (wird auch der Dateiname)
    - **Art**: Festival
    - **Status**: **Geplant**
    - **Erster Tag** / **Letzter Tag**, sobald bekannt
    - Line-up, Fotos und Unterstützer bleiben erst einmal leer. Die Seite zeigt dann „Das Line-up wird bald bekanntgegeben“.
    - **Speichern.**
-2. **Als aktuell setzen:** **Einstellungen** → **Allgemeine Einstellungen** → **Aktueller Jahrgang** → `Fruchtfolge Festival 2028` wählen. **Speichern.**
-3. **Alten Jahrgang abschließen:** **Festival-Jahrgänge** → `Fruchtfolge Festival 2027` → **Status** auf **Vorbei** stellen. Jetzt gerne Aftermovie-Link, Fotos und Presse ergänzen. **Speichern.** Der Jahrgang erscheint im **Archiv**.
+2. **Als aktuell setzen:** **Einstellungen** → **Allgemeine Einstellungen** → **Aktueller Jahrgang** → `Fruchtfolgefestival 2028` wählen. **Speichern.**
+3. **Alten Jahrgang abschließen:** **Festival-Jahrgänge** → `Fruchtfolgefestival 2027` → **Status** auf **Vorbei** stellen. Jetzt gerne Aftermovie-Link, Fotos und Presse ergänzen. **Speichern.** Der Jahrgang erscheint im **Archiv**.
 4. **Startseite anpassen:** **Einstellungen** → **Startbereich**: Überschrift und Text für die neue Saison, ggf. neues Hintergrundfoto. **Tickets**: Status auf „Bald erhältlich“.
 5. **Festival-ABC prüfen:** Stimmen Preise, Einlasszeiten, Anreise-Hinweise (Baustellen!) und das Line-up noch?
 6. In der **Vorschau** prüfen und einem Admin Bescheid geben.

@@ -1,18 +1,18 @@
 ---
 title: "Mitmachen"
 layout: mitmachen
-description: "Hilf beim Fruchtfolge Festival mit oder werde Mitglied im Fruchtfolgefestival Förderfreunde e.V."
+description: "Hilf beim Fruchtfolgefestival mit oder werde Mitglied im Fruchtfolgefestival Förderfreunde e.V."
 # Kurztexte für die Startseite (je ein bis zwei Sätze)
 helfer_teaser: "[BITTE ERGÄNZEN: Ein bis zwei Sätze, wofür ihr Helfer:innen sucht.]"
 mitglied_teaser: "Werde Teil der Fruchtfolgefestival Förderfreunde e.V. und bring mit uns Kunst und Kultur in den Landkreis."
 # Betreffzeilen für die E-Mail-Links
-helfer_betreff: "Ich will beim Fruchtfolge Festival helfen"
+helfer_betreff: "Ich will beim Fruchtfolgefestival helfen"
 mitglied_betreff: "Mitgliedschaft im Fruchtfolgefestival Förderfreunde e.V."
 ---
 
 ## Helfer:in werden
 
-Ohne Ehrenamt kein Festival: Alles beim Fruchtfolge Festival wird von Freiwilligen gestemmt.
+Ohne Ehrenamt kein Festival: Alles beim Fruchtfolgefestival wird von Freiwilligen gestemmt.
 
 [BITTE ERGÄNZEN: Welche Aufgaben gibt es? Zum Beispiel Aufbau, Bar, Einlass, Awareness, Abbau. Wann wird Hilfe gebraucht?]
 

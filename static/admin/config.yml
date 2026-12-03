@@ -83,7 +83,7 @@ collections:
             widget: object
             collapsed: false
             fields:
-              - { name: ueberzeile, label: Überzeile, widget: string, required: false, hint: "Kleine Zeile über der Überschrift, z. B. „Fruchtfolge Festival · Lindach bei Fürstenfeldbruck“. Leer lassen = keine Zeile." }
+              - { name: ueberzeile, label: Überzeile, widget: string, required: false, hint: "Kleine Zeile über der Überschrift, z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“. Leer lassen = keine Zeile." }
               - { name: ueberschrift, label: Überschrift, widget: string, hint: "Große Überschrift ganz oben, z. B. „Nach dem Festival ist vor dem Festival“." }
               - { name: text, label: Text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [], required: false, hint: "Ein bis zwei Sätze unter der Überschrift. **Fett** für das Datum." }
               - { name: titelbild, label: Hintergrundfoto, widget: image, required: false, hint: "Querformat. Wird automatisch eingefärbt. Nur Fotos, auf denen erkennbare Personen einverstanden sind." }
@@ -176,7 +176,7 @@ collections:
       default: { field: jahr, direction: descending }
     preview_path: /festivals/{{slug}}/
     fields:
-      - { name: title, label: Titel, widget: string, hint: "z. B. „Fruchtfolge Festival 2027“" }
+      - { name: title, label: Titel, widget: string, hint: "z. B. „Fruchtfolgefestival 2027“" }
       - { name: jahr, label: Jahr, widget: number, value_type: int, min: 2020, max: 2100, hint: "Wird auch als Dateiname benutzt (z. B. 2027)." }
       - name: art
         label: "Art"
@@ -195,7 +195,7 @@ collections:
       - { name: datum_von, label: Erster Tag, widget: datetime, type: date, required: false }
       - { name: datum_bis, label: Letzter Tag, widget: datetime, type: date, required: false }
       - { name: ort, label: Ort, widget: string, default: "Lindach bei Fürstenfeldbruck" }
-      - { name: untertitel, label: Untertitel, widget: string, required: false, hint: "Kurze Zeile unter dem Titel, z. B. „Das erste offizielle Fruchtfolge Festival“." }
+      - { name: untertitel, label: Untertitel, widget: string, required: false, hint: "Kurze Zeile unter dem Titel, z. B. „Das erste offizielle Fruchtfolgefestival“." }
       - { name: description, label: Beschreibung für Suchmaschinen, widget: text, required: false, hint: "Etwa 150 Zeichen." }
       - { name: titelbild, label: Titelbild, widget: image, required: false, hint: "Wird im Archiv und beim Teilen in sozialen Netzwerken gezeigt." }
       - { name: titelbild_alt, label: Bildbeschreibung Titelbild, widget: string, required: false }

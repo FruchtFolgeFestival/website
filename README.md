@@ -1,4 +1,4 @@
-# Fruchtfolge Festival – Webseite
+# Fruchtfolgefestival – Webseite
 
 Die Webseite des **Fruchtfolgefestival Förderfreunde e.V.**: ein kleines Stoner-, Psych- und Punk-Rock-Festival auf dem Acker in Lindach bei Fürstenfeldbruck.
 

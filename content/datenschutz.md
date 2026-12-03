@@ -1,6 +1,6 @@
 ---
 title: Datenschutzerklärung
-description: Wie das Fruchtfolge Festival mit personenbezogenen Daten umgeht.
+description: Wie das Fruchtfolgefestival mit personenbezogenen Daten umgeht.
 entwurf: false
 linkTitle: Datenschutz
 rechtstext: true

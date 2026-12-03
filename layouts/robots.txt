@@ -1,5 +1,5 @@
 {{- if hugo.IsProduction -}}
-# Fruchtfolge Festival – Produktion: Indexierung erlaubt
+# Fruchtfolgefestival – Produktion: Indexierung erlaubt
 User-agent: *
 Allow: /
 Disallow: /admin/
