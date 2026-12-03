@@ -293,6 +293,7 @@ collections:
           - { name: bild, label: Foto, widget: image }
           - { name: alt, label: Bildbeschreibung (Alt-Text), widget: string, hint: "Pflicht: Was ist zu sehen? z. B. „Publikum vor der Bühne am Abend“." }
           - { name: credit, label: Foto von, widget: string, hint: "Pflicht: Name der Fotografin / des Fotografen." }
+          - { name: gruppe, label: Gruppe, widget: string, required: false, hint: "Optional: Bandname oder „Festival“. Fotos mit gleicher Gruppe stehen zusammen unter einer Zwischenüberschrift (in der Reihenfolge des ersten Fotos)." }
       - name: unterstuetzer
         label: "Unterstützer"
         label_singular: Unterstützer

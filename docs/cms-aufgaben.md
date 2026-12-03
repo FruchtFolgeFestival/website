@@ -63,7 +63,8 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### B1. Line-up 2026 vervollständigen
 **CMS:** Festival-Jahrgänge → **Fruchtfolgefestival 2026** → Line-up und Timetable
 
-- [ ] Für die 7 Acts **ohne Foto** nach Möglichkeit Bild, Bildbeschreibung, „Foto von“, Kurzbeschreibung und Links ergänzen: Fritz Sauerkraut, Powasser & Moskau78, DNVZ, Dessert Oracle, Orchid Tribe, Räckler, Fromage from Arsch. (Ohne Foto stehen sie unter „Außerdem dabei“.)
+- [x] ~~Für die 7 Acts **ohne Foto** Bild, Bildbeschreibung und „Foto von“ ergänzen.~~ (03.12.2026)
+- [ ] Für Fritz Sauerkraut, Powasser & Moskau78, DNVZ, Dessert Oracle, Orchid Tribe, Räckler, Fromage vom Arsch und Stonesquared noch Kurzbeschreibung, Genre und Links ergänzen.
 - [x] ~~Bandname klären: **„Fromage from Arsch“** oder **„Fromage vom Arsch“**? Die alte Seite hatte beides. Dann im Line-up 2026 **und** im Festival-ABC (Eintrag „Line-up“) einheitlich schreiben.~~ (erledigt 03.12.2026: „Fromage vom Arsch“)
 
 ### B2. Unterstützer 2026

@@ -122,6 +122,8 @@ Die Galerie sammelt automatisch die Fotos aller Jahrgänge.
 2. Foto hochladen, **Bildbeschreibung** und **Foto von** ausfüllen (beides Pflicht).
 3. **Speichern.** Die Fotos erscheinen auf der Jahrgangsseite und unter **Galerie**.
 
+**Viele Fotos?** Trag bei jedem Foto unter **Gruppe** ein, wozu es gehört, z. B. den Bandnamen oder „Festival“. Fotos mit derselben Gruppe stehen dann zusammen unter einer Zwischenüberschrift, in der Reihenfolge, in der die erste Gruppe in der Liste auftaucht. Fotos ohne Gruppe landen am Ende unter „Weitere Fotos“. Auf der Startseite wird nicht unterteilt.
+
 ### Eine Neuigkeit schreiben
 
 1. **Neuigkeiten** → **„Neu“**.
