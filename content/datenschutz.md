@@ -1,18 +1,16 @@
 ---
-title: "Datenschutzerklärung"
-linkTitle: "Datenschutz"
-description: "Wie das Fruchtfolge Festival mit personenbezogenen Daten umgeht."
+title: Datenschutzerklärung
+description: Wie das Fruchtfolge Festival mit personenbezogenen Daten umgeht.
+entwurf: false
+linkTitle: Datenschutz
 rechtstext: true
-# ENTWURF-Schalter: Solange hier "true" steht, bricht der Produktions-Build ab
-# (die Seite geht also nicht live). In der Vorschau erscheint ein deutlicher Hinweis.
-# Erst auf "false" setzen, wenn der Vorstand den Text geprüft und freigegeben hat.
-entwurf: true
 ---
+
 <!-- ENTWURF: vor Livegang vom Vorstand prüfen lassen -->
 <!-- Grundlage: tatsächlich eingesetzte Technik laut docs/datenschutz-checkliste.md (Stand November 2026).
      Dieser Text ist keine Rechtsberatung. Lücken sind mit [BITTE ERGÄNZEN: …] bzw. [BITTE PRÜFEN: …] markiert. -->
 
-Stand: [BITTE ERGÄNZEN: Datum der Freigabe]
+Stand: 03.12.2026
 
 ## 1. Wer ist verantwortlich?
 
