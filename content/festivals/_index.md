@@ -5,4 +5,4 @@ description: "Alle bisherigen Jahrgänge des Fruchtfolgefestivals mit Line-up, F
 url: /archiv/
 ---
 
-Vom ersten Geburtstag auf dem Acker bis heute: Hier findest du alle vergangenen Jahrgänge mit Line-up, Timetable, Fotos und Presse.
+Vom ersten Fruchtfolgefestival 2025 bis heute: Hier findest du alle vergangenen Jahrgänge mit Line-up, Timetable, Fotos und Presse.
