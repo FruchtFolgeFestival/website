@@ -81,7 +81,7 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 - [x] ~~**Unterstützer 2026**: Links fehlen, „VPBy“ ausschreiben.~~ (03.12.2026: alle vier verlinkt, „VPBy – Verband für Popkultur in Bayern e.V.“)
 - [x] ~~**7 Acts ohne Foto**: Fotos fehlen.~~ (03.12.2026: Bandfotos aus den Festivalfotos von Steve Drogemüller bzw. Alex Meine, Fromage vom Arsch). Links und Kurzbeschreibungen fehlen weiterhin.
 - [x] ~~**Mad Mother → Stonesquared**~~ (03.12.2026): Mad Mother haben krankheitsbedingt abgesagt, Stonesquared sind eingesprungen (Line-up, Timetable, ABC). Genre, Herkunft und Links von Stonesquared: [BITTE ERGÄNZEN].
-- [x] ~~**Galerie 2026**~~ (03.12.2026): 152 kuratierte Fotos von Steve Drogemüller und Alex Meine, unterteilt nach Festival, Bands und „Von oben“ (neues Feld `gruppe`). Kontaktabzug für den Vorstand zum Durchsehen.
+- [x] ~~**Galerie 2026**~~ (03.12.2026): 145 kuratierte Fotos von Steve Drogemüller und Alex Meine, unterteilt nach Festival und Bands (Drohnenfotos am 04.12.2026 auf Wunsch entfernt) (neues Feld `gruppe`). Kontaktabzug für den Vorstand zum Durchsehen.
 - [x] ~~**Galerie 2026 nachziehen** (Fotos über 10 MB).~~ (03.12.2026, Johannes: Galerie ist so fertig)
 - [x] ~~**Powasser & Moskau78:** Fotos mit U18-Band okay?~~ (03.12.2026, Johannes: Freigabe über die unterschriebenen Bandverträge)
 - [x] ~~**Timetable 2026 prüfen** (Fromage vom Arsch, Träsh).~~ (03.12.2026, Johannes: Timetable ist korrekt, die Kamerauhr ging falsch)
