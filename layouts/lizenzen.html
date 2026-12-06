@@ -1,0 +1,28 @@
+{{- /* Seite /lizenzen/: freie Schriften und Software. Die Liste entsteht beim Build automatisch aus den
+     Lizenzdateien in static/ (layouts/_partials/lizenzen/daten.html); Einleitung und Schluss aus content/lizenzen.md. */ -}}
+{{ define "main" }}
+{{ partial "seitenkopf.html" (dict "seite" . "text" .Description) }}
+{{- $d := partialCached "lizenzen/daten.html" "static" }}
+{{- $gruppen := slice (dict "id" "schriften" "titel" "Schriften" "eintraege" $d.schriften) (dict "id" "software" "titel" "Software" "eintraege" $d.software) }}
+{{- if not hugo.IsProduction }}
+  {{- $gruppen = $gruppen | append (dict "id" "werkstatt" "titel" "Nur in der Vorschau: Schriften der Design-Werkstatt" "eintraege" $d.vorschau) }}
+{{- end }}
+{{- $liste := "" }}
+{{- range $g := $gruppen }}
+  {{- if $g.eintraege }}
+    {{- $zeilen := "" }}
+    {{- range $g.eintraege }}
+      {{- $teile := slice }}
+      {{- with .zweck }}{{ $teile = $teile | append (htmlEscape .) }}{{ end }}
+      {{- with .rechte }}{{ $teile = $teile | append (htmlEscape .) }}{{ end }}
+      {{- $teile = $teile | append .art (printf `<a href="%s">Lizenztext</a>` .url) }}
+      {{- $zeilen = printf `%s<li><strong>%s</strong><small>%s</small></li>` $zeilen (htmlEscape .name) (delimit $teile " · ") }}
+    {{- end }}
+    {{- $liste = printf `%s<h2 id="%s">%s</h2><ul class="presse">%s</ul>` $liste $g.id $g.titel $zeilen }}
+  {{- end }}
+{{- end }}
+{{- $schluss := "" }}
+{{- with .Params.schluss }}{{ $schluss = printf `<div class="lizenzen-schluss">%s</div>` (. | markdownify) }}{{ end }}
+{{- $inhalt := printf `<div class="wrap"><div class="prose">%s%s%s</div></div>` .Content $liste $schluss }}
+{{ partial "abschnitte.html" (dict "seite" . "abschnitte" (slice $inhalt)) }}
+{{ end }}

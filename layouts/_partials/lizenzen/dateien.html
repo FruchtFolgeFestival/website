@@ -1,0 +1,13 @@
+{{- /* Alle Dateien unter einem Ordner, auch in Unterordnern (Pfade ab Projektordner, z. B. "static/fonts/OFL-Shrikhand.txt").
+     Aufruf: partial "lizenzen/dateien.html" "static" */ -}}
+{{- $ordner := . }}
+{{- $liste := slice }}
+{{- range os.ReadDir $ordner }}
+  {{- $pfad := path.Join $ordner .Name }}
+  {{- if .IsDir }}
+    {{- range partial "lizenzen/dateien.html" $pfad }}{{ $liste = $liste | append . }}{{ end }}
+  {{- else }}
+    {{- $liste = $liste | append $pfad }}
+  {{- end }}
+{{- end }}
+{{- return $liste }}

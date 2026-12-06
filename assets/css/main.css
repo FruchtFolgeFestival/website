@@ -419,6 +419,8 @@ html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s
 .presse li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 25%, transparent); }
 .presse a { font-weight: 700; }
 .presse small { color: var(--muted); }
+.lizenzen-schluss { margin-top: 28px; font-size: .9rem; }
+.lizenzen-schluss p { margin: 0 0 8px; }
 
 /* ---------- Archiv ---------- */
 .archiv { display: grid; gap: 34px 26px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
