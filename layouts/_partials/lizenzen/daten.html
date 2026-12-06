@@ -1,0 +1,108 @@
+{{- /* Daten für die Seite /lizenzen/, beim Build automatisch aus den Lizenzdateien in static/ gelesen.
+     Lizenzdatei = Name beginnt oder endet mit OFL, LICENSE, LICENCE oder LIZENZ (.txt/.md oder ohne Endung),
+     z. B. static/fonts/OFL-Shrikhand.txt oder static/admin/LICENSE-Sveltia-CMS.txt.
+     - Name: aus dem Dateinamen ("OFL-Atkinson-Hyperlegible-Next.txt" → "Atkinson Hyperlegible Next")
+     - Rechte: aus der Copyright-Zeile am Anfang der Datei, sonst aus ihrer ersten Zeile
+     - Lizenz: am Text erkannt (OFL, MIT, Apache, ISC, MPL, BSD, Creative Commons)
+     Schriftdateien (woff2/woff/ttf/otf) brauchen eine Lizenzdatei im selben Ordner, deren Name zum Anfang des
+     Dateinamens passt (atkinson-hyperlegible-next-latin-400-normal.woff2 ↔ OFL-Atkinson-Hyperlegible-Next.txt).
+     Fehlt sie, steht das unter "probleme" (Vorschau: roter Kasten, Produktion: Abbruch, siehe lizenzen/pruefung.html).
+     Lizenzdateien in Schrift-Ordnern ohne passende Schrift werden nicht angezeigt (Schrift wurde entfernt).
+     Alles unter einem Ordner "werkstatt" gehört zur Design-Werkstatt und erscheint nur in der Vorschau.
+     Ergebnis: dict "schriften" "software" "vorschau" (Listen von Einträgen) "probleme" (Liste von Texten)
+     Aufruf: partialCached "lizenzen/daten.html" "static" */ -}}
+{{- /* Wofür eine Software da ist, je Ordner (optional, sonst ohne Zusatz) */ -}}
+{{- $zweck := dict "static/admin" "Redaktionssystem für das Team" }}
+{{- $lizenzMuster := `(?i)^(ofl|licen[cs]e|lizenz)([-_][^.]*)?(\.(txt|md))?$|^[^.]*[-_](ofl|licen[cs]e|lizenz)(\.(txt|md))?$` }}
+{{- $schriftMuster := `(?i)\.(woff2?|ttf|otf)$` }}
+
+{{- $lizenzDateien := slice }}
+{{- $schriftDateien := slice }}
+{{- range partial "lizenzen/dateien.html" . }}
+  {{- $datei := path.Base . }}
+  {{- if findRE $lizenzMuster $datei 1 }}{{ $lizenzDateien = $lizenzDateien | append . }}
+  {{- else if findRE $schriftMuster $datei 1 }}{{ $schriftDateien = $schriftDateien | append . }}
+  {{- end }}
+{{- end }}
+
+{{- /* Einträge aus den Lizenzdateien */ -}}
+{{- $eintraege := slice }}
+{{- range $lizenzDateien }}
+  {{- $datei := path.Base . }}
+  {{- $ordner := path.Dir . }}
+  {{- $name := strings.TrimSuffix (path.Ext $datei) $datei | replaceRE `(?i)^(ofl|licen[cs]e|lizenz)[-_]?` "" | replaceRE `(?i)[-_]?(ofl|licen[cs]e|lizenz)$` "" | replaceRE `[-_]+` " " | strings.TrimSpace }}
+  {{- if not $name }}{{ $name = path.Base $ordner }}{{ end }}
+  {{- $text := os.ReadFile . | replaceRE "\r" "" }}
+  {{- $kopf := first 5 (split $text "\n") }}
+
+  {{- /* Rechte: erste Copyright-Zeile im Kopf, gekürzt ("Copyright (c) 2015 Jonny Pinhorn (mail)" → "© 2015 Jonny Pinhorn") */ -}}
+  {{- $rechte := "" }}
+  {{- range $kopf }}{{ if and (not $rechte) (findRE `(?i)copyright` . 1) }}{{ $rechte = . }}{{ end }}{{ end }}
+  {{- if $rechte }}
+    {{- $rechte = $rechte | replaceRE `(?i)^.*?copyright\s*(\(c\)|©)?\s*` "© " | replaceRE `\s*[(<\[].*$` "" | replaceRE `(\pL{4,})\.$` "$1" | strings.TrimSpace }}
+  {{- else }}
+    {{- /* ohne Copyright-Zeile: erste Zeile, sofern sie nicht nur die Lizenz benennt */ -}}
+    {{- $erste := "" }}
+    {{- range $kopf }}{{ if and (not $erste) (strings.TrimSpace .) }}{{ $erste = strings.TrimSpace . }}{{ end }}{{ end }}
+    {{- if not (findRE `(?i)licen[cs]e|lizenz|version|https?://` $erste 1) }}{{ $rechte = $erste }}{{ end }}
+  {{- end }}
+
+  {{- /* Lizenz am Text erkennen (OFL zuerst: der OFL-Text enthält auch Sätze, die nach MIT klingen) */ -}}
+  {{- $art := "eigene Lizenz" }}
+  {{- if findRE `(?i)SIL Open Font License,?\s*Version 1\.1` $text 1 }}{{ $art = "SIL Open Font License 1.1" }}
+  {{- else if findRE `(?i)Apache License,?\s*Version 2\.0` $text 1 }}{{ $art = "Apache License 2.0" }}
+  {{- else if findRE `(?i)Mozilla Public License,?\s*(Version|v\.?)\s*2\.0` $text 1 }}{{ $art = "Mozilla Public License 2.0" }}
+  {{- else if findRE `(?i)Creative Commons` $text 1 }}{{ $art = "Creative-Commons-Lizenz" }}
+  {{- else if findRE `(?i)\bISC License\b|Permission to use, copy, modify, and/or distribute this software` $text 1 }}{{ $art = "ISC-Lizenz" }}
+  {{- else if findRE `(?i)\bMIT License\b|Permission is hereby granted, free of charge, to any person obtaining a copy\s+of this software` $text 1 }}{{ $art = "MIT-Lizenz" }}
+  {{- else if findRE `(?i)Redistribution and use in source and binary forms` $text 1 }}{{ $art = "BSD-Lizenz" }}
+  {{- end }}
+
+  {{- $eintraege = $eintraege | append (dict
+      "pfad" .
+      "ordner" $ordner
+      "name" $name
+      "sortierung" (lower $name)
+      "schluessel" (lower (replaceRE `[^A-Za-z0-9]` "" $name))
+      "rechte" $rechte
+      "art" $art
+      "zweck" (index $zweck $ordner | default "")
+      "url" (strings.TrimPrefix "static" . | relURL)
+      "nurVorschau" (in (printf "/%s/" $ordner) "/werkstatt/")
+  ) }}
+{{- end }}
+
+{{- /* Jede Schriftdatei braucht eine Lizenzdatei im selben Ordner */ -}}
+{{- $genutzt := slice }}
+{{- $schriftOrdner := slice }}
+{{- $probleme := slice }}
+{{- range $schriftDateien }}
+  {{- $schrift := . }}
+  {{- $ordner := path.Dir $schrift }}
+  {{- if not (in $schriftOrdner $ordner) }}{{ $schriftOrdner = $schriftOrdner | append $ordner }}{{ end }}
+  {{- $schluessel := lower (replaceRE `[^A-Za-z0-9]` "" (path.Base $schrift)) }}
+  {{- $treffer := "" }}
+  {{- range $eintraege }}
+    {{- if and (not $treffer) (eq .ordner $ordner) .schluessel (strings.HasPrefix $schluessel .schluessel) }}{{ $treffer = .pfad }}{{ end }}
+  {{- end }}
+  {{- if $treffer }}
+    {{- if not (in $genutzt $treffer) }}{{ $genutzt = $genutzt | append $treffer }}{{ end }}
+  {{- else }}
+    {{- $probleme = $probleme | append (printf "Zur Schrift %s fehlt die Lizenzdatei. Bitte die Lizenz der Schrift als OFL-Name-der-Schrift.txt (bzw. LICENSE-Name.txt) in denselben Ordner legen." $schrift) }}
+  {{- end }}
+{{- end }}
+
+{{- /* Sortieren und aufteilen */ -}}
+{{- $schriften := slice }}
+{{- $software := slice }}
+{{- $vorschau := slice }}
+{{- range sort $eintraege "sortierung" }}
+  {{- $istSchrift := in $genutzt .pfad }}
+  {{- if or $istSchrift (not (in $schriftOrdner .ordner)) }}
+    {{- if .nurVorschau }}{{ $vorschau = $vorschau | append . }}
+    {{- else if $istSchrift }}{{ $schriften = $schriften | append . }}
+    {{- else }}{{ $software = $software | append . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return dict "schriften" $schriften "software" $software "vorschau" $vorschau "probleme" $probleme }}

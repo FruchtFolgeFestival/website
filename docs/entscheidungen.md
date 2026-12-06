@@ -166,3 +166,15 @@ Stand: 20.11.2026
 - **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch. Die Lizenzfrage (SVGator-Wasserzeichen ausgeblendet) ist offen, siehe [cms-aufgaben.md, D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
 - **Verworfen:** Lade-Logo bei jedem Seitenwechsel (zu oft, kostet jedes Mal Zeit); „Sitzung merken“ per `sessionStorage` (wäre zusätzliche Speicherung).
 
+## ADR-17: Seite „Lizenzen“ entsteht automatisch beim Build (Dez. 2026)
+
+- **Kontext:** Die Seite nutzt freie Schriften (SIL OFL) und Sveltia CMS (MIT). Rechtlich reicht es, die Lizenztexte neben den Dateien mitzuliefern. Eine sichtbare Liste ist aber üblich und sauber. Sie soll stimmen, auch wenn später Schriften oder Software dazukommen oder wegfallen.
+- **Entscheidung** (nach Mockup, 06.12.2026):
+  - Eigene Seite `/lizenzen/` mit Link in der Fußzeile, **nicht** im Impressum (Rechtstext bleibt unverändert).
+  - Die Liste liest Hugo beim Build aus den Lizenzdateien in `static/` (`os.ReadDir`/`os.ReadFile`): Name aus dem Dateinamen, Rechte aus der Copyright-Zeile, Lizenzart aus dem Text.
+  - Jede Schriftdatei braucht eine Lizenzdatei im selben Ordner. Sonst roter Kasten in der Vorschau, Abbruch in Produktion (wie bei den Design-Farben).
+  - Schriften der Design-Werkstatt nur in der Vorschau.
+  - `static/admin/sveltia-cms-LICENSE.txt` heißt jetzt `LICENSE-Sveltia-CMS.txt`, damit der Name sauber angezeigt wird.
+- **Folgen:** Keine Pflege von Hand. Wer eine Schrift einbaut, muss die Lizenzdatei mitliefern, was die OFL ohnehin verlangt.
+- **Verworfen:** Liste im Impressum (Rechtstext, Änderungen nur mit dem Vorstand); Liste von Hand in einer Datendatei (veraltet leicht).
+
