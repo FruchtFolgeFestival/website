@@ -60,7 +60,7 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 │   └── images/         Logo und alle hochgeladenen Bilder (werden von Hugo verkleinert)
 ├── layouts/            eigenes Hugo-Theme (Templates)
 ├── static/             wird 1:1 ausgeliefert: Schriften, Favicons, PDFs, _headers, _redirects
-│   └── admin/          Sveltia CMS (index.html, config.yml, sveltia-cms.js)
+│   └── admin/          Sveltia CMS (index.html, config.yml, sveltia-cms.js, LICENSE-Sveltia-CMS.txt)
 ├── archiv-alt/         Originaldaten der alten WordPress-Seite (wird NICHT ausgeliefert)
 ├── docs/               Dokumentation
 ├── werkzeuge/          Hilfsskripte (z. B. Lade-Logo aus einem SVGator-Export aufbereiten)
@@ -86,6 +86,8 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 
 ## Lizenzen
 
+Die Seite **[/lizenzen/](https://fruchtfolge.live/lizenzen/)** (Link in der Fußzeile) entsteht beim Build automatisch aus den Lizenzdateien in `static/`. Neue Schrift oder fremde Software: Lizenzdatei als `OFL-Name.txt` bzw. `LICENSE-Name.txt` daneben legen, fertig. Details: [docs/betrieb.md → Lizenzen](docs/betrieb.md#lizenzen).
+
 - Schriften: SIL Open Font License 1.1 (Lizenztexte in `static/fonts/`)
-- Sveltia CMS: MIT-Lizenz (`static/admin/sveltia-cms-LICENSE.txt`)
+- Sveltia CMS: MIT-Lizenz (`static/admin/LICENSE-Sveltia-CMS.txt`)
 - Inhalte, Fotos und Logos: © Fruchtfolgefestival Förderfreunde e.V. bzw. die genannten Fotograf:innen und Bands

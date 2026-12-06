@@ -59,7 +59,7 @@ Links siehst du die **Bereiche**:
 | **Festival-ABC** | Die Fragen und Antworten von A bis Z |
 | **Presse** | Zeitungsartikel über das Festival |
 | **Sponsoring** | Die Sponsoring-Pakete und das PDF |
-| **Seiten** | Texte von Über uns, Kontakt, Mitmachen und die Einleitungen von ABC, Sponsoring, Galerie und Archiv |
+| **Seiten** | Texte von Über uns, Kontakt, Mitmachen und die Einleitungen von ABC, Sponsoring, Galerie, Archiv und Lizenzen (die Liste der Lizenzen entsteht automatisch) |
 | **Rechtliches** | Impressum, AGB, Satzung, Datenschutz. **Nur nach Absprache mit dem Vorstand ändern!** |
 
 **Speichern:** Knopf **„Speichern“** oben rechts oder `Strg + S` (Mac: `⌘ + S`).
@@ -156,7 +156,7 @@ Was dann passiert:
 - **Vorschau:** Zeigt den **vollen** Inhalt, darüber einen grünen Hinweis „Wird überarbeitet“. So könnt ihr in Ruhe weiterarbeiten.
 - **Fertig?** Schalter wieder **aus**, speichern, einem Admin Bescheid geben.
 
-Den Schalter gibt es bei: Über uns, Kontakt, Mitmachen, Festival-ABC, Sponsoring, Galerie und Archiv. Nicht bei der Startseite und nicht bei den Rechtstexten.
+Den Schalter gibt es bei: Über uns, Kontakt, Mitmachen, Festival-ABC, Lizenzen, Sponsoring, Galerie und Archiv. Nicht bei der Startseite und nicht bei den Rechtstexten.
 
 ### Farben der Seite ändern
 

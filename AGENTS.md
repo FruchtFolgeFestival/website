@@ -35,6 +35,7 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 | `data/sponsoring.yaml` | `pakete[]` (`name`, `preis`, `symbol`, `kurz`, `leistungen[]`), `pdf`, `pdf_titel`, `mail_betreff` | Sponsoring |
 | `data/laender.yaml` | ISO-Code → Ländername (Codes in Anführungszeichen, wegen `NO`) | (nur im Repo; Liste in `config.yml` synchron halten) |
 | `content/*.md` | normale Seiten (`title`, `description`, optional `layout`; bei *Seiten* außerdem `in_arbeit` + `in_arbeit_text` = „Seite wird überarbeitet“, ausgewertet in `_partials/abschnitte.html`) | Seiten / Rechtliches |
+| `content/lizenzen.md` + `layouts/_partials/lizenzen/` | Seite `/lizenzen/`: Einleitung (`body`) und `schluss` aus dem CMS; die **Liste entsteht beim Build automatisch** aus allen Lizenzdateien in `static/` (`OFL-Name.txt`, `LICENSE-Name.txt`). Jede Schriftdatei braucht eine Lizenzdatei im selben Ordner, sonst roter Kasten in der Vorschau, Abbruch in Produktion. Ordner `werkstatt` = nur Vorschau. | Seiten → Lizenzen |
 | `assets/images/uploads/` | alle Bilder, Pfad in Inhalten `/images/uploads/…` | Medien |
 | `layouts/` | eigenes Theme (Hugo ≥ 0.146-Struktur: `baseof.html`, `home.html`, `page.html`, `_partials/`, `_shortcodes/`, `_markup/`) | |
 | `assets/css/main.css` | Design (Tokens in `:root`, dunkle Variante doppelt: Media-Query + `[data-theme="dark"]`). **Keine Farbwerte**, die kommen aus `data/design.yaml` über die Vorlage `assets/css/farben.css`. | |
@@ -67,4 +68,5 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 - [ ] Seite auf Handy- (390 px) und Desktop-Breite angesehen, hell und dunkel, ohne horizontales Scrollen.
 - [ ] Bilder haben Alt-Text; neue Fotos haben Credit.
 - [ ] Alte Adressen geändert? → `static/_redirects` ergänzt.
+- [ ] Neue Schrift oder fremde Software? → Lizenzdatei daneben (`OFL-Name.txt` / `LICENSE-Name.txt`), erscheint dann automatisch auf `/lizenzen/`.
 - [ ] Doku aktualisiert (siehe Regel 8), offene Punkte in `docs/migration.md`.
