@@ -1,0 +1,29 @@
+{{- /* MOCKUP: Inhalte fest eingetragen, später automatisch aus den Lizenzdateien */ -}}
+{{ define "main" }}
+{{ partial "seitenkopf.html" (dict "seite" . "text" .Description) }}
+{{- $warnung := "" }}
+{{- $werkstatt := "" }}
+{{- if not hugo.IsProduction }}
+  {{- $warnung = `<p class="hinweis">Nur Vorschau – Beispiel für die automatische Prüfung: Zur Schrift <code>static/fonts/neue-schrift-latin-400-normal.woff2</code> fehlt die Lizenzdatei. So lässt sich die Seite nicht veröffentlichen. Bitte <code>OFL-Neue-Schrift.txt</code> daneben legen.</p>` }}
+  {{- $werkstatt = `<h2 id="werkstatt">Nur in der Vorschau: Schriften der Design-Werkstatt</h2>
+<ul class="presse">
+<li><strong>Anton</strong><small>© 2020 The Anton Project Authors · SIL Open Font License 1.1 · <a href="/fonts/werkstatt/OFL-Anton.txt">Lizenztext</a></small></li>
+<li><strong>Big Shoulders Display</strong><small>Google Inc. · SIL Open Font License 1.1 · <a href="/fonts/werkstatt/OFL-Big-Shoulders-Display.txt">Lizenztext</a></small></li>
+<li><strong>Bricolage Grotesque</strong><small>© 2022 The Bricolage Grotesque Project Authors · SIL Open Font License 1.1 · <a href="/fonts/werkstatt/OFL-Bricolage-Grotesque.txt">Lizenztext</a></small></li>
+<li><strong>Work Sans</strong><small>© 2019 The Work Sans Project Authors · SIL Open Font License 1.1 · <a href="/fonts/werkstatt/OFL-Work-Sans.txt">Lizenztext</a></small></li>
+</ul>` }}
+{{- end }}
+{{- $liste := printf `<h2 id="schriften">Schriften</h2>
+<ul class="presse">
+<li><strong>Atkinson Hyperlegible Next</strong><small>© 2020-2024 The Atkinson Hyperlegible Next Project Authors · SIL Open Font License 1.1 · <a href="/fonts/OFL-Atkinson-Hyperlegible-Next.txt">Lizenztext</a></small></li>
+<li><strong>Shrikhand</strong><small>© 2015 Jonny Pinhorn · SIL Open Font License 1.1 · <a href="/fonts/OFL-Shrikhand.txt">Lizenztext</a></small></li>
+</ul>
+<h2 id="software">Software</h2>
+<ul class="presse">
+<li><strong>Sveltia CMS</strong><small>Redaktionssystem für das Team · © 2026 Kohei Yoshino · MIT-Lizenz · <a href="/admin/sveltia-cms-LICENSE.txt">Lizenztext</a></small></li>
+</ul>
+%s
+<p><small>Diese Liste entsteht beim Bauen der Seite automatisch aus den Lizenzdateien. Fotos, Logos und Texte sind nicht frei lizenziert, siehe <a href="/impressum/">Impressum</a> und die Bildnachweise bei den Fotos.</small></p>` $werkstatt }}
+{{- $inhalt := printf `<div class="wrap"><div class="prose">%s%s%s</div></div>` $warnung .Content $liste }}
+{{ partial "abschnitte.html" (dict "seite" . "abschnitte" (slice $inhalt)) }}
+{{ end }}
