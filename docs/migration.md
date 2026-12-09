@@ -92,6 +92,7 @@ Alle Platzhalter sind im Text mit **`[BITTE ERGÄNZEN: …]`** oder **`[BITTE PR
 - [ ] **Lizenz Lade-Logo (SVGator):** Lade-Logo am 03.12.2026 auf Wunsch von Johannes **ausgeschaltet** (`lade_logo: false`), bis es mit passendem Tarif ohne Wasserzeichen neu exportiert ist. Siehe [cms-aufgaben.md, Abschnitt D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
 - [x] ~~**AGB § 7 „unwiderruflich“.**~~ (03.12.2026, Auftrag Johannes: Absatz „Recht am eigenen Bild“ neu, mit Widerspruch per Mail und Verweis auf die Datenschutzerklärung)
 - [ ] **Festival-App, Datenschutz (Update 2027):** Die App unter app.fruchtfolge.live verweist auf die Datenschutzerklärung der Webseite, die beschreibt die App aber nicht. Mit dem nächsten App-Update entweder eine eigene Datenschutzerklärung in der App oder einen eigenen Abschnitt hier ergänzen (welche Daten die App verarbeitet, z. B. Konten, Bestellungen).
+- [x] ~~**Blind-Bird-Tickets 2027 auf der Webseite**~~ (09.12.2026: Menüpunkt „Tickets“, Knopf und Ticket-Kasten auf der Startseite, Seite /tickets/; Link zum SumUp-Shop, 40 €, Hardticket. Shop bewusst nicht eingebettet, nur verlinkt.)
 - [ ] **Jahrgang 2027**: Line-up, Tickets, Titelbild, Untertitel. Die Startseite zeigt bis dahin den Termin (3./4.9.2027) und den Rückblick auf 2026.
 - [x] ~~**Startbereich der Startseite**: Hintergrundfoto der Geburtstagsfeier 2025 austauschen.~~ (03.12.2026: feierndes Publikum bei Nacht 2026, Foto Alex Meine; im CMS unter *Einstellungen → Startbereich* jederzeit änderbar)
 

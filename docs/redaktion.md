@@ -243,3 +243,12 @@ Veröffentlichen heißt: Ein **Pull Request** von `dev` nach `main` wird **gemer
 | Ich bin **unsicher** | Lieber fragen: technik@fruchtfolge.live |
 
 **Wen fragen?** Die Admins (siehe Liste in [docs/betrieb.md](betrieb.md#konten-und-dienste)) oder per Mail an **technik@fruchtfolge.live**.
+
+### Tickets verkaufen
+
+**Einstellungen → Allgemeine Einstellungen → Tickets**
+
+- **Ticket-Status** auf „Jetzt erhältlich“ und **Ticket-Link** (z. B. Link zum Artikel im SumUp-Shop) eintragen.
+- Dann erscheinen: der Knopf oben auf der Startseite, ein großer **Ticket-Kasten** direkt darunter und auf der Seite **/tickets/** (Überschrift, Text, Preis und Knopftext stellst du hier ein).
+- Der Menüpunkt **„Tickets“** steht immer oben im Menü. Den Text der Seite änderst du unter **Seiten → Tickets**.
+- Shop **nicht einbetten**, nur verlinken (Datenschutz).

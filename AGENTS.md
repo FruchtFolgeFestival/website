@@ -24,7 +24,7 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 
 | Pfad | Inhalt | Im CMS als |
 |---|---|---|
-| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets, Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
+| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets (`status`, `url`, `hinweis`, Ticket-Kasten: `titel`, `preis`, `knopf`, `text`), Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
 | `content/festivals/<jahr>.md` | Jahrgang: `jahr`, `art` (festival/vorgeschichte), `status` (geplant/vorbei), `datum_von`, `datum_bis`, `ort`, `untertitel`, `titelbild(_alt)`, `aftermovie`, `lineup[]`, `galerie[]` (`bild`, `alt`, `credit`, optional `gruppe` = Zwischenüberschrift, z. B. Bandname), `unterstuetzer[]`, Markdown-Text = Einleitung | Festival-Jahrgänge |
 | `lineup[]` | `name`, `art` (act/programmpunkt), `herkunft[]` (ISO-Codes, siehe `data/laender.yaml`), `genre`, `beschreibung`, `bild`, `bild_alt`, `bild_credit`, `links[]` (`typ`, `url`), `tag`, `von`, `bis`, `buehne`. **Eine** Liste für Line-up **und** Timetable. | |
 | `content/festivals/_index.md` | Archiv-Übersicht, erreichbar unter `/archiv/` (`url: /archiv/`) | Seiten → Archiv |
