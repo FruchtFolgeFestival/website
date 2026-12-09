@@ -52,5 +52,5 @@
     {{- end }}
     {{- $set = slice (printf "%s %dw" $fallback.RelPermalink $fallback.Width) }}
   {{- end }}
-<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}"{{ with .klasse }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else if not .sofort }} loading="lazy"{{ end }} decoding="async">
+<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}"{{ with .klasse }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ end }}{{ if or (hugo.Data).festival.lade_logo (not (or .eager .sofort)) }} loading="lazy"{{ end }} decoding="async">
 {{- end -}}

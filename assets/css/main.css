@@ -160,6 +160,7 @@ h3, .karten-titel { font-size: calc(var(--d-scale) * 1.6rem); line-height: 1.05;
 /* ---------- Lade-Logo (beim Ankommen; theme.js entscheidet, site.js steuert) ---------- */
 .lader { display: none; }
 html.lade-logo .lader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; animation: lader-notbremse .4s ease 16s forwards; }
+html.warte .page { display: none; } /* Stufe 1: nur die Animation lädt (theme.js) */
 html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s 16.4s forwards; }
 .lader-grund { position: absolute; inset: 0; background: var(--dark); }
 .lader-logo { position: relative; width: min(60vw, 300px); aspect-ratio: 458 / 454; transform-origin: 0 0; }

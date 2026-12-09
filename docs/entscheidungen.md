@@ -185,8 +185,9 @@ Stand: 20.11.2026
 - **Kontext:** Das Lade-Logo (ADR-16) sollte die Ladezeit überbrücken. Tatsächlich lief es auch, wenn die Seite schon da war (schnelles Netz, Cache), und verschwand bei langsamen Verbindungen nach 2,5 s, bevor die Seite fertig war.
 - **Entscheidung:**
   - **Erscheinen, wenn geladen werden muss:** erster Besuch oder geänderter „Stand“ (CSS, Skripte, Titelbild der Startseite → Prüfsumme in `theme.js`). Erkannt daran, ob `theme.js` aus dem Cache kam (Resource Timing). Weiterhin **kein Speichern im Browser**.
-  - **Animation zuerst:** `preload` mit `fetchpriority="high"`, Schriften niedrig.
+  - **Animation zuerst, in zwei Stufen:** Nur eine höhere Priorität reichte nicht (die Drosselung in den Browser-Werkzeugen und viele Netze teilen die Bandbreite gleichmäßig auf). Deshalb hält die Seite Bilder und Schriften zurück, bis die Animation da ist (Klasse `warte`, alle Bilder `lazy`, keine Schrift-Preloads), spätestens 6 s.
+  - **Kleinere Datei:** Pfad-Koordinaten auf 2 Nachkommastellen gerundet, mit Fehlerausgleich (56 → 42 KB übertragen). 1 Nachkommastelle wäre noch kleiner (31 KB), verändert aber feine Linien sichtbar.
   - **Bleiben, bis alles geladen ist:** fertiges Logo pulsiert, spätestens nach 15 s andocken (Notbremse 16 s).
   - **Testschalter:** `?lade-logo=<Sekunden>` simuliert eine langsame Seite; Knöpfe in der Design-Werkstatt.
-- **Folgen:** Wiederkehrende Besucher ohne Änderung sehen keine Animation. Bei langsamen Netzen verdeckt das Logo die halb geladene Seite länger. Ob die Animation bei sehr langsamen Netzen wirklich zuerst ankommt, hängt von der Priorisierung bei Cloudflare ab.
+- **Folgen:** Wiederkehrende Besucher ohne Änderung sehen keine Animation. Beim ersten Besuch startet das Titelbild erst nach der Animation (Lighthouse merkt das: großes Bild „lazy“). Bei langsamen Netzen verdeckt das Logo die halb geladene Seite länger. Ob die Animation bei sehr langsamen Netzen wirklich zuerst ankommt, hängt von der Priorisierung bei Cloudflare ab.
 - **Verworfen:** Stand in `localStorage` merken (wäre Speicherung im Browser).

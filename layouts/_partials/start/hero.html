@@ -10,7 +10,7 @@
   {{- if not hugo.IsProduction }}
   {{- /* Nur für die Design-Werkstatt (Startbereich-Varianten "Logo groß" und "Riesen-Typo") */}}
   {{- with resources.Get "images/marke/logo.png" }}{{ with .Process "resize 520x webp q85" }}
-  <img class="hero-giant" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+  <img class="hero-giant" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""{{ if (hugo.Data).festival.lade_logo }} loading="lazy"{{ end }}>
   {{- end }}{{ end }}
   {{- end }}
   <div class="wrap hero-inner">
@@ -38,7 +38,7 @@
     <div class="hero-art">
       {{- if not hugo.IsProduction }}
       {{- with resources.Get "images/marke/logo.png" }}{{ with .Process "resize 760x webp q85" }}
-      <img class="hero-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Logo des Fruchtfolgefestivals: Rotklee mit den Buchstaben FFF und Wurzeln">
+      <img class="hero-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Logo des Fruchtfolgefestivals: Rotklee mit den Buchstaben FFF und Wurzeln"{{ if (hugo.Data).festival.lade_logo }} loading="lazy"{{ end }}>
       {{- end }}{{ end }}
       {{- end }}
       <p class="sticker"><span>{{ partial "datum.html" (dict "von" .Params.datum_von "bis" .Params.datum_bis "kurz" true) | replaceRE `\d{4}$` "" }}</span><span class="jahr">{{ .Params.jahr }}</span></p>

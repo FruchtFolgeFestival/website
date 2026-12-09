@@ -26,7 +26,26 @@
       var ich = document.currentScript && performance.getEntriesByName ? performance.getEntriesByName(document.currentScript.src)[0] : null;
       var imCache = ich && ich.encodedBodySize > 0 ? ich.transferSize === 0 : null; // null = Browser verrät es nicht
       var zeigen = imCache === null ? (neu && !vonUns) : !imCache;
-      if (!ruhig && (test || zeigen)) html.classList.add('lade-logo');
+      if (!ruhig && (test || zeigen)) {
+        html.classList.add('lade-logo');
+        // Stufe 1: Nur die Animation laden. Der Seiteninhalt bleibt so lange ausgeblendet (Klasse warte),
+        // dadurch fordert der Browser Bilder und Schriften noch nicht an (alle Bilder sind loading="lazy").
+        // Stufe 2, sobald die Animation da ist (spätestens nach 6 s): Inhalt einblenden, Rest lädt.
+        var vor = document.querySelector('link[rel="preload"][as="image"]');
+        if (vor) {
+          html.classList.add('warte');
+          var weiter = function () {
+            if (!html.classList.contains('warte')) return;
+            html.classList.remove('warte');
+            document.dispatchEvent(new Event('lade-stufe2'));
+          };
+          var da = performance.getEntriesByName ? performance.getEntriesByName(vor.href)[0] : null;
+          if (da && da.responseEnd > 0) weiter();
+          vor.addEventListener('load', weiter);
+          vor.addEventListener('error', weiter);
+          setTimeout(weiter, 6000);
+        }
+      }
     }
   } catch (e) { /* dann eben ohne Lade-Logo */ }
 })();
