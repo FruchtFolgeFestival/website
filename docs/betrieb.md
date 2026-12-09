@@ -212,14 +212,13 @@ Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen �
   - `assets/images/marke/logo-animiert.svg` (die Animation)
 - **An/aus:** CMS → Einstellungen → „Lade-Logo beim Ankommen zeigen“.
 - **Testen:** Adresse mit `?lade-logo` öffnen (zeigt es immer), in der Vorschau auch über den Knopf „Lade-Logo zeigen“ in der Design-Werkstatt.
-- **Lizenz:** SVGator-Starter-Tarif bezahlt (Rechnung vom 05.03.2026). Die Datei stammt aus einem Export mit Wasserzeichen; am 09.12.2026 wurden das Abzeichen „Made with svgator“ und die Sperre (Animation läuft nur mit Abzeichen, CSS `:has(…)`) entfernt. Die Animation ist unverändert (82 Einzelbilder vorher/nachher pixelgleich).
 - **Sicherheitsregeln:** Die SVG-Datei bringt ihr Animations-CSS selbst mit. Für `/images/marke/*` gilt deshalb in `static/_headers` eine eigene CSP (`style-src 'unsafe-inline'`, sonst nichts).
 - **Kosten:** 236 KB (übertragen etwa 56 KB), wird nur geladen, wenn das Lade-Logo wirklich erscheint. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
 
-**Neue Animation einbauen** (z. B. neuer SVGator-Export):
+**Neue Animation einbauen** (z. B. neuer Export aus dem Animationsprogramm):
 
-1. Mit bezahltem SVGator-Tarif (ab Starter) als SVG (CSS-Animation) exportieren, z. B. `LOGO.svg`. Nur dann ist kein Wasserzeichen drin. Steht im Export „Made with svgator“ oder `:has(` im CSS, ist es ein Export mit Wasserzeichen.
-2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast).
+1. Im Animationsprogramm als SVG mit CSS-Animation exportieren, z. B. `LOGO.svg`.
+2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast und Export-Kennungen).
 3. Liegt das Logo auf der Zeichenfläche anders als bisher (bisher x 371–829, y 373–827 von 1200), den Ausschnitt in `main.css` (`.lader-bild img`) anpassen. Ändert sich die sichtbare Dauer, `ANIMATION` in `site.js` anpassen.
 4. Das letzte Bild der Animation muss genau wie `assets/images/marke/logo.png` aussehen, sonst springt es beim Andocken.
 5. `./build.sh`, mit `?lade-logo` ansehen (Handy und Desktop, hell und dunkel).

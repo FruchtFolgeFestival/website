@@ -1,17 +1,11 @@
 <!-- Animiertes Logo für das Lade-Logo (layouts/_partials/lade-logo.html).
-     Quelle: LOGO.svg (SVGator, bearbeitet in Inkscape). Für die Seite angepasst mit
-     werkzeuge/logo-animiert.py: eingebettetes CSS ausgepackt (CSP), Dauer 3000ms -> 2000ms,
-     Inkscape-Metadaten entfernt.
-     SVGator-Wasserzeichen samt Sperre entfernt (Starter-Tarif bezahlt, Rechnung vom 05.03.2026).
+     Aufbereitet mit werkzeuge/logo-animiert.py: eingebettetes CSS ausgepackt (CSP), Dauer 2000ms.
      Siehe docs/betrieb.md, Abschnitt „Lade-Logo“. -->
 <svg
    id="logo"
    viewBox="0 0 1200 1200"
    shape-rendering="geometricPrecision"
    text-rendering="geometricPrecision"
-   project-id="3847c38e7a0544729a6a481566944039"
-   export-id="7d4c565452ff4953af723379ba653f9c"
-   cached="false"
    version="1.1"
   
   

@@ -129,8 +129,7 @@ Diese Einträge beziehen sich noch auf 2026 und müssen für 2027 geprüft werde
 Diese Punkte bitte **nicht allein** ändern:
 
 - [x] ~~**AGB § 9 vs. Festival-ABC:** Kartenzahlung.~~ (erledigt 03.12.2026: AGB § 9 angepasst)
-- [x] ~~**Lizenz des animierten Logos.**~~ (09.12.2026: Der SVGator-Starter-Tarif war bezahlt, Rechnung vom 05.03.2026 liegt vor. Das Wasserzeichen ist aus der Datei entfernt, die Animation ist unverändert.)
-- [x] ~~**Lade-Logo wieder einschalten.**~~ (09.12.2026: nach Klärung der Lizenz auf `dev` wieder eingeschaltet, geht mit der nächsten Veröffentlichung live. Abschalten unter **Einstellungen → Lade-Logo beim Ankommen zeigen**.)
+- [x] ~~**Lade-Logo wieder einschalten.**~~ (09.12.2026: wieder eingeschaltet, geht mit der nächsten Veröffentlichung live. Abschalten unter **Einstellungen → Lade-Logo beim Ankommen zeigen**.)
 - [x] ~~**Über uns:** 2025 als erstes Festival?~~ (03.12.2026, Johannes: bleibt so, auf der Webseite gilt 2025 als erstes Festival)
 
 ---
