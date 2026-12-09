@@ -10,3 +10,5 @@ node_modules/
 Thumbs.db
 *.swp
 .vorschau-screenshots/
+# Python-Cache (z. B. von werkzeuge/)
+__pycache__/
