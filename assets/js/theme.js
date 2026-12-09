@@ -3,6 +3,7 @@
 // Außerdem: Entscheidung, ob das Lade-Logo gezeigt wird (muss ebenfalls vor dem ersten Zeichnen passieren).
 (function () {
   var html = document.documentElement;
+  html.setAttribute('data-stand', STAND); // Stand von Design und Skripten (head.html)
   html.classList.remove('no-js');
   html.classList.add('js');
   try {
@@ -21,7 +22,12 @@
       var neu = !nav || nav.type === 'navigate';
       var vonUns = document.referrer.indexOf(location.origin + '/') === 0;
       var test = /[?&]lade-logo(&|=|$)/.test(location.search);
-      if (!ruhig && (test || (neu && !vonUns))) html.classList.add('lade-logo');
+      // Schon mal hier gewesen? Dann kommt dieses Skript aus dem Browser-Cache (0 Bytes übers Netz).
+      // Nichts wird gespeichert, wir lesen nur, ob der Browser die Datei gerade laden musste.
+      var ich = document.currentScript && performance.getEntriesByName ? performance.getEntriesByName(document.currentScript.src)[0] : null;
+      var imCache = ich && ich.encodedBodySize > 0 ? ich.transferSize === 0 : null; // null = Browser verrät es nicht
+      var zeigen = imCache === null ? (neu && !vonUns) : !imCache;
+      if (!ruhig && (test || zeigen)) html.classList.add('lade-logo');
     }
   } catch (e) { /* dann eben ohne Lade-Logo */ }
 })();

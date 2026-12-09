@@ -142,7 +142,7 @@
   // blendet nur der Hintergrund aus. Notbremse ohne JavaScript-Ablauf: CSS-Animation in main.css.
   function ladeLogo() {
     if (!html.classList.contains('lade-logo')) return;
-    var ANIMATION = 1140, HOECHSTENS = 2500, BILD_BIS = 1200, FLUG = 700;
+    var ANIMATION = 1140, HOECHSTENS = 15000, BILD_BIS = 6000, FLUG = 700;
     var lader = document.getElementById('lader');
     var flug = lader && lader.querySelector('.lader-logo');
     var bild = flug && flug.querySelector('img');
