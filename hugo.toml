@@ -68,6 +68,12 @@ buildFuture = true
 # Hauptmenü (Reihenfolge über weight)
 [menus]
   [[menus.main]]
+    name = "Tickets"
+    pageRef = "/tickets"
+    weight = 5
+    [menus.main.params]
+      hervorheben = true
+  [[menus.main]]
     name = "Festival"
     pageRef = "/"
     weight = 10

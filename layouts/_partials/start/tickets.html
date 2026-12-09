@@ -1,0 +1,19 @@
+{{- /* Ticket-Kasten (Startseite und Seite /tickets/). Inhalte aus den Einstellungen → Tickets.
+     Erscheint nur, wenn der Ticket-Status „verfuegbar“ ist und ein Link eingetragen ist. */ -}}
+{{- $t := (hugo.Data).festival.tickets }}
+{{- if and (eq $t.status "verfuegbar") $t.url }}
+<div class="wrap">
+  <div class="ticket-box">
+    <div class="ticket-text">
+      <p class="ticket-sticker" aria-hidden="true">Jetzt!</p>
+      <h2 id="tickets">{{ $t.titel | default "Tickets" }}</h2>
+      {{- with $t.text }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
+    </div>
+    <div class="ticket-kauf">
+      {{- with $t.preis }}<p class="ticket-preis">{{ . }}</p>{{ end }}
+      <a class="btn btn-primary" href="{{ $t.url }}" rel="noopener">{{ $t.knopf | default "Tickets kaufen" }}<span class="visually-hidden"> (Ticketshop, externe Seite)</span> ↗</a>
+      {{- with $t.hinweis }}<p class="ticket-klein">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+</div>
+{{- end }}

@@ -1,0 +1,8 @@
+{{- /* Seite /tickets/: Ticket-Kasten + Fließtext aus dem CMS */ -}}
+{{ define "main" }}
+{{ partial "seitenkopf.html" (dict "seite" . "text" .Description) }}
+{{- $abschnitte := slice }}
+{{- with partial "start/tickets.html" . | strings.TrimSpace }}{{ $abschnitte = $abschnitte | append . }}{{ end }}
+{{- with .Content }}{{ $abschnitte = $abschnitte | append (printf `<div class="wrap"><div class="prose">%s</div></div>` .) }}{{ end }}
+{{ partial "abschnitte.html" (dict "seite" . "abschnitte" $abschnitte) }}
+{{ end }}

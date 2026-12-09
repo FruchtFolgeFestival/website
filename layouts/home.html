@@ -7,6 +7,9 @@
 
 {{- $abschnitte := slice }}
 
+{{- /* 0. Tickets (nur wenn gerade Tickets erhältlich sind) */}}
+{{- with partial "start/tickets.html" . | strings.TrimSpace }}{{ $abschnitte = $abschnitte | append . }}{{ end }}
+
 {{- /* 1. Neuigkeiten (die 3 neuesten) */}}
 {{- with partial "start/news.html" . | strings.TrimSpace }}{{ $abschnitte = $abschnitte | append . }}{{ end }}
 

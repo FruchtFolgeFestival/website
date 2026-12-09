@@ -20,9 +20,14 @@ startseite:
 # Tickets
 tickets:
   # Erlaubte Werte: "bald", "verfuegbar", "ausverkauft", "keine"
-  status: "bald"
-  url: ""
+  status: "verfuegbar"
+  url: "https://fruchtfolgefestival.sumupstore.com/"
   hinweis: "Einlass ab 18 Jahren."
+  # Ticket-Kasten auf der Startseite und der Seite /tickets/ (nur sichtbar, wenn Status = verfuegbar)
+  titel: "Early-Bird-Tickets 2027"
+  preis: "[BITTE ERGÄNZEN: Preis]"
+  knopf: "Early Bird sichern"
+  text: "Die ersten Tickets für den **3. und 4. September 2027** sind da! Wer früh zuschlägt, ist günstiger dabei. Das Ticket gilt für **beide Tage**, **Parken und Camping inklusive**. Nur solange der Vorrat reicht."
 
 # Anfahrt
 anfahrt:
