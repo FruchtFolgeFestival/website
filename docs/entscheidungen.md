@@ -163,7 +163,7 @@ Stand: 20.11.2026
   - **Barrierefreiheit:** bei `prefers-reduced-motion` kein Lade-Logo; `aria-hidden`; jede Eingabe überspringt; ohne JavaScript nichts davon.
   - **Datei:** eigene SVG als `<img loading="lazy">` (das ausgeblendete Bild wird nicht geladen). Das eingebettete CSS wird beim Aufbereiten ausgepackt (`werkzeuge/logo-animiert.py`), weil die CSP keine `data:`-Stylesheets erlaubt; für `/images/marke/*` gilt eine eigene CSP mit `style-src 'unsafe-inline'`.
   - **Abschaltbar** im CMS (Einstellungen → Lade-Logo).
-- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch. Die Lizenzfrage (SVGator-Wasserzeichen ausgeblendet) ist offen, siehe [cms-aufgaben.md, D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
+- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch. Lizenz: geklärt am 09.12.2026 (SVGator-Starter-Tarif bezahlt, Rechnung vom 05.03.2026). Wasserzeichen samt Sperre aus der Datei entfernt, Animation unverändert.
 - **Verworfen:** Lade-Logo bei jedem Seitenwechsel (zu oft, kostet jedes Mal Zeit); „Sitzung merken“ per `sessionStorage` (wäre zusätzliche Speicherung).
 
 ## ADR-17: Seite „Lizenzen“ entsteht automatisch beim Build (Dez. 2026)
