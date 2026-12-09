@@ -96,7 +96,7 @@ Links siehst du die **Bereiche**:
   - Dann erscheint auf der Startseite der Knopf **„Tickets kaufen“**.
 - **Text oben auf der Startseite:** **Einstellungen** → **Startbereich der Startseite** (Überzeile, Überschrift, Text, Hintergrundfoto).
   - Die **Überzeile** ist die kleine farbige Zeile über der Überschrift (z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“). Text ändern oder das Feld leeren, dann gibt es keine Zeile.
-- **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. In der Vorschau zeigt der Knopf **„Lade-Logo zeigen“** in der Design-Werkstatt es jederzeit noch einmal.
+- **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. Es erscheint nur, wenn der Browser die Seite neu laden muss (erster Besuch oder nach Änderungen, auch am Titelbild). Zum Ausprobieren: in der Vorschau Design-Werkstatt → **„Lade-Logo testen“** (echt, 2 s, 5 s, 10 s), oder an die Adresse `?lade-logo=5` anhängen.
 
 ### Eintrag im Festival-ABC hinzufügen oder ändern
 

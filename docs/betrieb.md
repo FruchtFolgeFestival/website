@@ -199,11 +199,16 @@ In allen Vorschau-Builds (und lokal) steht im gestreiften **Vorschau-Banner** ob
 
 ## Lade-Logo
 
-Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen …) wächst das animierte Klee-Logo in der Mitte. Sobald die Animation fertig **und** die Seite geladen ist, fliegt es genau auf das Logo im Kopf, der Hintergrund blendet aus.
+Muss der Browser die Seite **(neu) laden**, spielt das animierte Klee-Logo im Vollbild, während die Seite im Hintergrund lädt. Ist die Animation fertig, bleibt das fertige Logo stehen (pulsiert leicht), bis **alles geladen** ist. Dann fliegt es genau auf das Logo im Kopf, der Hintergrund blendet aus.
 
-- **Nicht** bei Klicks innerhalb der Seite, beim Neuladen, bei Zurück/Vor, ohne JavaScript und wenn im Gerät „Bewegung reduzieren“ an ist.
-- **Zeiten** (in `assets/js/site.js`, Funktion `ladeLogo`): Animation sichtbar fertig nach `ANIMATION` = 1140 ms; lädt die Seite länger, pulsiert das fertige Logo leicht; spätestens bei `HOECHSTENS` = 2500 ms ab Seitenaufruf dockt es an. Kommt die SVG-Datei nicht bis `BILD_BIS` = 1200 ms, blendet nur der Hintergrund aus. Tippen, Klicken, Scrollen oder eine Taste überspringen.
-- **Notbremse:** Läuft das Skript nicht zu Ende, blendet eine CSS-Animation in `main.css` den Lader nach knapp 4 s aus.
+- **Wann es erscheint** (entschieden in `assets/js/theme.js` vor dem ersten Zeichnen):
+  - beim **ersten Besuch** (nichts im Browser-Cache),
+  - nach einer **Änderung** an Design (CSS), Skripten oder dem **Titelbild der Startseite**: Daraus entsteht beim Build ein „Stand“ (`head.html`), der in `theme.js` landet. Ändert sich der Stand, hat `theme.js` eine neue Adresse und muss neu geladen werden.
+  - Erkennen, ob `theme.js` aus dem Cache kam: `performance.getEntriesByName(…)` (0 Bytes übertragen = Cache). Verrät der Browser das nicht, gilt die alte Regel: nur beim Ankommen von außen, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück.
+- **Nie** ohne JavaScript und wenn im Gerät „Bewegung reduzieren“ an ist.
+- **Reihenfolge:** Die Animation wird im `<head>` als Erstes angefordert (`preload`, `fetchpriority="high"`), Schriften mit niedriger Priorität.
+- **Zeiten** (in `assets/js/site.js`, Funktion `ladeLogo`): Animation sichtbar fertig nach `ANIMATION` = 1140 ms; lädt die Seite länger, pulsiert das fertige Logo; spätestens bei `HOECHSTENS` = 15 s ab Seitenaufruf dockt es an. Kommt die SVG-Datei nicht bis `BILD_BIS` = 6 s, blendet nur der Hintergrund aus. Tippen, Klicken, Scrollen oder eine Taste überspringen.
+- **Notbremse:** Läuft das Skript nicht zu Ende, blendet eine CSS-Animation in `main.css` den Lader nach gut 16 s aus.
 - **Dateien:**
   - `layouts/_partials/lade-logo.html` (Markup, nur wenn `lade_logo: true` in `data/festival.yaml`)
   - `assets/js/theme.js` (Entscheidung vor dem ersten Zeichnen, Klasse `lade-logo` an `<html>`)
@@ -211,9 +216,13 @@ Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen �
   - `assets/css/main.css` (Abschnitt „Lade-Logo“, inklusive Ausschnitt des Logos)
   - `assets/images/marke/logo-animiert.svg` (die Animation)
 - **An/aus:** CMS → Einstellungen → „Lade-Logo beim Ankommen zeigen“.
-- **Testen:** Adresse mit `?lade-logo` öffnen (zeigt es immer), in der Vorschau auch über den Knopf „Lade-Logo zeigen“ in der Design-Werkstatt.
+- **Testen** (funktioniert auch auf der echten Seite, jedes Neuladen zeigt es wieder, solange der Zusatz in der Adresse steht):
+  - `?lade-logo` zeigt es immer, mit der echten Ladezeit.
+  - `?lade-logo=5` tut so, als bräuchte die Seite 5 Sekunden (beliebige Zahl, höchstens 60; ab 15 s greift `HOECHSTENS`).
+  - In der Vorschau: Design-Werkstatt → „Lade-Logo testen“ → **echt / 2 s / 5 s / 10 s**.
+  - Echte langsame Netze: Browser-Entwicklertools → Netzwerk → Drosselung (z. B. „Slow 4G“) und „Cache deaktivieren“, dann mit `?lade-logo` neu laden.
 - **Sicherheitsregeln:** Die SVG-Datei bringt ihr Animations-CSS selbst mit. Für `/images/marke/*` gilt deshalb in `static/_headers` eine eigene CSP (`style-src 'unsafe-inline'`, sonst nichts).
-- **Kosten:** 236 KB (übertragen etwa 56 KB), wird nur geladen, wenn das Lade-Logo wirklich erscheint. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
+- **Kosten:** 236 KB (übertragen etwa 56 KB), danach aus dem Cache. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
 
 **Neue Animation einbauen** (z. B. neuer Export aus dem Animationsprogramm):
 

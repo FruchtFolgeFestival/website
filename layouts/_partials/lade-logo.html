@@ -1,9 +1,10 @@
 {{- /* Lade-Logo: Das animierte Klee-Logo wächst beim Ankommen in der Mitte und dockt nach dem Laden
      an das Logo im Kopf an (assets/js/site.js, Funktion ladeLogo).
      Ob es erscheint, entscheidet assets/js/theme.js vor dem ersten Zeichnen (Klasse lade-logo an <html>):
-     nur beim Ankommen von außen, nie bei „Bewegung reduzieren“, nie ohne JavaScript.
+     wenn der Browser laden muss (erster Besuch, Änderung an Design, Skripten oder Titelbild), nie bei
+     „Bewegung reduzieren“, nie ohne JavaScript. Testen: ?lade-logo bzw. ?lade-logo=<Sekunden>.
      Abschalten: CMS → Einstellungen → „Lade-Logo beim Ankommen zeigen“ (data/festival.yaml, lade_logo).
-     Das Bild ist loading="lazy": Solange der Lader ausgeblendet ist (display: none), lädt der Browser es nicht. */ -}}
+     Angefordert wird das Bild schon in head.html (preload), damit es vor dem Rest der Seite ankommt. */ -}}
 {{- with resources.Get "images/marke/logo-animiert.svg" | fingerprint }}
 <div class="lader" id="lader" aria-hidden="true">
   <div class="lader-grund"></div>
