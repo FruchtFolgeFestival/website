@@ -155,7 +155,7 @@ Stand: 20.11.2026
 
 ## ADR-16: Lade-Logo beim Ankommen, dockt ans Kopf-Logo an (Nov. 2026)
 
-- **Kontext:** Der Verein hat eine Animation des Klee-Logos (SVGator-Export). Sie soll beim Laden gezeigt werden und danach ins Logo im Kopf übergehen. Gleichzeitig gilt: keine externen Ressourcen, strenge CSP, barrierearm, die Seite soll schnell bleiben.
+- **Kontext:** Der Verein hat eine Animation des Klee-Logos. Sie soll beim Laden gezeigt werden und danach ins Logo im Kopf übergehen. Gleichzeitig gilt: keine externen Ressourcen, strenge CSP, barrierearm, die Seite soll schnell bleiben.
 - **Entscheidung** (nach Mockup mit Einstellungen, Standardwerte übernommen):
   - **Nur beim Ankommen von außen**, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück. Entschieden in `theme.js` vor dem ersten Zeichnen über `document.referrer` und den Navigationstyp. **Kein Speichern im Browser**, deshalb keine Änderung der Datenschutzerklärung nötig.
   - **Tempo „schneller“:** Dauer der Datei 2 s statt 3 s, sichtbar fertig nach etwa 1,14 s.
@@ -163,7 +163,7 @@ Stand: 20.11.2026
   - **Barrierefreiheit:** bei `prefers-reduced-motion` kein Lade-Logo; `aria-hidden`; jede Eingabe überspringt; ohne JavaScript nichts davon.
   - **Datei:** eigene SVG als `<img loading="lazy">` (das ausgeblendete Bild wird nicht geladen). Das eingebettete CSS wird beim Aufbereiten ausgepackt (`werkzeuge/logo-animiert.py`), weil die CSP keine `data:`-Stylesheets erlaubt; für `/images/marke/*` gilt eine eigene CSP mit `style-src 'unsafe-inline'`.
   - **Abschaltbar** im CMS (Einstellungen → Lade-Logo).
-- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch. Die Lizenzfrage (SVGator-Wasserzeichen ausgeblendet) ist offen, siehe [cms-aufgaben.md, D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
+- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch.
 - **Verworfen:** Lade-Logo bei jedem Seitenwechsel (zu oft, kostet jedes Mal Zeit); „Sitzung merken“ per `sessionStorage` (wäre zusätzliche Speicherung).
 
 ## ADR-17: Seite „Lizenzen“ entsteht automatisch beim Build (Dez. 2026)

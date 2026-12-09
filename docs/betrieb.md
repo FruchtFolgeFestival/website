@@ -24,7 +24,7 @@ Diese Seite beschreibt, **wie die Webseite läuft**, **wo was eingestellt ist** 
 
 | | Adresse |
 |---|---|
-| Produktion | <https://fruchtfolge.live> (vor dem DNS-Umzug: <https://fruchtfolge.technik-7e1.workers.dev>) |
+| Produktion | <https://fruchtfolge.live> (live seit 09.12.2026; vorher <https://fruchtfolge.technik-7e1.workers.dev>) |
 | Vorschau (Branch `dev`) | <https://dev-fruchtfolge.technik-7e1.workers.dev> |
 | Vorschau anderer Branches | `https://<branch-name>-fruchtfolge.technik-7e1.workers.dev` |
 | CMS | `/admin` auf allen drei Adressen (speichert immer auf `dev`) |
@@ -213,12 +213,12 @@ Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen �
 - **An/aus:** CMS → Einstellungen → „Lade-Logo beim Ankommen zeigen“.
 - **Testen:** Adresse mit `?lade-logo` öffnen (zeigt es immer), in der Vorschau auch über den Knopf „Lade-Logo zeigen“ in der Design-Werkstatt.
 - **Sicherheitsregeln:** Die SVG-Datei bringt ihr Animations-CSS selbst mit. Für `/images/marke/*` gilt deshalb in `static/_headers` eine eigene CSP (`style-src 'unsafe-inline'`, sonst nichts).
-- **Kosten:** 294 KB (übertragen etwa 73 KB), wird nur geladen, wenn das Lade-Logo wirklich erscheint. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
+- **Kosten:** 236 KB (übertragen etwa 56 KB), wird nur geladen, wenn das Lade-Logo wirklich erscheint. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
 
-**Neue Animation einbauen** (z. B. neuer SVGator-Export):
+**Neue Animation einbauen** (z. B. neuer Export aus dem Animationsprogramm):
 
-1. Export als SVG (CSS-Animation) speichern, z. B. `LOGO.svg`.
-2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast).
+1. Im Animationsprogramm als SVG mit CSS-Animation exportieren, z. B. `LOGO.svg`.
+2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast und Export-Kennungen).
 3. Liegt das Logo auf der Zeichenfläche anders als bisher (bisher x 371–829, y 373–827 von 1200), den Ausschnitt in `main.css` (`.lader-bild img`) anpassen. Ändert sich die sichtbare Dauer, `ANIMATION` in `site.js` anpassen.
 4. Das letzte Bild der Animation muss genau wie `assets/images/marke/logo.png` aussehen, sonst springt es beim Andocken.
 5. `./build.sh`, mit `?lade-logo` ansehen (Handy und Desktop, hell und dunkel).
@@ -261,6 +261,6 @@ Diese Punkte konnte bei der Einrichtung niemand aus dem Repo heraus festlegen. B
 - [ ] Exakte DNS-Werte (MX, SPF, DKIM, DMARC, Site-Verifications, `app`-Ziel) aus dem IONOS-Export
 - [ ] Welcher Passwort-Manager wird genutzt, wer hat Zugriff?
 - [ ] Namen der zwei Admins (Owner der GitHub-Organisation und Cloudflare-Mitglieder): [BITTE ERGÄNZEN]
-- [ ] Datum des DNS-Umzugs und des Go-live; danach `SITE_URL` auf `https://fruchtfolge.live/`
+- [x] ~~Datum des DNS-Umzugs und des Go-live~~ (Nameserver → Cloudflare am 07.12.2026, Go-live auf fruchtfolge.live am 09.12.2026); `SITE_URL` auf `https://fruchtfolge.live/` setzen und prüfen
 - [ ] Freigabe der Datenschutzerklärung durch den Vorstand (`entwurf: false`)
 - [ ] Inhaltliche Platzhalter aus [migration.md](migration.md#offene-inhalts-punkte)

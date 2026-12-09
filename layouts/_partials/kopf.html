@@ -17,7 +17,7 @@
         {{- range site.Menus.main }}
         {{- $aktiv := or ($seite.IsMenuCurrent "main" .) ($seite.HasMenuCurrent "main" .) }}
         {{- if and .Page (not $seite.IsHome) (eq .Page.Section $seite.Section) (ne .Page.Section "") }}{{ $aktiv = true }}{{ end }}
-        <li><a href="{{ .URL }}"{{ if $aktiv }} class="aktiv"{{ end }}{{ if $seite.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        <li{{ if .Params.hervorheben }} class="nav-hervor"{{ end }}><a href="{{ .URL }}"{{ if $aktiv }} class="aktiv"{{ end }}{{ if $seite.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
         {{- end }}
       </ul>
       {{- /* Kleine Zeile im Handy-Menü: Fußzeilen-Links, ohne die, die schon oben im Menü stehen */}}

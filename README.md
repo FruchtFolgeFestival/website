@@ -4,7 +4,7 @@ Die Webseite des **Fruchtfolgefestival Förderfreunde e.V.**: ein kleines Stoner
 
 | | Adresse |
 |---|---|
-| **Live-Seite** | <https://fruchtfolge.live> (bis zum DNS-Umzug: <https://fruchtfolge.technik-7e1.workers.dev>) |
+| **Live-Seite** | <https://fruchtfolge.live> (seit 09.12.2026) |
 | **Vorschau** (Branch `dev`, nicht für Suchmaschinen) | <https://dev-fruchtfolge.technik-7e1.workers.dev> |
 | **Redaktion (CMS)** | <https://fruchtfolge.live/admin> |
 | **Technik-Kontakt** | technik@fruchtfolge.live |
@@ -63,7 +63,7 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 │   └── admin/          Sveltia CMS (index.html, config.yml, sveltia-cms.js, LICENSE-Sveltia-CMS.txt)
 ├── archiv-alt/         Originaldaten der alten WordPress-Seite (wird NICHT ausgeliefert)
 ├── docs/               Dokumentation
-├── werkzeuge/          Hilfsskripte (z. B. Lade-Logo aus einem SVGator-Export aufbereiten)
+├── werkzeuge/          Hilfsskripte (z. B. Lade-Logo aus einem Animations-Export aufbereiten)
 ├── build.sh            Build-Skript für Cloudflare und lokal
 ├── wrangler.jsonc      Cloudflare-Konfiguration
 ├── hugo.toml           Hugo-Konfiguration und Menüs

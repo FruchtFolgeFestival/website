@@ -100,8 +100,12 @@ collections:
                   - { label: "Ausverkauft", value: ausverkauft }
                   - { label: "Keine Tickets nötig", value: keine }
                 default: bald
-              - { name: url, label: Ticket-Link (z. B. Eventfrog), widget: string, required: false, pattern: ['^$|^https://', 'Bitte mit https:// beginnen'], hint: "Nur nötig, wenn der Status „Jetzt erhältlich“ ist." }
+              - { name: url, label: Ticket-Link (z. B. SumUp-Shop oder Eventfrog), widget: string, required: false, pattern: ['^$|^https://', 'Bitte mit https:// beginnen'], hint: "Nur nötig, wenn der Status „Jetzt erhältlich“ ist." }
               - { name: hinweis, label: Hinweis, widget: string, required: false, hint: "Kurzer Hinweis unter den Knöpfen, z. B. „Einlass ab 18 Jahren.“" }
+              - { name: titel, label: "Überschrift Ticket-Kasten", widget: string, required: false, hint: "Erscheint im Ticket-Kasten auf der Startseite und auf /tickets/, z. B. „Blind-Bird-Tickets 2027“. Der Kasten ist nur sichtbar, wenn der Status „Jetzt erhältlich“ ist." }
+              - { name: preis, label: Preis, widget: string, required: false, hint: "z. B. „40 €“. Leer lassen = kein Preis im Kasten." }
+              - { name: knopf, label: Knopftext, widget: string, required: false, hint: "Text auf den Ticket-Knöpfen, z. B. „Blind Bird sichern“. Leer = „Tickets kaufen“." }
+              - { name: text, label: Text im Ticket-Kasten, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [], required: false }
           - name: anfahrt
             label: "Anfahrt"
             widget: object
@@ -442,6 +446,11 @@ collections:
         label: "Kontakt (Adresse, E-Mail, Anfahrt: siehe Einstellungen)"
         file: content/kontakt.md
         preview_path: /kontakt/
+        fields: *seitenfelder
+      - name: tickets
+        label: "Tickets (Text – Preis und Ticket-Kasten: siehe Einstellungen → Tickets)"
+        file: content/tickets.md
+        preview_path: /tickets/
         fields: *seitenfelder
       - name: mitmachen
         label: "Mitmachen"

@@ -6,7 +6,7 @@
 aktueller_jahrgang: "2027"
 
 # Lade-Logo: animiertes Klee-Logo beim Ankommen auf der Seite (true = an, false = aus)
-lade_logo: false
+lade_logo: true
 
 # Startbereich der Startseite
 startseite:
@@ -20,9 +20,14 @@ startseite:
 # Tickets
 tickets:
   # Erlaubte Werte: "bald", "verfuegbar", "ausverkauft", "keine"
-  status: "bald"
-  url: ""
+  status: "verfuegbar"
+  url: "https://fruchtfolgefestival.sumupstore.com/produkt/blind-bird-ticket-2027"
   hinweis: "Einlass ab 18 Jahren."
+  # Ticket-Kasten auf der Startseite und der Seite /tickets/ (nur sichtbar, wenn Status = verfuegbar)
+  titel: "Blind-Bird-Tickets 2027"
+  preis: "40 €"
+  knopf: "Blind Bird sichern"
+  text: "Du vertraust uns blind? Dann sicher dir jetzt dein Ticket für den **3. und 4. September 2027**, noch bevor das Line-up steht. Das Blind-Bird-Ticket gilt für **beide Tage**, **Parken und Camping inklusive**. Es ist ein echtes Hardticket zum Anfassen: Du holst es bei uns ab oder lässt es dir schicken. Das Kontingent ist begrenzt."
 
 # Anfahrt
 anfahrt:
