@@ -24,7 +24,7 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 
 | Pfad | Inhalt | Im CMS als |
 |---|---|---|
-| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets, Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
+| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets (`status`, `url`, `hinweis`, Ticket-Kasten: `titel`, `preis`, `knopf`, `text`), Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
 | `content/festivals/<jahr>.md` | Jahrgang: `jahr`, `art` (festival/vorgeschichte), `status` (geplant/vorbei), `datum_von`, `datum_bis`, `ort`, `untertitel`, `titelbild(_alt)`, `aftermovie`, `lineup[]`, `galerie[]` (`bild`, `alt`, `credit`, optional `gruppe` = Zwischenüberschrift, z. B. Bandname), `unterstuetzer[]`, Markdown-Text = Einleitung | Festival-Jahrgänge |
 | `lineup[]` | `name`, `art` (act/programmpunkt), `herkunft[]` (ISO-Codes, siehe `data/laender.yaml`), `genre`, `beschreibung`, `bild`, `bild_alt`, `bild_credit`, `links[]` (`typ`, `url`), `tag`, `von`, `bis`, `buehne`. **Eine** Liste für Line-up **und** Timetable. | |
 | `content/festivals/_index.md` | Archiv-Übersicht, erreichbar unter `/archiv/` (`url: /archiv/`) | Seiten → Archiv |
@@ -58,9 +58,11 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 10. **Nichts in Cloudflare, bei IONOS oder in den GitHub-Einstellungen ändern.** Das machen Menschen. Agents liefern Code, Doku und genaue Anleitungen.
 11. **Barrierearm bleiben:** semantisches HTML, Alt-Texte, sichtbare Fokus-Stile, Kontrast ≥ 4,5:1 (beide Farbschemata), keine Information nur über Farbe.
 12. **Einfach vor clever:** lieber ein klares Template mehr als ein generisches Mega-Template. Keine neuen Abhängigkeiten; Node/npm nur für Wrangler.
+13. **Erst Mockup, dann programmieren** (Wunsch vom 06.12.2026): Vor jeder Programmierarbeit (neue Funktion, Seite, Template-, Layout- oder Design-Änderung) zuerst ein Mockup zeigen und auf das OK warten. Sichtbare Änderungen: Screenshots im echten Design (Handy 390 px und Desktop, hell und dunkel). Unsichtbare Änderungen: ein Beispiel des Ergebnisses (Ausgabe, Ablauf, Datenstruktur). Mockups nur lokal oder auf einem Feature-Branch, nie auf `dev` oder `main`. Ausnahme nur, wenn der Nutzer für die Aufgabe ausdrücklich darauf verzichtet.
 
 ## Definition of Done
 
+- [ ] Vorher Mockup gezeigt und vom Nutzer freigegeben (Regel 13).
 - [ ] Änderung liegt auf `dev` oder einem Feature-Branch (nicht `main`), Commit-Message auf Deutsch und aussagekräftig.
 - [ ] `./build.sh` läuft ohne Warnungen; bei Template-Änderungen zusätzlich der Produktions-Build geprüft (ggf. mit vorübergehend `entwurf: false`, **nicht** committen).
 - [ ] Keine externen Ressourcen in `public/` (außer `/admin`): `grep -rhoE '<(script|link|img|iframe)[^>]*>' public --include=*.html --exclude-dir=admin | grep -E '(src|href)=("|)?(https?:)?//' | grep -vE 'rel=("|)?(canonical|alternate)'` ist leer (canonical und der eigene RSS-Feed sind erlaubt).

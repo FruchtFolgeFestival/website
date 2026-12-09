@@ -4,7 +4,7 @@ Die Webseite des **Fruchtfolgefestival Förderfreunde e.V.**: ein kleines Stoner
 
 | | Adresse |
 |---|---|
-| **Live-Seite** | <https://fruchtfolge.live> (bis zum DNS-Umzug: <https://fruchtfolge.technik-7e1.workers.dev>) |
+| **Live-Seite** | <https://fruchtfolge.live> (seit 09.12.2026) |
 | **Vorschau** (Branch `dev`, nicht für Suchmaschinen) | <https://dev-fruchtfolge.technik-7e1.workers.dev> |
 | **Redaktion (CMS)** | <https://fruchtfolge.live/admin> |
 | **Technik-Kontakt** | technik@fruchtfolge.live |

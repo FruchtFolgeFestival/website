@@ -21,7 +21,7 @@
       <div class="cta">
         {{- $t := $d.tickets }}
         {{- if and (eq $t.status "verfuegbar") $t.url }}
-        <a class="btn btn-primary" href="{{ $t.url }}" rel="noopener">Tickets kaufen ↗</a>
+        <a class="btn btn-primary" href="{{ relref .seite "/tickets" }}">{{ $t.knopf | default "Tickets kaufen" }}</a>
         {{- else if and $f (eq $f.Params.status "geplant") .letzter }}
         <a class="btn btn-primary" href="{{ .letzter.RelPermalink }}">Rückblick {{ .letzter.Params.jahr }}</a>
         {{- else }}{{ with $f }}
