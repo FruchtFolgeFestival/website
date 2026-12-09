@@ -24,7 +24,7 @@ Diese Seite beschreibt, **wie die Webseite läuft**, **wo was eingestellt ist** 
 
 | | Adresse |
 |---|---|
-| Produktion | <https://fruchtfolge.live> (vor dem DNS-Umzug: <https://fruchtfolge.technik-7e1.workers.dev>) |
+| Produktion | <https://fruchtfolge.live> (live seit 09.12.2026; vorher <https://fruchtfolge.technik-7e1.workers.dev>) |
 | Vorschau (Branch `dev`) | <https://dev-fruchtfolge.technik-7e1.workers.dev> |
 | Vorschau anderer Branches | `https://<branch-name>-fruchtfolge.technik-7e1.workers.dev` |
 | CMS | `/admin` auf allen drei Adressen (speichert immer auf `dev`) |
@@ -261,6 +261,6 @@ Diese Punkte konnte bei der Einrichtung niemand aus dem Repo heraus festlegen. B
 - [ ] Exakte DNS-Werte (MX, SPF, DKIM, DMARC, Site-Verifications, `app`-Ziel) aus dem IONOS-Export
 - [ ] Welcher Passwort-Manager wird genutzt, wer hat Zugriff?
 - [ ] Namen der zwei Admins (Owner der GitHub-Organisation und Cloudflare-Mitglieder): [BITTE ERGÄNZEN]
-- [ ] Datum des DNS-Umzugs und des Go-live; danach `SITE_URL` auf `https://fruchtfolge.live/`
+- [x] ~~Datum des DNS-Umzugs und des Go-live~~ (Nameserver → Cloudflare am 07.12.2026, Go-live auf fruchtfolge.live am 09.12.2026); `SITE_URL` auf `https://fruchtfolge.live/` setzen und prüfen
 - [ ] Freigabe der Datenschutzerklärung durch den Vorstand (`entwurf: false`)
 - [ ] Inhaltliche Platzhalter aus [migration.md](migration.md#offene-inhalts-punkte)
