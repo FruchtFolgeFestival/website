@@ -11,10 +11,9 @@
     if (wahl === 'light' || wahl === 'dark') html.setAttribute('data-theme', wahl);
   } catch (e) { /* Speicher gesperrt: dann eben ohne */ }
 
-  // Lade-Logo (layouts/_partials/lade-logo.html, Ablauf in site.js): nur beim Ankommen von außen
-  // (Suchmaschine, Instagram, Lesezeichen), nicht bei Klicks innerhalb der Seite, Neuladen oder
-  // Zurück, nie bei „Bewegung reduzieren“. Kommt ohne Speichern im Browser aus.
-  // ?lade-logo in der Adresse zeigt es immer (zum Testen, Knopf in der Design-Werkstatt).
+  // Lade-Logo (layouts/_partials/lade-logo.html, Ablauf in site.js): nur wenn der Browser laden muss
+  // (erster Besuch oder neuer Stand), nie bei „Bewegung reduzieren“. Kommt ohne Speichern im Browser aus.
+  // ?lade-logo in der Adresse zeigt es immer, ?lade-logo=5 simuliert 5 s Ladezeit (Knöpfe in der Design-Werkstatt).
   try {
     if (html.hasAttribute('data-lade-logo')) {
       var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

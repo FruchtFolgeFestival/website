@@ -155,6 +155,8 @@ Stand: 20.11.2026
 
 ## ADR-16: Lade-Logo beim Ankommen, dockt ans Kopf-Logo an (Nov. 2026)
 
+> Teilweise abgelöst durch **ADR-18** (wann es erscheint, Zeiten, Laden).
+
 - **Kontext:** Der Verein hat eine Animation des Klee-Logos. Sie soll beim Laden gezeigt werden und danach ins Logo im Kopf übergehen. Gleichzeitig gilt: keine externen Ressourcen, strenge CSP, barrierearm, die Seite soll schnell bleiben.
 - **Entscheidung** (nach Mockup mit Einstellungen, Standardwerte übernommen):
   - **Nur beim Ankommen von außen**, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück. Entschieden in `theme.js` vor dem ersten Zeichnen über `document.referrer` und den Navigationstyp. **Kein Speichern im Browser**, deshalb keine Änderung der Datenschutzerklärung nötig.
@@ -178,3 +180,13 @@ Stand: 20.11.2026
 - **Folgen:** Keine Pflege von Hand. Wer eine Schrift einbaut, muss die Lizenzdatei mitliefern, was die OFL ohnehin verlangt.
 - **Verworfen:** Liste im Impressum (Rechtstext, Änderungen nur mit dem Vorstand); Liste von Hand in einer Datendatei (veraltet leicht).
 
+## ADR-18: Lade-Logo, wenn der Browser laden muss, statt nur beim Ankommen (Dez. 2026)
+
+- **Kontext:** Das Lade-Logo (ADR-16) sollte die Ladezeit überbrücken. Tatsächlich lief es auch, wenn die Seite schon da war (schnelles Netz, Cache), und verschwand bei langsamen Verbindungen nach 2,5 s, bevor die Seite fertig war.
+- **Entscheidung:**
+  - **Erscheinen, wenn geladen werden muss:** erster Besuch oder geänderter „Stand“ (CSS, Skripte, Titelbild der Startseite → Prüfsumme in `theme.js`). Erkannt daran, ob `theme.js` aus dem Cache kam (Resource Timing). Weiterhin **kein Speichern im Browser**.
+  - **Animation zuerst:** `preload` mit `fetchpriority="high"`, Schriften niedrig.
+  - **Bleiben, bis alles geladen ist:** fertiges Logo pulsiert, spätestens nach 15 s andocken (Notbremse 16 s).
+  - **Testschalter:** `?lade-logo=<Sekunden>` simuliert eine langsame Seite; Knöpfe in der Design-Werkstatt.
+- **Folgen:** Wiederkehrende Besucher ohne Änderung sehen keine Animation. Bei langsamen Netzen verdeckt das Logo die halb geladene Seite länger. Ob die Animation bei sehr langsamen Netzen wirklich zuerst ankommt, hängt von der Priorisierung bei Cloudflare ab.
+- **Verworfen:** Stand in `localStorage` merken (wäre Speicherung im Browser).

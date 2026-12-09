@@ -149,6 +149,11 @@
     var ziel = document.querySelector('.top .brand img');
     var EREIGNISSE = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
     var start = null, geladen = document.readyState === 'complete', los = false, uhren = [];
+    // Zum Testen: ?lade-logo=5 tut so, als bräuchte die Seite 5 Sekunden (zusätzlich zur echten Ladezeit).
+    var probe = /[?&]lade-logo=(\d+(?:[.,]\d+)?)/.exec(location.search);
+    var kuenstlich = probe ? Math.min(parseFloat(probe[1].replace(',', '.')), 60) * 1000 : 0;
+    var echtGeladen = geladen;
+    if (kuenstlich) geladen = false;
 
     function aufraeumen() {
       uhren.forEach(clearTimeout);
@@ -202,7 +207,14 @@
     EREIGNISSE.forEach(function (t) { window.addEventListener(t, ueberspringen, { capture: true, passive: true }); });
     if (bild.complete && bild.naturalWidth) bildDa(); else bild.addEventListener('load', bildDa);
     bild.addEventListener('error', ausblenden);
-    if (!geladen) window.addEventListener('load', function () { geladen = true; pruefen(); });
+    function seiteDa() {
+      echtGeladen = true;
+      var rest = kuenstlich - performance.now();
+      if (rest > 0) { uhren.push(setTimeout(seiteDa, rest + 5)); return; }
+      geladen = true;
+      pruefen();
+    }
+    if (echtGeladen) seiteDa(); else window.addEventListener('load', seiteDa);
     spaeter(BILD_BIS);
     spaeter(HOECHSTENS);
   }
