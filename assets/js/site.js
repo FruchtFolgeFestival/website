@@ -158,7 +158,7 @@
     function aufraeumen() {
       uhren.forEach(clearTimeout);
       EREIGNISSE.forEach(function (t) { window.removeEventListener(t, ueberspringen, true); });
-      html.classList.remove('lade-logo');
+      html.classList.remove('lade-logo', 'warte');
     }
     if (!lader || !bild || !ziel || !lader.animate) { aufraeumen(); return; }
 
@@ -207,6 +207,21 @@
     EREIGNISSE.forEach(function (t) { window.addEventListener(t, ueberspringen, { capture: true, passive: true }); });
     if (bild.complete && bild.naturalWidth) bildDa(); else bild.addEventListener('load', bildDa);
     bild.addEventListener('error', ausblenden);
+    // „Fertig“ heißt: Seite geladen UND (nach Stufe 2, siehe theme.js) alle Bilder im sichtbaren Bereich
+    // und die Schriften da. Das load-Ereignis allein reicht nicht, weil die Bilder erst nach Stufe 1 starten.
+    function sichtbarFertig() {
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        var offen = Array.prototype.filter.call(document.images, function (i) {
+          if (i.complete || lader.contains(i)) return false;
+          var r = i.getBoundingClientRect();
+          return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+        });
+        var rest = offen.length + 1;
+        function eins() { if (--rest === 0) seiteDa(); }
+        offen.forEach(function (i) { i.addEventListener('load', eins); i.addEventListener('error', eins); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(eins, eins); else eins();
+      }); });
+    }
     function seiteDa() {
       echtGeladen = true;
       var rest = kuenstlich - performance.now();
@@ -214,7 +229,11 @@
       geladen = true;
       pruefen();
     }
-    if (echtGeladen) seiteDa(); else window.addEventListener('load', seiteDa);
+    function nachLaden() {
+      if (html.classList.contains('warte')) document.addEventListener('lade-stufe2', sichtbarFertig);
+      else sichtbarFertig();
+    }
+    if (document.readyState === 'complete') nachLaden(); else window.addEventListener('load', nachLaden);
     spaeter(BILD_BIS);
     spaeter(HOECHSTENS);
   }

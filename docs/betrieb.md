@@ -206,7 +206,11 @@ Muss der Browser die Seite **(neu) laden**, spielt das animierte Klee-Logo im Vo
   - nach einer **Änderung** an Design (CSS), Skripten oder dem **Titelbild der Startseite**: Daraus entsteht beim Build ein „Stand“ (`head.html`), der in `theme.js` landet. Ändert sich der Stand, hat `theme.js` eine neue Adresse und muss neu geladen werden.
   - Erkennen, ob `theme.js` aus dem Cache kam: `performance.getEntriesByName(…)` (0 Bytes übertragen = Cache). Verrät der Browser das nicht, gilt die alte Regel: nur beim Ankommen von außen, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück.
 - **Nie** ohne JavaScript und wenn im Gerät „Bewegung reduzieren“ an ist.
-- **Reihenfolge:** Die Animation wird im `<head>` als Erstes angefordert (`preload`, `fetchpriority="high"`), Schriften mit niedriger Priorität.
+- **Laden in zwei Stufen** (damit die Animation auch bei langsamen Netzen zuerst ankommt):
+  - **Stufe 1:** Nur Seite, CSS, Skripte und Animation (`preload` im `<head>`). `theme.js` setzt die Klasse `warte`, dadurch ist `.page` ausgeblendet. Weil bei eingeschaltetem Lade-Logo **alle Bilder `loading="lazy"`** sind und die Schriften nicht vorab geladen werden, fordert der Browser sie noch nicht an.
+  - **Stufe 2:** Sobald die Animation da ist (spätestens nach 6 s), entfernt `theme.js` die Klasse `warte`; Bilder und Schriften laden.
+  - **Andocken** erst, wenn die Seite geladen ist **und** alle Bilder im sichtbaren Bereich und die Schriften da sind (`site.js`).
+  - Ohne Lade-Logo (abgeschaltet) laden Titelbild und Kopf-Logo wie früher sofort, die Schriften vorab.
 - **Zeiten** (in `assets/js/site.js`, Funktion `ladeLogo`): Animation sichtbar fertig nach `ANIMATION` = 1140 ms; lädt die Seite länger, pulsiert das fertige Logo; spätestens bei `HOECHSTENS` = 15 s ab Seitenaufruf dockt es an. Kommt die SVG-Datei nicht bis `BILD_BIS` = 6 s, blendet nur der Hintergrund aus. Tippen, Klicken, Scrollen oder eine Taste überspringen.
 - **Notbremse:** Läuft das Skript nicht zu Ende, blendet eine CSS-Animation in `main.css` den Lader nach gut 16 s aus.
 - **Dateien:**
@@ -222,12 +226,12 @@ Muss der Browser die Seite **(neu) laden**, spielt das animierte Klee-Logo im Vo
   - In der Vorschau: Design-Werkstatt → „Lade-Logo testen“ → **echt / 2 s / 5 s / 10 s**.
   - Echte langsame Netze: Browser-Entwicklertools → Netzwerk → Drosselung (z. B. „Slow 4G“) und „Cache deaktivieren“, dann mit `?lade-logo` neu laden.
 - **Sicherheitsregeln:** Die SVG-Datei bringt ihr Animations-CSS selbst mit. Für `/images/marke/*` gilt deshalb in `static/_headers` eine eigene CSP (`style-src 'unsafe-inline'`, sonst nichts).
-- **Kosten:** 236 KB (übertragen etwa 56 KB), danach aus dem Cache. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
+- **Kosten:** 165 KB (übertragen etwa 42 KB), danach aus dem Cache. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
 
 **Neue Animation einbauen** (z. B. neuer Export aus dem Animationsprogramm):
 
 1. Im Animationsprogramm als SVG mit CSS-Animation exportieren, z. B. `LOGO.svg`.
-2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast und Export-Kennungen).
+2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast und Export-Kennungen, verkleinert die Datei: Pfad-Koordinaten auf 2 Nachkommastellen mit Fehlerausgleich, optisch nicht zu unterscheiden). Eine schon aufbereitete Datei nur verkleinern: `python3 werkzeuge/logo-animiert.py --verkleinern DATEI`.
 3. Liegt das Logo auf der Zeichenfläche anders als bisher (bisher x 371–829, y 373–827 von 1200), den Ausschnitt in `main.css` (`.lader-bild img`) anpassen. Ändert sich die sichtbare Dauer, `ANIMATION` in `site.js` anpassen.
 4. Das letzte Bild der Animation muss genau wie `assets/images/marke/logo.png` aussehen, sonst springt es beim Andocken.
 5. `./build.sh`, mit `?lade-logo` ansehen (Handy und Desktop, hell und dunkel).
