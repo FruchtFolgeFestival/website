@@ -1,0 +1,10 @@
+{{- /* Kaufbereich einer Neuigkeit (Preis, Knopf, Hinweis). Aufruf: partial "news-aktion.html" $seite
+     Nur sichtbar, wenn Knopftext und Link eingetragen sind. */ -}}
+{{- with .Params.aktion }}{{ if and .knopf .link }}
+{{- $extern := strings.HasPrefix .link "http" }}
+<div class="news-kauf">
+  {{- with .preis }}<p class="news-preis">{{ . }}</p>{{ end }}
+  <a class="btn btn-primary" href="{{ .link }}"{{ if $extern }} rel="noopener"{{ end }}>{{ .knopf }}{{ if $extern }}<span class="visually-hidden"> (externe Seite)</span> ↗{{ end }}</a>
+  {{- with .hinweis }}<p class="news-klein">{{ . }}</p>{{ end }}
+</div>
+{{- end }}{{ end }}

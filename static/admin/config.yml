@@ -62,7 +62,7 @@ collections:
   # ---------------------------------------------------------------------------
   - name: einstellungen
     label: "Einstellungen"
-    description: "Termin auf der Startseite, Tickets, Anfahrt, Kontakt und Social Media."
+    description: "Termin auf der Startseite, Tickets, Menü, Anfahrt, Kontakt und Social Media."
     icon: settings
     files:
       - name: festival
@@ -96,16 +96,13 @@ collections:
                 widget: select
                 options:
                   - { label: "Bald erhältlich", value: bald }
-                  - { label: "Jetzt erhältlich (Knopf „Tickets kaufen“ wird angezeigt)", value: verfuegbar }
+                  - { label: "Jetzt erhältlich (Knopf im Startbereich wird angezeigt)", value: verfuegbar }
                   - { label: "Ausverkauft", value: ausverkauft }
                   - { label: "Keine Tickets nötig", value: keine }
                 default: bald
               - { name: url, label: Ticket-Link (z. B. SumUp-Shop oder Eventfrog), widget: string, required: false, pattern: ['^$|^https://', 'Bitte mit https:// beginnen'], hint: "Nur nötig, wenn der Status „Jetzt erhältlich“ ist." }
               - { name: hinweis, label: Hinweis, widget: string, required: false, hint: "Kurzer Hinweis unter den Knöpfen, z. B. „Einlass ab 18 Jahren.“" }
-              - { name: titel, label: "Überschrift Ticket-Kasten", widget: string, required: false, hint: "Erscheint im Ticket-Kasten auf der Startseite und auf /tickets/, z. B. „Blind-Bird-Tickets 2027“. Der Kasten ist nur sichtbar, wenn der Status „Jetzt erhältlich“ ist." }
-              - { name: preis, label: Preis, widget: string, required: false, hint: "z. B. „40 €“. Leer lassen = kein Preis im Kasten." }
-              - { name: knopf, label: Knopftext, widget: string, required: false, hint: "Text auf den Ticket-Knöpfen, z. B. „Blind Bird sichern“. Leer = „Tickets kaufen“." }
-              - { name: text, label: Text im Ticket-Kasten, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [], required: false }
+              - { name: knopf, label: Knopftext, widget: string, required: false, hint: "Text auf dem Ticket-Knopf im Startbereich, z. B. „Blind Bird sichern“. Leer = „Tickets kaufen“. Preis und Infos: als angepinnte Neuigkeit mit Knopf." }
           - name: anfahrt
             label: "Anfahrt"
             widget: object
@@ -131,6 +128,29 @@ collections:
               - { name: facebook, label: Facebook, widget: string, required: false }
           - { name: beschreibung, label: Beschreibung für Suchmaschinen, widget: text, hint: "Etwa 150 Zeichen. Erscheint z. B. bei Google unter dem Titel." }
 
+      - name: menue
+        label: "Menü"
+        file: data/menue.yaml
+        fields:
+          - name: haupt
+            label: "Hauptmenü (oben)"
+            label_singular: Menüpunkt
+            widget: list
+            summary: "{{fields.name}} → {{fields.ziel}}"
+            hint: "Reihenfolge per Ziehen ändern. Auf dem Handy erscheinen die Punkte im Menü-Blatt."
+            fields: &menuefelder
+              - { name: name, label: Name, widget: string }
+              - { name: ziel, label: Ziel, widget: string, pattern: ['^(/|https://)', 'Eine Seite wie /news/ oder eine Adresse mit https://'], hint: "Eine Seite der Webseite wie „/news/“ oder eine ganze Adresse wie „https://…“. Externe Adressen bekommen automatisch ein ↗." }
+              - { name: hervorheben, label: Hervorheben, widget: boolean, default: false, required: false, hint: "Farbig hervorgehoben, z. B. für den Shop. Sparsam verwenden." }
+          - name: fuss
+            label: "Fußzeile (unten)"
+            label_singular: Link
+            widget: list
+            summary: "{{fields.name}} → {{fields.ziel}}"
+            hint: "Rechtliches und Kontakt. Auf dem Handy auch klein im Menü-Blatt."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: ziel, label: Ziel, widget: string, pattern: ['^(/|https://)', 'Eine Seite wie /impressum/ oder eine Adresse mit https://'] }
   # ---------------------------------------------------------------------------
   - name: design
     label: "Design-Farben"
@@ -314,7 +334,7 @@ collections:
   - name: news
     label: "Neuigkeiten"
     label_singular: Neuigkeit
-    description: "Die Startseite zeigt die drei neuesten. Beiträge mit „Entwurf“ erscheinen nur in der Vorschau."
+    description: "Die Startseite zeigt angepinnte Beiträge als großen Kasten und darunter die drei neuesten. Beiträge mit „Entwurf“ erscheinen nur in der Vorschau."
     icon: newspaper
     folder: content/news
     create: true
@@ -330,7 +350,20 @@ collections:
       - { name: draft, label: Entwurf, widget: boolean, default: false, required: false, hint: "An = erscheint nur in der Vorschau, nicht auf der echten Seite." }
       - { name: bild, label: Teaserbild, widget: image, required: false }
       - { name: bild_alt, label: Bildbeschreibung, widget: string, required: false, hint: "Pflicht, wenn ein Teaserbild gewählt ist." }
-      - { name: kurztext, label: Kurztext, widget: text, hint: "Ein bis zwei Sätze für die Übersicht und die Startseite." }
+      - { name: angepinnt, label: "Oben anpinnen", widget: boolean, default: false, required: false, hint: "An = steht als großer Kasten über allen anderen Neuigkeiten (Startseite und News-Seite), z. B. für Tickets. Wieder ausschalten, wenn es nicht mehr aktuell ist." }
+      - { name: kurztext, label: Kurztext, widget: text, hint: "Ein bis drei Sätze für die Übersicht und die Startseite. **Fett** geht." }
+      - name: aktion
+        label: "Knopf (Call to Action)"
+        widget: object
+        collapsed: true
+        required: false
+        hint: "Optional: Knopf zu Shop, Anmeldung o. Ä. Erscheint auf der Karte und im Beitrag, nur wenn Knopftext und Link ausgefüllt sind."
+        fields:
+          - { name: knopf, label: Knopftext, widget: string, required: false, hint: "z. B. „Blind Bird sichern“" }
+          - { name: link, label: Link, widget: string, required: false, pattern: ['^$|^(/|https://)', 'Eine Seite wie /mitmachen/ oder eine Adresse mit https://'], hint: "Externe Adressen bekommen automatisch ein ↗." }
+          - { name: preis, label: Preis, widget: string, required: false, hint: "z. B. „40 €“. Leer = kein Preis." }
+          - { name: hinweis, label: Hinweis unter dem Knopf, widget: string, required: false, hint: "z. B. „Einlass ab 18 Jahren.“" }
+          - { name: sticker, label: Sticker, widget: string, required: false, hint: "Schräges Schildchen oben rechts, nur bei angepinnten Beiträgen, z. B. „Jetzt!“ oder „Neu!“. Leer = kein Sticker." }
       - { name: body, label: Text, widget: markdown }
 
   # ---------------------------------------------------------------------------
@@ -446,11 +479,6 @@ collections:
         label: "Kontakt (Adresse, E-Mail, Anfahrt: siehe Einstellungen)"
         file: content/kontakt.md
         preview_path: /kontakt/
-        fields: *seitenfelder
-      - name: tickets
-        label: "Tickets (Text – Preis und Ticket-Kasten: siehe Einstellungen → Tickets)"
-        file: content/tickets.md
-        preview_path: /tickets/
         fields: *seitenfelder
       - name: mitmachen
         label: "Mitmachen"

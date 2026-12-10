@@ -1,0 +1,15 @@
+{{- /* Menüeinträge aus data/menue.yaml (CMS: Einstellungen → Menü) aufbereiten.
+     Aufruf: partial "menue/eintraege.html" "haupt" (oder "fuss")
+     Ergebnis: Liste von dict name, url, extern, hervor, seite (Hugo-Seite oder nil). */ -}}
+{{- $liste := slice }}
+{{- range index (hugo.Data).menue . | default slice }}
+  {{- $ziel := .ziel | default "" | strings.TrimSpace }}
+  {{- $extern := strings.HasPrefix $ziel "http" }}
+  {{- $seite := false }}
+  {{- $url := $ziel }}
+  {{- if not $extern }}
+    {{- with site.GetPage (strings.TrimSuffix "/" $ziel | default "/") }}{{ $seite = . }}{{ $url = .RelPermalink }}{{ end }}
+  {{- end }}
+  {{- $liste = $liste | append (dict "name" .name "url" $url "extern" $extern "hervor" .hervorheben "seite" $seite) }}
+{{- end }}
+{{- return $liste }}

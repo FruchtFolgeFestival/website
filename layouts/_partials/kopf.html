@@ -1,4 +1,4 @@
-{{- /* Kopfzeile mit Logo, Hauptmenü (aus hugo.toml) und Hell/Dunkel-Knopf.
+{{- /* Kopfzeile mit Logo, Hauptmenü (aus data/menue.yaml, CMS: Einstellungen → Menü) und Hell/Dunkel-Knopf.
      Handy: Das Hauptmenü wird zum Blatt von unten, geöffnet über den Knopf unten rechts
      (morpht beim Scrollen zum runden Hamburger, siehe assets/js/site.js). Knopf und Schleier
      liegen bewusst INNERHALB von <header>, weil der Kopf eine eigene Stapel-Ebene bildet. */ -}}
@@ -14,18 +14,22 @@
     <span class="spacer"></span>
     <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
       <ul>
-        {{- range site.Menus.main }}
-        {{- $aktiv := or ($seite.IsMenuCurrent "main" .) ($seite.HasMenuCurrent "main" .) }}
-        {{- if and .Page (not $seite.IsHome) (eq .Page.Section $seite.Section) (ne .Page.Section "") }}{{ $aktiv = true }}{{ end }}
-        <li{{ if .Params.hervorheben }} class="nav-hervor"{{ end }}><a href="{{ .URL }}"{{ if $aktiv }} class="aktiv"{{ end }}{{ if $seite.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- $haupt := partial "menue/eintraege.html" "haupt" }}
+        {{- range $haupt }}
+        {{- $aktiv := false }}{{ $jetzt := false }}
+        {{- with .seite }}
+          {{- $jetzt = eq . $seite }}
+          {{- $aktiv = or $jetzt (and (not $seite.IsHome) (ne .Section "") (eq .Section $seite.Section)) }}
+        {{- end }}
+        <li{{ if .hervor }} class="nav-hervor"{{ end }}><a href="{{ .url }}"{{ if $aktiv }} class="aktiv"{{ end }}{{ if $jetzt }} aria-current="page"{{ end }}{{ if .extern }} rel="noopener"{{ end }}>{{ if .extern }}<span>{{ .name }}<span class="visually-hidden"> (externe Seite)</span> ↗</span>{{ else }}{{ .name }}{{ end }}</a></li>
         {{- end }}
       </ul>
       {{- /* Kleine Zeile im Handy-Menü: Fußzeilen-Links, ohne die, die schon oben im Menü stehen */}}
-      {{- $hauptUrls := slice }}{{ range site.Menus.main }}{{ $hauptUrls = $hauptUrls | append .URL }}{{ end }}
+      {{- $hauptUrls := slice }}{{ range $haupt }}{{ $hauptUrls = $hauptUrls | append .url }}{{ end }}
       <ul class="nav-klein">
-        {{- range site.Menus.footer }}
-        {{- if not (in $hauptUrls .URL) }}
-        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- range partial "menue/eintraege.html" "fuss" }}
+        {{- if not (in $hauptUrls .url) }}
+        <li><a href="{{ .url }}"{{ if .extern }} rel="noopener"{{ end }}>{{ .name }}</a></li>
         {{- end }}
         {{- end }}
       </ul>

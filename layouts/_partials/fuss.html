@@ -32,8 +32,8 @@
     </div>
     <div class="legal">
       <ul>
-        {{- range site.Menus.footer }}
-        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- range partial "menue/eintraege.html" "fuss" }}
+        <li><a href="{{ .url }}"{{ if .extern }} rel="noopener"{{ end }}>{{ .name }}</a></li>
         {{- end }}
       </ul>
       <p class="small">Mit <span class="heart">&lt;3</span> von euren Fruchtfliegen</p>

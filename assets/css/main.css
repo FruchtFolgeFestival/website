@@ -510,13 +510,22 @@ html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s
 @media (min-width: 960px) { .nav .nav-hervor a { background: var(--accent); color: var(--accent-ink); padding: 4px 14px; border-radius: var(--r-btn); border-bottom: 0; } .nav .nav-hervor a:hover, .nav .nav-hervor a.aktiv { outline: 2px solid var(--pop); outline-offset: 2px; } }
 .nav .nav-hervor a { color: var(--pop); }
 @media (min-width: 960px) { .nav .nav-hervor a { color: var(--accent-ink); } }
-.ticket-box { position: relative; display: grid; gap: 20px 40px; align-items: center; padding: 28px 24px; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); }
-@media (min-width: 760px) { .ticket-box { grid-template-columns: 1fr auto; padding: 36px 40px; } }
-.ticket-box h2 { margin: 0 0 10px; }
-.ticket-box .lead { margin: 0; color: var(--ink); }
-.ticket-box .lead strong { color: var(--ink); }
-.ticket-sticker { position: absolute; top: -18px; right: 18px; margin: 0; transform: rotate(6deg); background: var(--pop); color: var(--pop-ink); font-family: var(--f-display); font-weight: var(--d-weight); padding: 6px 14px; border-radius: 999px; border: 3px solid var(--line); }
-.ticket-kauf { display: grid; gap: 10px; justify-items: start; }
-@media (min-width: 760px) { .ticket-kauf { justify-items: center; text-align: center; } }
-.ticket-preis { margin: 0; font-family: var(--f-display); font-weight: var(--d-weight); font-size: 2rem; line-height: 1; }
-.ticket-klein { margin: 0; font-size: .9rem; color: var(--muted); }
+/* Angepinnte Neuigkeit (breiter Kasten) und Kaufbereich (Preis, Knopf, Hinweis) */
+.news-hervor { position: relative; display: grid; gap: 20px 40px; align-items: center; margin-bottom: 28px; padding: 28px 24px; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); }
+@media (min-width: 760px) { .news-hervor { grid-template-columns: 1fr auto; padding: 36px 40px; } }
+.news-hervor-titel { margin: 4px 0 10px; font-size: calc(var(--d-scale) * clamp(1.9rem, 4vw, 2.6rem)); }
+.news-hervor .lead { margin: 0; color: var(--ink); }
+.news-hervor .lead strong { color: var(--ink); }
+.news-hervor-text > p:has(.more) { margin: 12px 0 0; }
+.news-sticker { position: absolute; top: -18px; right: 18px; margin: 0; transform: rotate(6deg); background: var(--pop); color: var(--pop-ink); font-family: var(--f-display); font-weight: var(--d-weight); padding: 6px 14px; border-radius: 999px; border: 3px solid var(--line); }
+.news-kauf { display: grid; gap: 10px; justify-items: start; }
+@media (min-width: 760px) { .news-hervor .news-kauf { justify-items: center; text-align: center; } }
+.news-preis { margin: 0; font-family: var(--f-display); font-weight: var(--d-weight); font-size: 2rem; line-height: 1; }
+.news-klein { margin: 0; font-size: .9rem; color: var(--muted); }
+.card .news-kauf { margin-top: 12px; }
+.card .news-kauf .btn { position: relative; z-index: 1; }
+.card .news-preis { font-size: 1.4rem; }
+.news-kauf-zeile { margin: 0 0 1.5em; padding: 20px 22px; border: 3px solid var(--line); border-radius: var(--r-card); background: var(--card); }
+.news-kauf-zeile .news-kauf { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.news-kauf-zeile .news-klein { flex-basis: 100%; }
+.prose .news-kauf-zeile p { margin: 0; }
