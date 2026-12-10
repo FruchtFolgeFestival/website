@@ -20,12 +20,12 @@ haupt:
   - name: Sponsoring
     ziel: /sponsoring/
     hervorheben: false
-  - name: Shop
-    ziel: https://fruchtfolgefestival.sumupstore.com/
-    hervorheben: true
   - name: Kontakt
     ziel: /kontakt/
     hervorheben: false
+  - name: Shop
+    ziel: https://fruchtfolgefestival.sumupstore.com/
+    hervorheben: true
 fuss:
   - name: Impressum
     ziel: /impressum/
