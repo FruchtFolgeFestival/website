@@ -8,7 +8,7 @@
   {{- $seite := false }}
   {{- $url := $ziel }}
   {{- if not $extern }}
-    {{- with site.GetPage (strings.TrimSuffix "/" $ziel | default "/") }}{{ $seite = . }}{{ $url = .RelPermalink }}{{ end }}
+    {{- with partialCached "menue/seite.html" $ziel $ziel }}{{ $seite = . }}{{ $url = .RelPermalink }}{{ end }}
   {{- end }}
   {{- $liste = $liste | append (dict "name" .name "url" $url "extern" $extern "hervor" .hervorheben "seite" $seite) }}
 {{- end }}

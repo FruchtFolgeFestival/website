@@ -1,0 +1,32 @@
+{{- /* Prüft das Menü aus data/menue.yaml (CMS: Einstellungen → Menü): fehlende Namen oder Ziele und
+     Seiten, die es nicht gibt (z. B. Tippfehler „/tikets/“). Vorschau: roter Kasten oben auf jeder Seite,
+     Produktion: Abbruch (einmal, auf der Startseite). */ -}}
+{{- $probleme := slice }}
+{{- range $bereich, $titel := dict "haupt" "Hauptmenü" "fuss" "Fußzeile" }}
+  {{- range $i, $e := index (hugo.Data).menue $bereich | default slice }}
+    {{- $name := $e.name | default "" | strings.TrimSpace }}
+    {{- $ziel := $e.ziel | default "" | strings.TrimSpace }}
+    {{- $wo := printf "%s, Punkt %d%s" $titel (add $i 1) (cond (ne $name "") (printf " („%s“)" $name) "") }}
+    {{- if not $name }}{{ $probleme = $probleme | append (printf "%s: Name fehlt." $wo) }}{{ end }}
+    {{- if not $ziel }}
+      {{- $probleme = $probleme | append (printf "%s: Ziel fehlt." $wo) }}
+    {{- else if strings.HasPrefix $ziel "https://" }}
+    {{- else if not (strings.HasPrefix $ziel "/") }}
+      {{- $probleme = $probleme | append (printf "%s: Ziel „%s“ muss mit / (Seite der Webseite) oder https:// beginnen." $wo $ziel) }}
+    {{- else if not (partialCached "menue/seite.html" $ziel $ziel) }}
+      {{- $probleme = $probleme | append (printf "%s: Die Seite „%s“ gibt es nicht. Tippfehler?" $wo $ziel) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with $probleme }}
+  {{- if hugo.IsProduction }}
+    {{- if $.IsHome }}{{ errorf "Menü (data/menue.yaml) nicht veröffentlichbar:\n- %s\nBitte im CMS unter „Einstellungen → Menü“ korrigieren." (delimit . "\n- ") }}{{ end }}
+  {{- else }}
+<div class="farb-warnung" role="alert">
+  <div class="wrap">
+    <p><strong>Menü: so nicht veröffentlichbar.</strong> Die echte Seite lässt sich erst wieder bauen, wenn das im CMS unter „Einstellungen → Menü“ behoben ist:</p>
+    <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</div>
+  {{- end }}
+{{- end }}

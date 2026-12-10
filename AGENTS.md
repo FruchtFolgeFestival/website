@@ -24,12 +24,13 @@ Hugo muss **genau** die Version aus `.hugo-version` haben, sonst bricht `build.s
 
 | Pfad | Inhalt | Im CMS als |
 |---|---|---|
-| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets (`status`, `url`, `hinweis`, Ticket-Kasten: `titel`, `preis`, `knopf`, `text`), Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
+| `data/festival.yaml` | aktueller Jahrgang, `lade_logo` (an/aus), Startbereich (`ueberzeile`, `ueberschrift`, `text`, `titelbild`), Tickets für den Knopf im Startbereich (`status`, `url`, `hinweis`, `knopf`), Anfahrt, Kontakt, Social Media, SEO-Beschreibung | Einstellungen |
 | `content/festivals/<jahr>.md` | Jahrgang: `jahr`, `art` (festival/vorgeschichte), `status` (geplant/vorbei), `datum_von`, `datum_bis`, `ort`, `untertitel`, `titelbild(_alt)`, `aftermovie`, `lineup[]`, `galerie[]` (`bild`, `alt`, `credit`, optional `gruppe` = Zwischenüberschrift, z. B. Bandname), `unterstuetzer[]`, Markdown-Text = Einleitung | Festival-Jahrgänge |
 | `lineup[]` | `name`, `art` (act/programmpunkt), `herkunft[]` (ISO-Codes, siehe `data/laender.yaml`), `genre`, `beschreibung`, `bild`, `bild_alt`, `bild_credit`, `links[]` (`typ`, `url`), `tag`, `von`, `bis`, `buehne`. **Eine** Liste für Line-up **und** Timetable. | |
 | `content/festivals/_index.md` | Archiv-Übersicht, erreichbar unter `/archiv/` (`url: /archiv/`) | Seiten → Archiv |
-| `content/news/*.md` | `title`, `date`, `draft`, `bild`, `bild_alt`, `kurztext`, Text. URL = Dateiname. | Neuigkeiten |
-| `data/design.yaml` | Farben `hell`/`dunkel` (je 14 Felder, `#rrggbb`). Zuordnung Feld → CSS-Variable und Kontrast-Paare in `layouts/_partials/farben/liste.html`. Zu wenig Kontrast (< 4,5:1) = roter Kasten in der Vorschau, Abbruch in Produktion. | Design-Farben |
+| `content/news/*.md` | `title`, `date`, `draft`, `bild`, `bild_alt`, `angepinnt` (großer Kasten oben), `kurztext` (Markdown), `aktion` (`knopf`, `link`, `preis`, `hinweis`, `sticker`), Text. URL = Dateiname. | Neuigkeiten |
+| `data/menue.yaml` | `haupt[]` und `fuss[]`: `name`, `ziel` (`/seite/` oder `https://…`), `hervorheben` (nur `haupt`). Prüfung in `_partials/menue/pruefung.html` (falsches Ziel = roter Kasten in der Vorschau, Abbruch in Produktion). | Einstellungen → Menü |
+| `data/design.yaml` | Farben `hell`/`dunkel` (je 17 Felder, `#rrggbb`, darunter `menue_aktiv`, `menue_hervor`, `text_auf_menue_hervor`). Zuordnung Feld → CSS-Variable, Kontrast-Paare und Paare, die sich unterscheiden müssen, in `layouts/_partials/farben/liste.html`. Zu wenig Kontrast (< 4,5:1) oder zu ähnliche Menüfarben = roter Kasten in der Vorschau, Abbruch in Produktion. Dieselben Regeln prüft `static/admin/farben-vorschau.js` live im CMS (synchron halten). | Design-Farben |
 | `data/abc.yaml` | `eintraege[]`: `begriff`, `text` (Markdown) | Festival-ABC |
 | `data/presse.yaml` | `artikel[]`: `titel`, `medium`, `datum`, `jahrgang`, `link` | Presse |
 | `data/sponsoring.yaml` | `pakete[]` (`name`, `preis`, `symbol`, `kurz`, `leistungen[]`), `pdf`, `pdf_titel`, `mail_betreff` | Sponsoring |

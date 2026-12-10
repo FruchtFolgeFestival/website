@@ -66,7 +66,7 @@ Voraussetzungen: [Hugo extended](https://gohugo.io/installation/) in der Version
 ├── werkzeuge/          Hilfsskripte (z. B. Lade-Logo aus einem Animations-Export aufbereiten)
 ├── build.sh            Build-Skript für Cloudflare und lokal
 ├── wrangler.jsonc      Cloudflare-Konfiguration
-├── hugo.toml           Hugo-Konfiguration und Menüs
+├── hugo.toml           Hugo-Konfiguration (Menüs: data/menue.yaml)
 ├── .hugo-version       die gepinnte Hugo-Version
 └── AGENTS.md           Regeln für KI-Agents (CLAUDE.md verweist darauf)
 ```

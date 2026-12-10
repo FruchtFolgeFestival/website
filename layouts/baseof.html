@@ -9,6 +9,7 @@
 <div class="page">
   {{- if not hugo.IsProduction }}{{ partial "vorschau-banner.html" . }}{{ partial "farben/warnung.html" . }}{{ end }}
   {{- partial "lizenzen/pruefung.html" . }}
+  {{- partial "menue/pruefung.html" . }}
   {{ partial "kopf.html" . }}
   <main id="inhalt" tabindex="-1">
     {{ block "main" . }}{{ end }}

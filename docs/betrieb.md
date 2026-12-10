@@ -103,7 +103,8 @@ Nach dem Umzug verwaltet Cloudflare das DNS. Diese Einträge **müssen existiere
 - Dateien: `static/admin/veroeffentlichen.js` + `.css` (eigener Knopf, kein Eingriff in Sveltia), `.github/workflows/veroeffentlichen.yml`.
 - Der Knopf nutzt das GitHub-Login des CMS, zeigt die wartenden Änderungen (`compare/main...dev`) und schickt einen Auftrag (`repository_dispatch`, Typ `veroeffentlichen`).
 - Die Action läuft immer mit der Fassung von `main` (Standard-Branch). Änderungen an ihr wirken also erst nach dem Veröffentlichen.
-- Ablauf der Action: Rolle prüfen (nur `admin`/`maintain`) → `BUILD_BRANCH=main ./build.sh` + Prüfung auf externe Ressourcen → genau diesen Stand von `dev` per GitHub-API (`merges`) mit Merge-Commit „Veröffentlicht von … über das CMS“ in `main` zusammenführen → Cloudflare baut `main`.
+- Ablauf der Action: Rolle prüfen (nur `admin`/`maintain`) → `BUILD_BRANCH=main ./build.sh` + Prüfung auf externe Ressourcen → genau diesen Stand von `dev` per GitHub-API (`merges`) mit Merge-Commit „Veröffentlicht von … über das CMS“ in `main` zusammenführen → `dev` per Fast-Forward auf denselben Stand wie `main` nachziehen (nur wenn auf `dev` inzwischen nichts Neues liegt; sonst nur eine Warnung im Lauf, das Neue geht mit der nächsten Veröffentlichung mit) → Cloudflare baut `main` (und `dev`).
+- Nach dem Veröffentlichen bittet das Fenster, das CMS neu zu laden: `dev` hat sich bewegt, und Sveltia lehnt Speichern auf einen veralteten Stand ab („branch moved“).
 - Läuft etwas schief: GitHub → **Actions → Veröffentlichen** → letzter Lauf, dort steht der Grund. Die echte Seite bleibt dann unverändert.
 - **Schutz von `main`:** nur „Restrict deletions“ und „Block force pushes“ (Dez. 2026 so entschieden). Kommt später „Require a pull request before merging“ dazu, darf die Action nicht mehr zusammenführen. Dann braucht sie eine Ausnahme (Bypass), oder der Knopf geht nicht mehr.
 
@@ -164,9 +165,10 @@ Sveltia CMS ist bewusst **gepinnt und selbst gehostet** (`static/admin/sveltia-c
    ```
 3. `package/dist/sveltia-cms.js` nach `static/admin/` kopieren und den Ordner `static/admin/chunks/` durch `package/dist/chunks/` ersetzen (ohne `*.map`-Dateien). `package/LICENSE.txt` → `static/admin/LICENSE-Sveltia-CMS.txt` (der Name sorgt dafür, dass Sveltia CMS auf der Seite `/lizenzen/` richtig benannt wird).
 4. Versionsnummer im Kommentar in `static/admin/index.html` und in dieser Datei anpassen.
-5. `static/admin/config.yml` gegen das neue Schema prüfen (`package/schema/sveltia-cms.json`, z. B. mit dem Editor-Plugin „YAML“ oder per Skript).
-6. Auf der Vorschau unter `/admin` anmelden, einen Testeintrag speichern, prüfen, wieder löschen. Dann `dev → main`.
-7. Sicherheitsupdates von Sveltia zügig einspielen (Hinweise im GitHub-Repo von Sveltia „Watch → Releases“ abonnieren).
+5. Eigene Zusätze im CMS testen: `veroeffentlichen.js` (Login aus `sveltia-cms.user`) und `farben-vorschau.js` (nutzt `CMS.registerPreviewTemplate`, `window.h`, `window.createClass`). Erscheint unter Design-Farben die Beispiel-Vorschau nicht mehr, hat sich diese Schnittstelle geändert; die Prüfung beim Build gilt trotzdem weiter.
+6. `static/admin/config.yml` gegen das neue Schema prüfen (`package/schema/sveltia-cms.json`, z. B. mit dem Editor-Plugin „YAML“ oder per Skript).
+7. Auf der Vorschau unter `/admin` anmelden, einen Testeintrag speichern, prüfen, wieder löschen. Dann `dev → main`.
+8. Sicherheitsupdates von Sveltia zügig einspielen (Hinweise im GitHub-Repo von Sveltia „Watch → Releases“ abonnieren).
 
 **Aktuell:** Sveltia CMS **0.270.0**, Hugo **0.170.1**, Wrangler **4.165.0**, Node **24**.
 

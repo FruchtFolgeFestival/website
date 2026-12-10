@@ -205,4 +205,17 @@ Stand: 20.11.2026
   - Sveltias eingebauter Knopf „Änderungen veröffentlichen“: erscheint nur, wenn Speicherungen mit `[skip ci]` markiert sind. Damit fielen die Prüfungen und wohl auch der Vorschau-Build weg.
   - Automatischer Pull Request plus Link im Vorschau-Banner: Wer klickt, ist dort nicht angemeldet.
 - **Schutz von `main`:** Ruleset nur mit „Restrict deletions“ und „Block force pushes“, ohne Pull-Request-Pflicht (sonst bräuchte die Action eine Ausnahme). Vorher war entgegen der Doku gar keine Regel aktiv.
-- **Folgen:** Die Sperre „nur Admins“ liegt in der Action (der Knopf zeigt sie nur an). Wird `main` später per Schutzregel auf „nur Pull Requests“ gestellt, braucht die Action dort eine Ausnahme. Der Knopf hängt an Sveltias Speicherort für das Login (`sveltia-cms.user` im Browser); ändert ein Sveltia-Update das, erscheint der Knopf nicht mehr (dann bleibt der Weg per Pull Request).
+- **Folgen:** Die Sperre „nur Admins“ liegt in der Action (der Knopf zeigt sie nur an). Wird `main` später per Schutzregel auf „nur Pull Requests“ gestellt, braucht die Action dort eine Ausnahme. Nach dem Zusammenführen zieht die Action `dev` per Fast-Forward auf den Stand von `main` nach (sonst stünde `dev` dauerhaft „hinter `main`“), deshalb bittet der Knopf danach, das CMS neu zu laden. Der Knopf hängt an Sveltias Speicherort für das Login (`sveltia-cms.user` im Browser); ändert ein Sveltia-Update das, erscheint der Knopf nicht mehr (dann bleibt der Weg per Pull Request).
+
+## ADR-20: Shop statt Tickets-Seite, Neuigkeiten mit Knopf, Menü im CMS (Dez. 2026)
+
+- **Kontext:** Tickets waren ein eigener Menüpunkt, ein eigener Abschnitt auf der Startseite und eine eigene Seite `/tickets/`. Im SumUp-Shop gibt es aber mehr als Tickets, und Aktionen (Tickets, Helfer-Aufruf, Merch) sollen ohne Programmierung kommen und gehen können. Das Menü stand nur in `hugo.toml`.
+- **Entscheidung:**
+  - Menüpunkt **„Shop ↗“** (hervorgehoben) mit Link zum SumUp-Shop. `/tickets/` entfällt und leitet per `_redirects` (302) zum Shop.
+  - **Neuigkeiten** bekommen `angepinnt` (großer Kasten über allen anderen, Startseite und `/news/`) und `aktion` (Knopf, Link, Preis, Hinweis, Sticker). Der frühere Ticket-Kasten ist jetzt die Neuigkeit „Blind-Bird-Tickets 2027“.
+  - **Menü im CMS:** `data/menue.yaml` statt Hugo-Menüs; Ziele werden beim Build aufgelöst und geprüft (`_partials/menue/`). Falsches Ziel = roter Kasten in der Vorschau, Abbruch in Produktion.
+  - **Menüfarben** als eigene Design-Farben (`menue_aktiv`, `menue_hervor`, `text_auf_menue_hervor`), weil auf dem Handy aktuelle Seite und hervorgehobener Punkt sonst dieselbe Leuchtfarbe hatten. Neue Regel „muss sich unterscheiden“ (RGB-Abstand ≥ 100) zusätzlich zum Kontrast.
+  - **Live-Prüfung im CMS:** eigene Vorschau für Design-Farben (`static/admin/farben-vorschau.js`, `CMS.registerPreviewTemplate`) mit Beispiel-Menü und denselben Regeln wie der Build.
+- **Verworfen:** Pflichtprüfung direkt im Formular (Sveltia kann Felder nicht gegeneinander prüfen); Menü weiter nur im Code (jede Änderung bräuchte einen Admin).
+- **Folgen:** Die Regeln für Farben stehen zweimal (Hugo `farben/liste.html`, JS `farben-vorschau.js`) und müssen synchron bleiben. Der Knopf im Startbereich führt direkt in den Shop.
+

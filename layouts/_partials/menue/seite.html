@@ -1,0 +1,10 @@
+{{- /* Sucht die Seite zu einem Menü-Ziel wie "/news/" oder "/archiv/" (auch Seiten mit eigener URL).
+     Aufruf: partialCached "menue/seite.html" "/news/" "/news/" → Seite oder false */ -}}
+{{- $ziel := . }}
+{{- $seite := false }}
+{{- with site.GetPage (strings.TrimSuffix "/" $ziel | default "/") }}{{ $seite = . }}{{ end }}
+{{- if not $seite }}
+  {{- $url := cond (strings.HasSuffix $ziel "/") $ziel (printf "%s/" $ziel) }}
+  {{- with where site.Pages "RelPermalink" $url }}{{ $seite = index . 0 }}{{ end }}
+{{- end }}
+{{- return $seite }}
