@@ -1,0 +1,10 @@
+{{- /* Abstand zweier Farben im RGB-Raum (0 = gleich, 441 = Schwarz zu Weiß).
+     Aufruf: partial "farben/abstand.html" (slice "#7cff3a" "#f07ab8") */ -}}
+{{- $a := strings.TrimPrefix "#" (index . 0) }}
+{{- $b := strings.TrimPrefix "#" (index . 1) }}
+{{- $summe := 0.0 }}
+{{- range $i := slice 0 2 4 }}
+  {{- $d := sub (float (int (printf "0x%s" (substr $a $i 2)))) (float (int (printf "0x%s" (substr $b $i 2)))) }}
+  {{- $summe = add $summe (mul $d $d) }}
+{{- end }}
+{{- return math.Sqrt $summe }}

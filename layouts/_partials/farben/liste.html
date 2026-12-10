@@ -1,6 +1,7 @@
 {{- /* Welche Farbe aus data/design.yaml welche CSS-Variable setzt, und welche Paare genug Kontrast
      brauchen. Genutzt von assets/css/farben.css, farben/pruefung.html und der Design-Werkstatt.
-     Neue Farbe? Hier eintragen, in data/design.yaml (hell + dunkel) und in static/admin/config.yml. */ -}}
+     Neue Farbe? Hier eintragen, in data/design.yaml (hell + dunkel), in static/admin/config.yml
+     und in static/admin/farben-vorschau.js (Live-Prüfung im CMS). */ -}}
 {{- $farben := slice
   (dict "feld" "hintergrund" "token" "--bg" "label" "Hintergrund")
   (dict "feld" "hintergrund_2" "token" "--bg2" "label" "Hintergrund 2 (jeder zweite Abschnitt)")
@@ -16,6 +17,9 @@
   (dict "feld" "text_leise_auf_kopf_fuss" "token" "--on-dark-muted" "label" "Leiser Text auf Kopf und Fuß")
   (dict "feld" "leuchtfarbe" "token" "--pop" "label" "Leuchtfarbe")
   (dict "feld" "text_auf_leuchtfarbe" "token" "--pop-ink" "label" "Text auf Leuchtfarbe")
+  (dict "feld" "menue_aktiv" "token" "--nav-aktiv" "label" "Menü: aktuelle Seite")
+  (dict "feld" "menue_hervor" "token" "--nav-hervor" "label" "Menü: hervorgehoben")
+  (dict "feld" "text_auf_menue_hervor" "token" "--nav-hervor-ink" "label" "Text auf Menü: hervorgehoben")
 }}
 {{- /* [Vordergrund, Hintergrund]: beides Felder von oben, jeweils mindestens 4,5:1 */}}
 {{- $paare := slice
@@ -25,5 +29,11 @@
   (slice "text_auf_akzent" "akzent")
   (slice "text_auf_kopf_fuss" "kopf_fuss") (slice "text_leise_auf_kopf_fuss" "kopf_fuss") (slice "leuchtfarbe" "kopf_fuss")
   (slice "text_auf_leuchtfarbe" "leuchtfarbe")
+  (slice "menue_aktiv" "kopf_fuss") (slice "menue_hervor" "kopf_fuss") (slice "text_auf_menue_hervor" "menue_hervor")
 }}
-{{- return dict "farben" $farben "paare" $paare "minimum" 4.5 }}
+{{- /* Paare, die man klar unterscheiden muss (Abstand im RGB-Raum mindestens „abstand“).
+     Dieselbe Regel prüft die CMS-Vorschau live: static/admin/farben-vorschau.js (synchron halten). */}}
+{{- $verschieden := slice
+  (slice "menue_aktiv" "menue_hervor")
+}}
+{{- return dict "farben" $farben "paare" $paare "minimum" 4.5 "verschieden" $verschieden "abstand" 100 }}

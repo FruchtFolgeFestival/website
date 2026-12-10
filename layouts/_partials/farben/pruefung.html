@@ -1,4 +1,4 @@
-{{- /* Prüft data/design.yaml: fehlende/ungültige Farben und zu wenig Kontrast.
+{{- /* Prüft data/design.yaml: fehlende/ungültige Farben, zu wenig Kontrast und zu ähnliche Farben (z. B. im Menü).
      Gibt eine Liste mit Problemen zurück (leer = alles gut).
      Die Vorschau zeigt sie als roten Kasten, der Produktions-Build bricht ab (assets/css/farben.css). */ -}}
 {{- $d := (hugo.Data).design | default dict }}
@@ -21,6 +21,15 @@
       {{- $k := partial "farben/kontrast.html" (slice $vorne $hinten) }}
       {{- if lt $k $liste.minimum }}
         {{- $probleme = $probleme | append (printf "%s → „%s“ auf „%s“ hat nur %s : 1 Kontrast (mindestens 4,5 : 1)." $titel (index $namen (index . 0)) (index $namen (index . 1)) (replace (printf "%.1f" $k) "." ",")) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- range $liste.verschieden }}
+    {{- $x := index $f (index . 0) | default "" | string }}
+    {{- $y := index $f (index . 1) | default "" | string }}
+    {{- if and (findRE `^#[0-9a-fA-F]{6}$` $x) (findRE `^#[0-9a-fA-F]{6}$` $y) }}
+      {{- if lt (partial "farben/abstand.html" (slice (lower $x) (lower $y))) $liste.abstand }}
+        {{- $probleme = $probleme | append (printf "%s → „%s“ und „%s“ sind gleich oder zu ähnlich. Bitte zwei deutlich verschiedene Farben wählen." $titel (index $namen (index . 0)) (index $namen (index . 1))) }}
       {{- end }}
     {{- end }}
   {{- end }}

@@ -187,7 +187,7 @@ html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s
 /* Schmaler Desktop: Schriftzug „Fruchtfolgefestival“ ist einzeilig, Menü rückt enger, damit es in eine Zeile passt */
 @media (min-width: 960px) and (max-width: 1099px) { .nav ul { column-gap: 12px; } }
 .nav a { text-decoration: none; font-weight: 700; font-size: .95rem; padding-block: 4px; border-bottom: 2px solid transparent; }
-.nav a:hover, .nav a[aria-current="page"], .nav a.aktiv { border-bottom-color: var(--pop); }
+.nav a:hover, .nav a[aria-current="page"], .nav a.aktiv { border-bottom-color: var(--nav-aktiv); }
 .icon-btn { font: inherit; font-weight: 700; background: transparent; color: inherit; border: 2px solid currentColor; border-radius: var(--r-btn); cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; flex: none; }
 .icon-btn svg { width: 20px; height: 20px; }
 .nav .nav-klein { display: none; }
@@ -208,7 +208,7 @@ html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s
   .nav ul { flex-direction: column; gap: 0; }
   .nav li a { display: flex; justify-content: space-between; align-items: center; min-height: 50px; font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case); letter-spacing: var(--d-track); font-size: calc(var(--d-scale) * 1.8rem); padding: 0 4px; border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 15%, transparent); }
   .nav li a::after { content: "→"; font-family: var(--f-text); font-size: 1rem; opacity: .5; }
-  .nav a[aria-current="page"], .nav a.aktiv { color: var(--pop); border-bottom-color: color-mix(in srgb, var(--on-dark) 15%, transparent); }
+  .nav a[aria-current="page"], .nav a.aktiv { color: var(--nav-aktiv); border-bottom-color: color-mix(in srgb, var(--on-dark) 15%, transparent); }
   .nav .nav-klein { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; }
   .nav .nav-klein a { display: inline; min-height: 0; font-family: var(--f-text); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .88rem; color: var(--on-dark-muted); border: 0; padding: 0; text-decoration: underline; }
   .nav .nav-klein a::after { content: none; }
@@ -506,10 +506,9 @@ html.lade-logo .top .brand img { visibility: hidden; animation: lader-logo-da 0s
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .top, .foot, .divider, .preview-banner, .page::after, .hero-photo { display: none !important; } body { background: #fff; color: #000; } }
 
-/* Tickets: hervorgehobener Menüpunkt und Ticket-Kasten */
-@media (min-width: 960px) { .nav .nav-hervor a { background: var(--accent); color: var(--accent-ink); padding: 4px 14px; border-radius: var(--r-btn); border-bottom: 0; } .nav .nav-hervor a:hover, .nav .nav-hervor a.aktiv { outline: 2px solid var(--pop); outline-offset: 2px; } }
-.nav .nav-hervor a { color: var(--pop); }
-@media (min-width: 960px) { .nav .nav-hervor a { color: var(--accent-ink); } }
+/* Hervorgehobener Menüpunkt (Farben: „Menü: hervorgehoben“, „Menü: aktuelle Seite“ in den Design-Farben) */
+.nav .nav-hervor a { color: var(--nav-hervor); }
+@media (min-width: 960px) { .nav .nav-hervor a { background: var(--nav-hervor); color: var(--nav-hervor-ink); padding: 4px 14px; border-radius: var(--r-btn); border-bottom: 0; } .nav .nav-hervor a:hover, .nav .nav-hervor a.aktiv { outline: 2px solid var(--nav-aktiv); outline-offset: 2px; } }
 /* Angepinnte Neuigkeit (breiter Kasten) und Kaufbereich (Preis, Knopf, Hinweis) */
 .news-hervor { position: relative; display: grid; gap: 20px 40px; align-items: center; margin-bottom: 28px; padding: 28px 24px; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); }
 @media (min-width: 760px) { .news-hervor { grid-template-columns: 1fr auto; padding: 36px 40px; } }

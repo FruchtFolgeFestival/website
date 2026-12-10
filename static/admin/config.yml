@@ -156,7 +156,7 @@ collections:
   # ---------------------------------------------------------------------------
   - name: design
     label: "Design-Farben"
-    description: "Farben der Webseite für Hell und Dunkel. Vorher in der Vorschau mit der Design-Werkstatt (Abschnitt Farben) ausprobieren. Text braucht genug Kontrast (mindestens 4,5:1). Sonst erscheint in der Vorschau ein roter Kasten, und die echte Seite lässt sich nicht veröffentlichen."
+    description: "Farben der Webseite für Hell und Dunkel. Vorher in der Vorschau mit der Design-Werkstatt (Abschnitt Farben) ausprobieren. Text braucht genug Kontrast (mindestens 4,5:1). Rechts in der Vorschau steht sofort, ob alles passt (Kontrast, zu ähnliche Menüfarben). Bleibt ein Problem, zeigt die Vorschau-Seite einen roten Kasten, und die echte Seite lässt sich nicht veröffentlichen."
     icon: palette
     files:
       - name: farben
@@ -181,6 +181,9 @@ collections:
               - { name: text_leise_auf_kopf_fuss, label: "Leiser Text auf Kopf und Fuß", widget: color, allowInput: true }
               - { name: leuchtfarbe, label: "Leuchtfarbe", widget: color, allowInput: true, hint: "Hervorhebungen auf dunklem Grund, Fokus-Rahmen für Tastatur-Nutzer:innen." }
               - { name: text_auf_leuchtfarbe, label: "Text auf Leuchtfarbe", widget: color, allowInput: true }
+              - { name: menue_aktiv, label: "Menü: aktuelle Seite", widget: color, allowInput: true, hint: "Markiert im Menü die Seite, auf der man gerade ist (Handy: Schrift, Desktop: Strich darunter). Muss sich deutlich von „Menü: hervorgehoben“ unterscheiden." }
+              - { name: menue_hervor, label: "Menü: hervorgehoben", widget: color, allowInput: true, hint: "Hervorgehobene Menüpunkte, z. B. Shop (Handy: Schrift, Desktop: Hintergrund des Knopfs)." }
+              - { name: text_auf_menue_hervor, label: "Text auf Menü: hervorgehoben", widget: color, allowInput: true, hint: "Schrift im hervorgehobenen Knopf (Desktop)." }
           - name: dunkel
             label: "Dunkel (Zwielicht)"
             widget: object
