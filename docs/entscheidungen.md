@@ -204,4 +204,5 @@ Stand: 20.11.2026
 - **Verworfen:**
   - Sveltias eingebauter Knopf „Änderungen veröffentlichen“: erscheint nur, wenn Speicherungen mit `[skip ci]` markiert sind. Damit fielen die Prüfungen und wohl auch der Vorschau-Build weg.
   - Automatischer Pull Request plus Link im Vorschau-Banner: Wer klickt, ist dort nicht angemeldet.
+- **Schutz von `main`:** Ruleset nur mit „Restrict deletions“ und „Block force pushes“, ohne Pull-Request-Pflicht (sonst bräuchte die Action eine Ausnahme). Vorher war entgegen der Doku gar keine Regel aktiv.
 - **Folgen:** Die Sperre „nur Admins“ liegt in der Action (der Knopf zeigt sie nur an). Wird `main` später per Schutzregel auf „nur Pull Requests“ gestellt, braucht die Action dort eine Ausnahme. Der Knopf hängt an Sveltias Speicherort für das Login (`sveltia-cms.user` im Browser); ändert ein Sveltia-Update das, erscheint der Knopf nicht mehr (dann bleibt der Weg per Pull Request).

@@ -93,7 +93,7 @@ Nach dem Umzug verwaltet Cloudflare das DNS. Diese Einträge **müssen existiere
 
 | Branch | Zweck | Regeln |
 |---|---|---|
-| `main` | Produktion | geschützt: Änderungen nur per Pull Request, nur **Merge-Commits** (kein Squash/Rebase), nur Team `admins` darf mergen, Status-Check „Vorschau bauen und prüfen“ muss grün sein, kein Force-Push, nicht löschbar |
+| `main` | Produktion | Ruleset „main schützen“: **kein Force-Push, nicht löschbar**. Keine Pull-Request-Pflicht, damit der Knopf „Veröffentlichen“ (ADR-19) zusammenführen kann; wer veröffentlichen darf (nur `admin`/`maintain`), prüft die Action. Von Hand: Pull Request mit **Merge-Commit** (kein Squash/Rebase). |
 | `dev` | Vorschau, Ziel des CMS | Redaktion darf schreiben; kein Force-Push, nicht löschbar |
 | andere | Experimente, KI-Agents | eigene Vorschau, werden per PR nach `dev` gebracht |
 
@@ -105,7 +105,7 @@ Nach dem Umzug verwaltet Cloudflare das DNS. Diese Einträge **müssen existiere
 - Die Action läuft immer mit der Fassung von `main` (Standard-Branch). Änderungen an ihr wirken also erst nach dem Veröffentlichen.
 - Ablauf der Action: Rolle prüfen (nur `admin`/`maintain`) → `BUILD_BRANCH=main ./build.sh` + Prüfung auf externe Ressourcen → genau diesen Stand von `dev` per GitHub-API (`merges`) mit Merge-Commit „Veröffentlicht von … über das CMS“ in `main` zusammenführen → Cloudflare baut `main`.
 - Läuft etwas schief: GitHub → **Actions → Veröffentlichen** → letzter Lauf, dort steht der Grund. Die echte Seite bleibt dann unverändert.
-- **Wenn `main` geschützt wird** (Regel „nur per Pull Request“): Die Action darf dann nicht mehr zusammenführen. In der Schutzregel „GitHub Actions“ als Ausnahme (Bypass) eintragen oder den Knopf nicht nutzen.
+- **Schutz von `main`:** nur „Restrict deletions“ und „Block force pushes“ (Dez. 2026 so entschieden). Kommt später „Require a pull request before merging“ dazu, darf die Action nicht mehr zusammenführen. Dann braucht sie eine Ausnahme (Bypass), oder der Knopf geht nicht mehr.
 
 **Hotfix** (wenn auf `main` sofort etwas repariert werden muss, `dev` aber unfertige Änderungen enthält):
 
