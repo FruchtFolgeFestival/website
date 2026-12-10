@@ -3,7 +3,7 @@
 #   - baut die Seite wie die Vorschau (dev)
 #   - prüft interne Links (offline, ohne externe Seiten aufzurufen)
 #   - prüft, dass die Seite keine externen Skripte/Schriften/Styles lädt
-#   - bei Pull Requests nach main und Pushes auf dev zusätzlich: Probe-Build der Produktion
+#   - bei Pull Requests nach main zusätzlich: Probe-Build der Produktion
 name: Prüfen
 
 on:
@@ -55,9 +55,7 @@ jobs:
 
   produktion:
     name: Produktion probebauen
-    # Auch bei jedem Push auf dev: Den automatischen Pull Request (veroeffentlichen.yml) legt GitHub selbst an,
-    # dafür starten keine pull_request-Prüfungen. Die Ergebnisse vom Push hängen am selben Commit und erscheinen im PR.
-    if: github.event_name == 'push' || github.base_ref == 'main'
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5

@@ -137,17 +137,6 @@
   border: 0; border-radius: 999px; padding: 7px 12px;
 }
 .ws-knopf svg { width: 15px; height: 15px; }
-/* Veröffentlichen-Link daneben: gleiche Form, umrandet, damit er sich vom Werkstatt-Knopf abhebt */
-.pb-veroeff {
-  flex: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-  font: 700 13px/1.2 "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #f4ecda;
-  border: 2px solid #7cff3a; border-radius: 999px; padding: 5px 11px;
-}
-.pb-veroeff svg { width: 15px; height: 15px; }
-.pb-veroeff:hover { background: rgba(124, 255, 58, .15); }
-.pb-veroeff:focus-visible { outline: 3px solid #7cff3a; outline-offset: 2px; }
-@media (max-width: 599px) { .ws-knopf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .ws-knopf { padding: 8px; } .pb-veroeff { padding: 6px 10px; } }
-@media print { .pb-veroeff { display: none !important; } }
 .ws-knopf[aria-expanded="true"] { background: #efe6d4; }
 .ws-knopf:focus-visible, .ws-panel :focus-visible { outline: 3px solid #7cff3a; outline-offset: 2px; }
 /* Leiste klappt direkt unter dem Banner auf (das Banner ist sticky, die Leiste wandert mit) */

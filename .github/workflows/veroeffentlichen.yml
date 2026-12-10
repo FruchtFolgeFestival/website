@@ -1,49 +1,72 @@
-# Legt bei jeder Änderung auf dev den Pull Request „dev → main“ (Veröffentlichen) an oder
-# aktualisiert Titel und Beschreibung (Liste der wartenden Änderungen, werkzeuge/veroeffentlichen-text.sh).
-# Zusammenführen bleibt Handarbeit eines Admins. Deployt NICHTS.
-# Voraussetzung (einmalig, macht ein Admin): GitHub → Settings → Actions → General →
-# „Allow GitHub Actions to create and approve pull requests“ anhaken.
-name: Veröffentlichen vorbereiten
+# Veröffentlichen aus dem CMS: Der Knopf „Veröffentlichen“ (static/admin/veroeffentlichen.js) schickt mit dem
+# GitHub-Konto der eingeloggten Person einen Auftrag (repository_dispatch „veroeffentlichen“).
+# Diese Action
+#   1. prüft, ob die Person Admin (oder Maintainer) im Repository ist,
+#   2. baut die Seite probehalber wie die echte (BUILD_BRANCH=main ./build.sh, gleiche Prüfungen wie im PR),
+#   3. führt dev mit einem Merge-Commit in main zusammen.
+# Den Rest macht Cloudflare (baut main neu). Deployt selbst NICHTS.
+name: Veröffentlichen
 
 on:
-  push:
-    branches: [dev]
-  workflow_dispatch:
+  repository_dispatch:
+    types: [veroeffentlichen]
 
 permissions:
-  contents: read
-  pull-requests: write
+  contents: write
 
 concurrency:
   group: veroeffentlichen
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  pr:
-    name: Pull Request dev → main aktualisieren
+  veroeffentlichen:
+    name: dev → main (ausgelöst von ${{ github.actor }})
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - name: Text erzeugen
-        run: |
-          git fetch --no-tags origin main dev
-          werkzeuge/veroeffentlichen-text.sh origin/main origin/dev > text.md
-          head -n1 text.md > titel.txt
-          tail -n +2 text.md > beschreibung.md
-          echo "anzahl=$(git rev-list --count --no-merges origin/main..origin/dev)" >> "$GITHUB_ENV"
-
-      - name: Pull Request anlegen oder aktualisieren
-        if: env.anzahl != '0'
+      - name: Darf diese Person veröffentlichen?
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          WER: ${{ github.actor }}
         run: |
-          nr="$(gh api "repos/$REPO/pulls?state=open&base=main&head=${REPO%%/*}:dev" --jq '.[0].number // empty')"
-          if [ -n "$nr" ]; then
-            gh api -X PATCH "repos/$REPO/pulls/$nr" -f title="$(cat titel.txt)" -F body=@beschreibung.md --jq '.html_url'
-          else
-            gh api "repos/$REPO/pulls" -f head=dev -f base=main -f title="$(cat titel.txt)" -F body=@beschreibung.md --jq '.html_url'
-          fi
+          recht="$(gh api "repos/$REPO/collaborators/$WER/permission" --jq '.role_name // .permission')"
+          echo "$WER hat die Rolle: $recht"
+          case "$recht" in
+            admin|maintain) echo "OK, darf veröffentlichen." ;;
+            *) echo "::error::$WER darf nicht veröffentlichen (nur Admins). Die echte Seite bleibt unverändert."; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v5
+        with:
+          ref: dev
+
+      - name: Hugo installieren (Version aus .hugo-version)
+        run: |
+          V="$(tr -d '[:space:]' < .hugo-version)"
+          curl -fsSL -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${V}/hugo_extended_${V}_linux-amd64.tar.gz"
+          tar -xzf hugo.tar.gz hugo
+          sudo mv hugo /usr/local/bin/hugo
+
+      - name: Probebau wie die echte Seite
+        run: BUILD_BRANCH=main ./build.sh
+
+      - name: Keine externen Ressourcen (außer im CMS unter /admin)
+        run: |
+          treffer="$(grep -rhoE '<(script|link|img|iframe|source|video|audio|embed|object)[^>]*>' public --include=*.html --exclude-dir=admin \
+            | grep -E '(src|href)=("|)?(https?:)?//' | grep -vE 'rel=("|)?(canonical|alternate)' || true)"
+          if [ -n "$treffer" ]; then echo "::error::Externe Ressourcen gefunden:"; echo "$treffer"; exit 1; fi
+
+      - name: dev in main zusammenführen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WER: ${{ github.actor }}
+        run: |
+          # Genau den geprüften Stand zusammenführen, nicht einen inzwischen neueren
+          geprueft="$(git rev-parse HEAD)"
+          antwort="$(gh api "repos/$REPO/merges" -f base=main -f head="$geprueft" \
+            -f commit_message="Veröffentlicht von $WER über das CMS" --include 2>&1 || true)"
+          echo "$antwort" | head -n 1
+          if echo "$antwort" | head -n 1 | grep -q ' 204'; then echo "Nichts zu veröffentlichen: main ist schon aktuell."; exit 0; fi
+          echo "$antwort" | head -n 1 | grep -q ' 201' || { echo "::error::Zusammenführen fehlgeschlagen"; echo "$antwort"; exit 1; }
+          echo "Veröffentlicht. Cloudflare baut jetzt https://fruchtfolge.live neu."
