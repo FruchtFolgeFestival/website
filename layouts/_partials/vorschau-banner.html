@@ -11,6 +11,11 @@
         {{- with $p.buildcommit }} · {{ . }}{{ end }}
       </small>
     </p>
+    {{- /* Veröffentlichen: führt zum offenen Pull Request dev → main (legt .github/workflows/veroeffentlichen.yml an) */}}
+    <a class="pb-veroeff" href="https://github.com/FruchtFolgeFestival/website/pulls?q=is%3Apr+is%3Aopen+base%3Amain+head%3Adev" aria-label="Veröffentlichen (öffnet GitHub)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Veröffentlichen</span>
+    </a>
     <button class="ws-knopf" type="button" id="ws-knopf" aria-expanded="false" aria-controls="ws-panel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
       <span>Design-Werkstatt</span>

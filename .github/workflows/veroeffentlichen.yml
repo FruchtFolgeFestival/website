@@ -1,0 +1,49 @@
+# Legt bei jeder Änderung auf dev den Pull Request „dev → main“ (Veröffentlichen) an oder
+# aktualisiert Titel und Beschreibung (Liste der wartenden Änderungen, werkzeuge/veroeffentlichen-text.sh).
+# Zusammenführen bleibt Handarbeit eines Admins. Deployt NICHTS.
+# Voraussetzung (einmalig, macht ein Admin): GitHub → Settings → Actions → General →
+# „Allow GitHub Actions to create and approve pull requests“ anhaken.
+name: Veröffentlichen vorbereiten
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: true
+
+jobs:
+  pr:
+    name: Pull Request dev → main aktualisieren
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Text erzeugen
+        run: |
+          git fetch --no-tags origin main dev
+          werkzeuge/veroeffentlichen-text.sh origin/main origin/dev > text.md
+          head -n1 text.md > titel.txt
+          tail -n +2 text.md > beschreibung.md
+          echo "anzahl=$(git rev-list --count --no-merges origin/main..origin/dev)" >> "$GITHUB_ENV"
+
+      - name: Pull Request anlegen oder aktualisieren
+        if: env.anzahl != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          nr="$(gh api "repos/$REPO/pulls?state=open&base=main&head=${REPO%%/*}:dev" --jq '.[0].number // empty')"
+          if [ -n "$nr" ]; then
+            gh api -X PATCH "repos/$REPO/pulls/$nr" -f title="$(cat titel.txt)" -F body=@beschreibung.md --jq '.html_url'
+          else
+            gh api "repos/$REPO/pulls" -f head=dev -f base=main -f title="$(cat titel.txt)" -F body=@beschreibung.md --jq '.html_url'
+          fi
