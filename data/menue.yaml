@@ -1,22 +1,45 @@
-# Menü oben (Hauptmenü) und unten (Fußzeile). Im CMS: Einstellungen → Menü.
-# ziel: eine Seite der Webseite wie "/news/" oder eine ganze Adresse wie "https://…" (externe Seite, bekommt ↗)
-# hervorheben: true = farbig hervorgehoben (nur im Hauptmenü)
 haupt:
-  - { name: "Shop", ziel: "https://fruchtfolgefestival.sumupstore.com/", hervorheben: true }
-  - { name: "Festival", ziel: "/" }
-  - { name: "News", ziel: "/news/" }
-  - { name: "Archiv", ziel: "/archiv/" }
-  - { name: "Galerie", ziel: "/galerie/" }
-  - { name: "Festival-ABC", ziel: "/festival-abc/" }
-  - { name: "Mitmachen", ziel: "/mitmachen/" }
-  - { name: "Sponsoring", ziel: "/sponsoring/" }
-  - { name: "Kontakt", ziel: "/kontakt/" }
+  - name: Festival
+    ziel: /
+    hervorheben: false
+  - name: News
+    ziel: /news/
+    hervorheben: false
+  - name: Archiv
+    ziel: /archiv/
+    hervorheben: false
+  - name: Galerie
+    ziel: /galerie/
+    hervorheben: false
+  - name: Festival-ABC
+    ziel: /festival-abc/
+    hervorheben: false
+  - name: Mitmachen
+    ziel: /mitmachen/
+    hervorheben: false
+  - name: Sponsoring
+    ziel: /sponsoring/
+    hervorheben: false
+  - name: Shop
+    ziel: https://fruchtfolgefestival.sumupstore.com/
+    hervorheben: true
+  - name: Kontakt
+    ziel: /kontakt/
+    hervorheben: false
 fuss:
-  - { name: "Impressum", ziel: "/impressum/" }
-  - { name: "Datenschutz", ziel: "/datenschutz/" }
-  - { name: "AGB", ziel: "/agb/" }
-  - { name: "Satzung", ziel: "/satzung/" }
-  - { name: "Beitragsordnung", ziel: "/beitragsordnung/" }
-  - { name: "Lizenzen", ziel: "/lizenzen/" }
-  - { name: "Kontakt", ziel: "/kontakt/" }
-  - { name: "Über uns", ziel: "/ueber-uns/" }
+  - name: Impressum
+    ziel: /impressum/
+  - name: Datenschutz
+    ziel: /datenschutz/
+  - name: AGB
+    ziel: /agb/
+  - name: Satzung
+    ziel: /satzung/
+  - name: Beitragsordnung
+    ziel: /beitragsordnung/
+  - name: Lizenzen
+    ziel: /lizenzen/
+  - name: Kontakt
+    ziel: /kontakt/
+  - name: Über uns
+    ziel: /ueber-uns/
