@@ -1,0 +1,72 @@
+# Veröffentlichen aus dem CMS: Der Knopf „Veröffentlichen“ (static/admin/veroeffentlichen.js) schickt mit dem
+# GitHub-Konto der eingeloggten Person einen Auftrag (repository_dispatch „veroeffentlichen“).
+# Diese Action
+#   1. prüft, ob die Person Admin (oder Maintainer) im Repository ist,
+#   2. baut die Seite probehalber wie die echte (BUILD_BRANCH=main ./build.sh, gleiche Prüfungen wie im PR),
+#   3. führt dev mit einem Merge-Commit in main zusammen.
+# Den Rest macht Cloudflare (baut main neu). Deployt selbst NICHTS.
+name: Veröffentlichen
+
+on:
+  repository_dispatch:
+    types: [veroeffentlichen]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    name: dev → main (ausgelöst von ${{ github.actor }})
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Darf diese Person veröffentlichen?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WER: ${{ github.actor }}
+        run: |
+          recht="$(gh api "repos/$REPO/collaborators/$WER/permission" --jq '.role_name // .permission')"
+          echo "$WER hat die Rolle: $recht"
+          case "$recht" in
+            admin|maintain) echo "OK, darf veröffentlichen." ;;
+            *) echo "::error::$WER darf nicht veröffentlichen (nur Admins). Die echte Seite bleibt unverändert."; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v5
+        with:
+          ref: dev
+
+      - name: Hugo installieren (Version aus .hugo-version)
+        run: |
+          V="$(tr -d '[:space:]' < .hugo-version)"
+          curl -fsSL -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${V}/hugo_extended_${V}_linux-amd64.tar.gz"
+          tar -xzf hugo.tar.gz hugo
+          sudo mv hugo /usr/local/bin/hugo
+
+      - name: Probebau wie die echte Seite
+        run: BUILD_BRANCH=main ./build.sh
+
+      - name: Keine externen Ressourcen (außer im CMS unter /admin)
+        run: |
+          treffer="$(grep -rhoE '<(script|link|img|iframe|source|video|audio|embed|object)[^>]*>' public --include=*.html --exclude-dir=admin \
+            | grep -E '(src|href)=("|)?(https?:)?//' | grep -vE 'rel=("|)?(canonical|alternate)' || true)"
+          if [ -n "$treffer" ]; then echo "::error::Externe Ressourcen gefunden:"; echo "$treffer"; exit 1; fi
+
+      - name: dev in main zusammenführen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WER: ${{ github.actor }}
+        run: |
+          # Genau den geprüften Stand zusammenführen, nicht einen inzwischen neueren
+          geprueft="$(git rev-parse HEAD)"
+          antwort="$(gh api "repos/$REPO/merges" -f base=main -f head="$geprueft" \
+            -f commit_message="Veröffentlicht von $WER über das CMS" --include 2>&1 || true)"
+          echo "$antwort" | head -n 1
+          if echo "$antwort" | head -n 1 | grep -q ' 204'; then echo "Nichts zu veröffentlichen: main ist schon aktuell."; exit 0; fi
+          echo "$antwort" | head -n 1 | grep -q ' 201' || { echo "::error::Zusammenführen fehlgeschlagen"; echo "$antwort"; exit 1; }
+          echo "Veröffentlicht. Cloudflare baut jetzt https://fruchtfolge.live neu."

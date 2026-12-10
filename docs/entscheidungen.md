@@ -37,6 +37,8 @@ Stand: 20.11.2026
 
 ## ADR-4: Redaktion schreibt auf `dev`, Admins veröffentlichen per Pull Request (statt Editorial Workflow)
 
+> Ergänzt durch **ADR-19** (Veröffentlichen per Knopf im CMS).
+
 - **Kontext:** Nur zwei Admins sollen veröffentlichen dürfen. Die Redaktion soll ihre Änderungen trotzdem sofort in einer echten Vorschau sehen.
 - **Entscheidung:** Das CMS schreibt **direkt auf den Branch `dev`** (Vorschau). Veröffentlichen = Pull Request **`dev → main`** mit **Merge-Commit** (kein Squash, damit die Historie und spätere Merges von `main` zurück nach `dev` sauber bleiben). `main` ist geschützt, nur das Team `admins` darf mergen.
 - **Verworfen:**
@@ -191,3 +193,15 @@ Stand: 20.11.2026
   - **Testschalter:** `?lade-logo=<Sekunden>` simuliert eine langsame Seite; Knöpfe in der Design-Werkstatt.
 - **Folgen:** Wiederkehrende Besucher ohne Änderung sehen keine Animation. Beim ersten Besuch startet das Titelbild erst nach der Animation (Lighthouse merkt das: großes Bild „lazy“). Bei langsamen Netzen verdeckt das Logo die halb geladene Seite länger. Ob die Animation bei sehr langsamen Netzen wirklich zuerst ankommt, hängt von der Priorisierung bei Cloudflare ab.
 - **Verworfen:** Stand in `localStorage` merken (wäre Speicherung im Browser).
+
+## ADR-19: Veröffentlichen per Knopf im CMS (Dez. 2026)
+
+- **Kontext:** Veröffentlichen ging nur über einen Pull Request auf GitHub (ADR-4). Das ist für Admins umständlich, besonders am Handy. Im CMS sind ohnehin alle mit ihrem GitHub-Konto angemeldet.
+- **Entscheidung:**
+  - Eigener Knopf **„Veröffentlichen“** im CMS (`static/admin/veroeffentlichen.js`), unabhängig von Sveltia: zeigt die wartenden Änderungen, Admins lösen per `repository_dispatch` aus.
+  - Die Action `veroeffentlichen.yml` prüft die Rolle der auslösenden Person (`admin`/`maintain`), baut wie die Produktion und führt genau den geprüften Stand von `dev` mit Merge-Commit in `main` zusammen.
+  - Der Weg per Pull Request bleibt als Ersatz.
+- **Verworfen:**
+  - Sveltias eingebauter Knopf „Änderungen veröffentlichen“: erscheint nur, wenn Speicherungen mit `[skip ci]` markiert sind. Damit fielen die Prüfungen und wohl auch der Vorschau-Build weg.
+  - Automatischer Pull Request plus Link im Vorschau-Banner: Wer klickt, ist dort nicht angemeldet.
+- **Folgen:** Die Sperre „nur Admins“ liegt in der Action (der Knopf zeigt sie nur an). Wird `main` später per Schutzregel auf „nur Pull Requests“ gestellt, braucht die Action dort eine Ausnahme. Der Knopf hängt an Sveltias Speicherort für das Login (`sveltia-cms.user` im Browser); ändert ein Sveltia-Update das, erscheint der Knopf nicht mehr (dann bleibt der Weg per Pull Request).

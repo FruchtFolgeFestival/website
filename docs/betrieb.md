@@ -30,7 +30,8 @@ Diese Seite beschreibt, **wie die Webseite läuft**, **wo was eingestellt ist** 
 | CMS | `/admin` auf allen drei Adressen (speichert immer auf `dev`) |
 | Login-Worker | <https://sveltia-cms-auth.technik-7e1.workers.dev> |
 | Repository | <https://github.com/FruchtFolgeFestival/website> |
-| Veröffentlichen (PR `dev → main`) | <https://github.com/FruchtFolgeFestival/website/compare/main...dev?expand=1> |
+| Veröffentlichen | Knopf „Veröffentlichen“ im CMS; von Hand: <https://github.com/FruchtFolgeFestival/website/compare/main...dev?expand=1> |
+| Abläufe „Veröffentlichen“ | <https://github.com/FruchtFolgeFestival/website/actions/workflows/veroeffentlichen.yml> |
 
 ---
 
@@ -96,7 +97,15 @@ Nach dem Umzug verwaltet Cloudflare das DNS. Diese Einträge **müssen existiere
 | `dev` | Vorschau, Ziel des CMS | Redaktion darf schreiben; kein Force-Push, nicht löschbar |
 | andere | Experimente, KI-Agents | eigene Vorschau, werden per PR nach `dev` gebracht |
 
-**Normaler Weg:** CMS/Feature-Branch → `dev` → Pull Request `dev → main` (Merge-Commit).
+**Normaler Weg:** CMS/Feature-Branch → `dev` → Knopf **„Veröffentlichen“** im CMS (oder von Hand Pull Request `dev → main`), immer als Merge-Commit.
+
+**Knopf „Veröffentlichen“ im CMS** (ADR-19):
+- Dateien: `static/admin/veroeffentlichen.js` + `.css` (eigener Knopf, kein Eingriff in Sveltia), `.github/workflows/veroeffentlichen.yml`.
+- Der Knopf nutzt das GitHub-Login des CMS, zeigt die wartenden Änderungen (`compare/main...dev`) und schickt einen Auftrag (`repository_dispatch`, Typ `veroeffentlichen`).
+- Die Action läuft immer mit der Fassung von `main` (Standard-Branch). Änderungen an ihr wirken also erst nach dem Veröffentlichen.
+- Ablauf der Action: Rolle prüfen (nur `admin`/`maintain`) → `BUILD_BRANCH=main ./build.sh` + Prüfung auf externe Ressourcen → genau diesen Stand von `dev` per GitHub-API (`merges`) mit Merge-Commit „Veröffentlicht von … über das CMS“ in `main` zusammenführen → Cloudflare baut `main`.
+- Läuft etwas schief: GitHub → **Actions → Veröffentlichen** → letzter Lauf, dort steht der Grund. Die echte Seite bleibt dann unverändert.
+- **Wenn `main` geschützt wird** (Regel „nur per Pull Request“): Die Action darf dann nicht mehr zusammenführen. In der Schutzregel „GitHub Actions“ als Ausnahme (Bypass) eintragen oder den Knopf nicht nutzen.
 
 **Hotfix** (wenn auf `main` sofort etwas repariert werden muss, `dev` aber unfertige Änderungen enthält):
 
