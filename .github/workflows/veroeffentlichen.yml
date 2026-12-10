@@ -70,3 +70,17 @@ jobs:
           if echo "$antwort" | head -n 1 | grep -q ' 204'; then echo "Nichts zu veröffentlichen: main ist schon aktuell."; exit 0; fi
           echo "$antwort" | head -n 1 | grep -q ' 201' || { echo "::error::Zusammenführen fehlgeschlagen"; echo "$antwort"; exit 1; }
           echo "Veröffentlicht. Cloudflare baut jetzt https://fruchtfolge.live neu."
+
+      - name: dev auf den Stand von main nachziehen
+        # Nach dem Zusammenführen liegt auf main ein Merge-Commit, den dev nicht hat („dev is behind main“).
+        # Nur vorspulen (kein Überschreiben): Hat jemand inzwischen im CMS gespeichert, bleibt dev, wie es ist.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          main="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)"
+          if gh api -X PATCH "repos/$REPO/git/refs/heads/dev" -f sha="$main" -F force=false --silent 2>/dev/null; then
+            echo "dev steht jetzt auf demselben Stand wie main ($main)."
+          else
+            echo "::warning::dev nicht nachgezogen: Dort gibt es inzwischen neue Änderungen. Harmlos, die gehen mit der nächsten Veröffentlichung mit."
+          fi

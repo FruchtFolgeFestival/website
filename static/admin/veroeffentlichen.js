@@ -96,9 +96,19 @@
         : 'Auftrag ist bei GitHub. Die Seite wird geprüft und dann veröffentlicht (meist 2–4 Minuten). Du kannst dieses Fenster schließen.';
       inhalt.appendChild(p);
       if (a.url) { var l = el('a', '', 'Ablauf bei GitHub ansehen'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; inhalt.appendChild(l); }
-      if (a.zustand === 'fertig') { var live = el('p'); var ll = el('a', '', 'Echte Seite öffnen'); ll.href = LIVE; ll.target = '_blank'; ll.rel = 'noopener'; live.appendChild(ll); inhalt.appendChild(live); }
+      if (a.zustand === 'fertig') {
+        var live = el('p'); var ll = el('a', '', 'Echte Seite öffnen'); ll.href = LIVE; ll.target = '_blank'; ll.rel = 'noopener'; live.appendChild(ll); inhalt.appendChild(live);
+        // Die Action hat dev nachgezogen: Das CMS kennt den alten Stand und würde beim nächsten Speichern einen Konflikt melden.
+        inhalt.appendChild(el('p', 'fff-veroeff-hinweis', 'Bevor du weiter bearbeitest: CMS einmal neu laden.'));
+      }
       dialog.appendChild(inhalt);
       aktionen.appendChild(zu);
+      if (a.zustand === 'fertig') {
+        var neu = el('button', 'fff-haupt', 'CMS neu laden');
+        neu.type = 'button';
+        neu.addEventListener('click', function () { location.reload(); });
+        aktionen.appendChild(neu);
+      }
       dialog.appendChild(aktionen);
       return;
     }
