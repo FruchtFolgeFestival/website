@@ -6,7 +6,7 @@ Diese Datei gilt für alle KI-Agents (Claude Code, Codex, Copilot …), die an d
 
 - **Was:** Webseite des Fruchtfolgefestival Förderfreunde e.V. (kleines Stoner-/Psych-/Punk-Festival in Lindach bei Fürstenfeldbruck). Sprache von Seite, CMS und Doku: **Deutsch**.
 - **Stack:** Hugo (extended, Version in `.hugo-version`) → statische Dateien in `public/` → Cloudflare Workers mit Static Assets (Workers Builds, `wrangler.jsonc`). Redaktion über **Sveltia CMS** unter `/admin` (`static/admin/config.yml`), das direkt auf den Branch `dev` schreibt.
-- **Branches:** `main` = Produktion (<https://fruchtfolge.live>), `dev` = Vorschau (<https://dev-fruchtfolge.technik-7e1.workers.dev>). Veröffentlichen = Pull Request `dev → main` mit Merge-Commit, nur durch Menschen im Team `admins`.
+- **Branches:** `main` = Produktion (<https://fruchtfolge.live>), `dev` = Vorschau (<https://dev-fruchtfolge.technik-7e1.workers.dev>). Veröffentlichen = `dev → main` mit Merge-Commit, nur durch Menschen im Team `admins`: per Knopf „Veröffentlichen“ im CMS (`static/admin/veroeffentlichen.js` → `.github/workflows/veroeffentlichen.yml`, ADR-19) oder per Pull Request. Agents lösen den Knopf nie selbst aus.
 - **Ausführliche Doku:** `README.md`, `docs/betrieb.md` (Betrieb, Updates, Troubleshooting), `docs/entscheidungen.md` (warum es so ist), `docs/redaktion.md` (Bedienung des CMS), `docs/cms-aufgaben.md` (offene Inhalts-Aufgaben für die Redaktion, bei Änderungen an Inhalten mitpflegen).
 
 ## Befehle

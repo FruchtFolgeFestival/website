@@ -12,7 +12,7 @@ Die Webseite des **Fruchtfolgefestival Förderfreunde e.V.**: ein kleines Stoner
 ## Ich will etwas ändern
 
 - **Texte, Termine, Line-up, Fotos, News:** im CMS unter `/admin`. Schritt-für-Schritt-Anleitung: **[docs/redaktion.md](docs/redaktion.md)**.
-- **Veröffentlichen:** Das dürfen nur die Admins. Die Redaktion speichert auf `dev` (Vorschau) und gibt einem Admin Bescheid. Der Admin übernimmt die Änderungen per Pull Request `dev → main`.
+- **Veröffentlichen:** Das dürfen nur die Admins. Die Redaktion speichert auf `dev` (Vorschau) und gibt einem Admin Bescheid. Der Admin klickt im CMS auf **„Veröffentlichen“** (GitHub Action führt `dev` in `main` zusammen); von Hand geht es weiter per Pull Request `dev → main`.
 - **Technik, Konten, Störungen:** [docs/betrieb.md](docs/betrieb.md).
 
 ## So hängt alles zusammen
@@ -22,7 +22,7 @@ flowchart LR
   R["Redaktion<br/>(Browser)"] -->|"/admin – Sveltia CMS"| CMS["Sveltia CMS"]
   CMS -->|"Login über GitHub"| AUTH["Cloudflare Worker<br/>sveltia-cms-auth"]
   CMS -->|"speichert direkt auf Branch dev"| GH[("GitHub<br/>FruchtFolgeFestival/website")]
-  A["Admin"] -->|"Pull Request dev → main<br/>(Merge-Commit)"| GH
+  A["Admin"] -->|"Knopf „Veröffentlichen“ im CMS<br/>oder Pull Request dev → main<br/>(Merge-Commit)"| GH
   GH -->|"Push auf dev"| WB["Cloudflare Workers Builds<br/>./build.sh"]
   GH -->|"Push auf main"| WB
   WB -->|"npx wrangler preview"| PV["Vorschau<br/>dev-fruchtfolge.technik-7e1.workers.dev<br/>(noindex)"]
