@@ -93,7 +93,8 @@ Links siehst du die **Bereiche**:
 - **Tickets:** **Einstellungen** → **Allgemeine Einstellungen** → **Tickets**:
   - **Ticket-Status** auf „Jetzt erhältlich“ stellen
   - **Ticket-Link** eintragen (z. B. von Eventfrog, beginnt mit `https://`)
-  - Dann erscheint auf der Startseite der Knopf **„Tickets kaufen“**.
+  - Dann erscheint oben auf der Startseite der Knopf (Text unter **Knopftext**, z. B. „Blind Bird sichern“). Er führt direkt in den Shop.
+  - Preis, Infos und einen großen Kasten gibt es über eine **angepinnte Neuigkeit mit Knopf** (siehe [Tickets verkaufen](#tickets-verkaufen)).
 - **Text oben auf der Startseite:** **Einstellungen** → **Startbereich der Startseite** (Überzeile, Überschrift, Text, Hintergrundfoto).
   - Die **Überzeile** ist die kleine farbige Zeile über der Überschrift (z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“). Text ändern oder das Feld leeren, dann gibt es keine Zeile.
 - **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. Es erscheint nur, wenn der Browser die Seite neu laden muss (erster Besuch oder nach Änderungen, auch am Titelbild). Zum Ausprobieren: in der Vorschau Design-Werkstatt → **„Lade-Logo testen“** (echt, 2 s, 5 s, 10 s), oder an die Adresse `?lade-logo=5` anhängen.
@@ -127,9 +128,20 @@ Die Galerie sammelt automatisch die Fotos aller Jahrgänge.
 ### Eine Neuigkeit schreiben
 
 1. **Neuigkeiten** → **„Neu“**.
-2. **Titel**, **Datum**, **Teaserbild** mit **Bildbeschreibung**, **Kurztext** (1–2 Sätze für die Übersicht) und **Text**.
+2. **Titel**, **Datum**, **Teaserbild** mit **Bildbeschreibung**, **Kurztext** (1–3 Sätze für die Übersicht, **Fett** geht) und **Text**.
 3. **Entwurf:** Steht der Schalter auf **an**, erscheint der Beitrag **nur in der Vorschau**. Zum Veröffentlichen ausschalten.
-4. **Speichern.** Die Startseite zeigt immer die drei neuesten Beiträge.
+4. Optional **Knopf (Call to Action):** **Knopftext** und **Link** (Seite wie `/mitmachen/` oder Adresse mit `https://`), dazu optional **Preis**, **Hinweis unter dem Knopf** und **Sticker** (schräges Schildchen wie „Jetzt!“). Der Knopf erscheint auf der Karte und im Beitrag, sobald Knopftext und Link ausgefüllt sind.
+5. Optional **Oben anpinnen:** Der Beitrag steht dann als **großer Kasten** über allen anderen Neuigkeiten (Startseite und News-Seite), mit Sticker, Preis und Knopf. Ausschalten, wenn es nicht mehr aktuell ist.
+6. **Speichern.** Die Startseite zeigt angepinnte Beiträge und darunter die drei neuesten übrigen.
+
+### Menü ändern
+
+**Einstellungen → Menü**
+
+- **Hauptmenü (oben)** und **Fußzeile (unten)** sind Listen. Reihenfolge per Ziehen ändern, **„Menüpunkt hinzufügen“** für neue Punkte.
+- **Ziel:** eine Seite der Webseite wie `/news/` oder eine ganze Adresse wie `https://…` (z. B. der Shop). Externe Adressen bekommen automatisch ein ↗.
+- **Hervorheben:** farbiger Knopf (Desktop) bzw. farbige Schrift (Handy), z. B. für den Shop. Farbe: **Design-Farben → „Menü: hervorgehoben“**.
+- Tippfehler im Ziel (Seite gibt es nicht) zeigt die Vorschau als **roten Kasten** oben, und die echte Seite lässt sich nicht veröffentlichen, bis es korrigiert ist.
 
 ### Eine Seite ändern (z. B. Über uns, Mitmachen)
 
@@ -163,6 +175,10 @@ Den Schalter gibt es bei: Über uns, Kontakt, Mitmachen, Festival-ABC, Lizenzen,
 1. **Ausprobieren** in der Vorschau: Knopf **Design-Werkstatt** im gestreiften Banner → Abschnitt **Farben**. Jede Farbe hat einen Farbwähler. Darunter steht, ob der **Kontrast** reicht (✓) oder nicht (✗). Bearbeitet wird immer das gerade sichtbare Schema; für das andere oben auf **Hell** bzw. **Dunkel** stellen.
 2. Wenn es passt: **„Auswahl kopieren“**. Im kopierten Text steht unter „Farben Hell“ bzw. „Farben Dunkel“, welche Farbe welchen Wert bekommt.
 3. **Übernehmen** im CMS: **Design-Farben** → **Farben** → bei **Hell** oder **Dunkel** die Werte eintragen (Feld anklicken, Farbe wählen oder den Wert wie `#a3286b` eintippen). **Speichern.**
+
+> **Live-Prüfung:** Beim Bearbeiten der Design-Farben zeigt das CMS rechts in der Vorschau ein Beispiel-Menü (Handy und Desktop, hell und dunkel) und sofort einen roten Hinweis, wenn etwas nicht passt.
+
+> **Menüfarben:** **„Menü: aktuelle Seite“** markiert die Seite, auf der man gerade ist. **„Menü: hervorgehoben“** färbt hervorgehobene Punkte wie den Shop. Beide müssen sich **deutlich unterscheiden**, sonst sieht der Shop aus wie die aktuelle Seite. Sind sie gleich oder sehr ähnlich, gilt dasselbe wie beim Kontrast (roter Kasten, nicht veröffentlichbar).
 
 > **Kontrast:** Text muss sich deutlich vom Hintergrund abheben (mindestens 4,5 : 1), damit alle ihn lesen können. Ist das nicht so, zeigt die Vorschau oben einen **roten Kasten** mit den betroffenen Farben, und die echte Seite lässt sich **nicht veröffentlichen**, bis es korrigiert ist.
 
@@ -210,7 +226,9 @@ Unten rechts im CMS steht der Knopf **„Veröffentlichen“** mit der Zahl der 
 - **Du bist Admin:** Liste prüfen (am besten vorher **„Erst die Vorschau ansehen“**), dann **„Jetzt veröffentlichen“**. Das Fenster zeigt, wie es läuft. Nach etwa 3–5 Minuten ist die echte Seite aktuell. Den Knopf zeigt dann **„✓ Alles veröffentlicht“**.
 - **Du bist kein Admin:** Du siehst die Liste, aber keinen Veröffentlichen-Knopf. **Gib einem Admin Bescheid** (Signal, WhatsApp, Mail), z. B. „Line-up 2027: 5 neue Bands, bitte veröffentlichen“.
 
-Was beim Klick passiert: GitHub prüft, ob du Admin bist, baut die Seite probehalber wie die echte und übernimmt dann alles von `dev` nach `main`. Klappt der Probebau nicht (z. B. Datenschutzerklärung noch Entwurf, zu wenig Farbkontrast), bleibt die echte Seite unverändert und das Fenster sagt „Nicht veröffentlicht“, mit Link zu den Details.
+Was beim Klick passiert: GitHub prüft, ob du Admin bist, baut die Seite probehalber wie die echte und übernimmt dann alles von `dev` nach `main`. Klappt der Probebau nicht (z. B. Datenschutzerklärung noch Entwurf, zu wenig Farbkontrast, Tippfehler im Menü), bleibt die echte Seite unverändert und das Fenster sagt „Nicht veröffentlicht“, mit Link zu den Details.
+
+**Danach: CMS einmal neu laden** (Knopf **„CMS neu laden“** im Fenster). Beim Veröffentlichen wird die Vorschau (`dev`) automatisch auf denselben Stand gebracht. Ohne Neuladen meldet das CMS beim nächsten Speichern sonst einen Konflikt.
 
 ### Für Admins: von Hand über GitHub (falls der Knopf nicht geht)
 
@@ -249,9 +267,8 @@ Veröffentlichen heißt: Ein **Pull Request** von `dev` nach `main` wird **gemer
 
 ### Tickets verkaufen
 
-**Einstellungen → Allgemeine Einstellungen → Tickets**
-
-- **Ticket-Status** auf „Jetzt erhältlich“ und **Ticket-Link** (z. B. Link zum Artikel im SumUp-Shop) eintragen.
-- Dann erscheinen: der Knopf oben auf der Startseite, ein großer **Ticket-Kasten** direkt darunter und auf der Seite **/tickets/** (Überschrift, Text, Preis und Knopftext stellst du hier ein).
-- Der Menüpunkt **„Tickets“** steht immer oben im Menü. Den Text der Seite änderst du unter **Seiten → Tickets**.
+- **Knopf oben auf der Startseite:** **Einstellungen → Allgemeine Einstellungen → Tickets**: **Ticket-Status** „Jetzt erhältlich“, **Ticket-Link** (Artikel im SumUp-Shop) und **Knopftext**.
+- **Großer Kasten mit Preis:** eine **Neuigkeit** mit **„Oben anpinnen“** und ausgefülltem **Knopf (Call to Action)** (Beispiel: „Blind-Bird-Tickets 2027“: Sticker „Jetzt!“, Preis „40 €“, Knopf „Blind Bird sichern“). Details zum Ticket kommen in den Text des Beitrags.
+- **Menü:** Punkt **„Shop ↗“** (hervorgehoben) unter **Einstellungen → Menü**. Die alte Adresse **/tickets/** leitet zum Shop weiter.
+- Ausverkauft oder vorbei: Ticket-Status umstellen und bei der Neuigkeit **„Oben anpinnen“** ausschalten.
 - Shop **nicht einbetten**, nur verlinken (Datenschutz).

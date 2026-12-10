@@ -2,7 +2,8 @@
 # Die Werte werden über assets/css/farben.css zu CSS-Variablen (siehe layouts/_partials/farben/liste.html).
 # Ausprobieren: in der Vorschau mit der Design-Werkstatt (Abschnitt „Farben“).
 # Kontrast: Text braucht mindestens 4,5:1 zum Hintergrund. Sonst zeigt die Vorschau einen roten
-# Hinweis und der Produktions-Build bricht ab.
+# Hinweis und der Produktions-Build bricht ab. Dasselbe gilt, wenn sich „Menü: aktuelle Seite“ und
+# „Menü: hervorgehoben“ zu ähnlich sind (sonst sieht ein hervorgehobener Punkt aus wie die aktuelle Seite).
 hell:
   hintergrund: "#f4ecda"
   hintergrund_2: "#eadfc6"
@@ -18,6 +19,9 @@ hell:
   text_leise_auf_kopf_fuss: "#c9bba2"
   leuchtfarbe: "#7cff3a"
   text_auf_leuchtfarbe: "#14110e"
+  menue_aktiv: "#7cff3a"
+  menue_hervor: "#f07ab8"
+  text_auf_menue_hervor: "#231a12"
 dunkel:
   hintergrund: "#121510"
   hintergrund_2: "#1a1f16"
@@ -33,3 +37,6 @@ dunkel:
   text_leise_auf_kopf_fuss: "#b8b29a"
   leuchtfarbe: "#c9a7ff"
   text_auf_leuchtfarbe: "#14110e"
+  menue_aktiv: "#c9a7ff"
+  menue_hervor: "#ffa53d"
+  text_auf_menue_hervor: "#121510"

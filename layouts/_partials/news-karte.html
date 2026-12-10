@@ -8,7 +8,8 @@
   <div class="card-body">
     <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "02.01.2006" }}</time>
     <h{{ $ebene }} class="karten-titel"><a class="stretch" href="{{ .RelPermalink }}">{{ .Title }}</a></h{{ $ebene }}>
-    {{- with .Params.kurztext }}<p class="muted">{{ . }}</p>{{ end }}
+    {{- with .Params.kurztext }}<p class="muted">{{ . | markdownify }}</p>{{ end }}
+    {{- partial "news-aktion.html" . }}
     {{- if .Draft }}<span><span class="tag tag-entwurf">Entwurf – nur in der Vorschau</span></span>{{ end }}
   </div>
 </article>

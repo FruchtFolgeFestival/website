@@ -50,3 +50,7 @@
 /wp-admin/*               /admin/           301
 /wp-admin                 /admin/           301
 /wp-login.php             /admin/           301
+
+# Tickets gibt es im Shop (Seite /tickets/ entfällt seit Dezember 2026)
+/tickets/                 https://fruchtfolgefestival.sumupstore.com/   302
+/tickets                  https://fruchtfolgefestival.sumupstore.com/   302

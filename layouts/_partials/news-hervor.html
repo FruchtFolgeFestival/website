@@ -1,0 +1,16 @@
+{{- /* Angepinnte Neuigkeit: breiter Kasten über den anderen News (Startseite und /news/).
+     Aufruf: partial "news-hervor.html" (dict "seite" $p "ebene" 3) */ -}}
+{{- $ebene := .ebene | default 3 }}
+{{- with .seite }}
+<article class="news-hervor">
+  {{- with .Params.aktion.sticker }}<p class="news-sticker" aria-hidden="true">{{ . }}</p>{{ end }}
+  <div class="news-hervor-text">
+    <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "02.01.2006" }}</time>
+    <h{{ $ebene }} class="news-hervor-titel">{{ .Title }}</h{{ $ebene }}>
+    {{- with .Params.kurztext }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
+    {{- if .Content }}<p><a class="more" href="{{ .RelPermalink }}">Alle Infos<span class="visually-hidden"> zu „{{ .Title }}“</span></a></p>{{ end }}
+    {{- if .Draft }}<span><span class="tag tag-entwurf">Entwurf – nur in der Vorschau</span></span>{{ end }}
+  </div>
+  {{- partial "news-aktion.html" . }}
+</article>
+{{- end }}

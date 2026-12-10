@@ -19,7 +19,7 @@ Die alte Seite <https://fruchtfolge.live/> lief mit WordPress/Elementor bei Blue
 | `/elementor-seite-5802/` (Satzung) | `/satzung/` | Inhalt unverändert, nur Formatierung |
 | Mediathek: 9 Fotos der Geburtstagsfeier 2025 (waren nicht auf den Seiten sichtbar) | Galerie 2025 (`content/festivals/2025.md`) | nach Rücksprache übernommen; Credits `[BITTE ERGÄNZEN]` |
 | Logo (Klee mit „FFF“) | `assets/images/marke/logo.png`, Favicons in `static/` | |
-| Menüpunkte englisch (Contact, Terms & Conditions …) | deutsche Menüs in `hugo.toml` | |
+| Menüpunkte englisch (Contact, Terms & Conditions …) | deutsche Menüs in `data/menue.yaml` (CMS: Einstellungen → Menü) | |
 | Länderkürzel uneinheitlich (Wuolja „SP“, Skraeckoedlan „SW“) | ISO-Codes: Wuolja **ES**, Skraeckoedlan **SE**, Mad Mother **DE + AT** | |
 | Facebook-Link zeigte nur auf facebook.com | `https://www.facebook.com/share/1EEioCVDHU/` | |
 | Bluehost-`mailto:`-Link | normale `mailto:`-Links auf info@fruchtfolge.live | |

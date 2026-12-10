@@ -98,7 +98,9 @@ Diese Stellen sind auf der öffentlichen Seite sichtbar oder blockieren die Ver�
 ### C2. Tickets
 **CMS:** Einstellungen → Allgemeine Einstellungen → **Tickets**
 
-- [ ] Wenn der Vorverkauf startet: Ticket-Status **„Jetzt erhältlich“** und **Ticket-Link** eintragen.
+- [x] ~~Vorverkauf gestartet: Ticket-Status **„Jetzt erhältlich“** und **Ticket-Link** eingetragen~~ (Blind Bird 2027).
+- [ ] **Neuigkeiten → „Blind-Bird-Tickets 2027“:** Datum prüfen (gesetzt: 09.12.2026, Tag des Einbaus) und **„Oben anpinnen“** ausschalten, wenn die Blind-Bird-Tickets weg sind.
+- [ ] **Einstellungen → Menü:** prüfen, ob Reihenfolge und Namen so passen (neu: „Shop ↗“ statt „Tickets“).
 
 ### C3. Festival-ABC aktualisieren
 **CMS:** Festival-ABC → **Festival-ABC (Einträge)**

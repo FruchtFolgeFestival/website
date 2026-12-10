@@ -1,12 +1,16 @@
 {{- /* News-Übersicht mit Seitennummerierung */ -}}
 {{ define "main" }}
 {{ partial "seitenkopf.html" (dict "seite" . "text" .Description) }}
-{{- $pager := .Paginate .Pages.ByDate.Reverse }}
+{{- /* Angepinnte stehen als breiter Kasten oben (nur auf Seite 1), der Rest als Karten */}}
+{{- $angepinnt := where .Pages.ByDate.Reverse "Params.angepinnt" true }}
+{{- $pager := .Paginate (where .Pages.ByDate.Reverse "Params.angepinnt" "!=" true) }}
+{{- $oben := "" }}
+{{- if eq $pager.PageNumber 1 }}{{ range $angepinnt }}{{ $oben = printf "%s%s" $oben (partial "news-hervor.html" (dict "seite" . "ebene" 2)) }}{{ end }}{{ end }}
 {{- $karten := "" }}
 {{- range $pager.Pages }}{{ $karten = printf "%s%s" $karten (partial "news-karte.html" (dict "seite" . "ebene" 2)) }}{{ end }}
 {{- $inhalt := "" }}
-{{- if $karten }}
-  {{- $inhalt = printf `<div class="wrap"><div class="news-grid">%s</div>%s</div>` $karten (partial "pager.html" $pager) }}
+{{- if or $karten $oben }}
+  {{- $inhalt = printf `<div class="wrap">%s<div class="news-grid">%s</div>%s</div>` $oben $karten (partial "pager.html" $pager) }}
 {{- else }}
   {{- $inhalt = `<div class="wrap"><p class="empty">Gerade gibt es noch keine Neuigkeiten. Schau bald wieder vorbei!</p></div>` }}
 {{- end }}
