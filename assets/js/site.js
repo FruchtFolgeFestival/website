@@ -142,18 +142,23 @@
   // blendet nur der Hintergrund aus. Notbremse ohne JavaScript-Ablauf: CSS-Animation in main.css.
   function ladeLogo() {
     if (!html.classList.contains('lade-logo')) return;
-    var ANIMATION = 1140, HOECHSTENS = 2500, BILD_BIS = 1200, FLUG = 700;
+    var ANIMATION = 1140, HOECHSTENS = 15000, BILD_BIS = 6000, FLUG = 700;
     var lader = document.getElementById('lader');
     var flug = lader && lader.querySelector('.lader-logo');
     var bild = flug && flug.querySelector('img');
     var ziel = document.querySelector('.top .brand img');
     var EREIGNISSE = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
     var start = null, geladen = document.readyState === 'complete', los = false, uhren = [];
+    // Zum Testen: ?lade-logo=5 tut so, als bräuchte die Seite 5 Sekunden (zusätzlich zur echten Ladezeit).
+    var probe = /[?&]lade-logo=(\d+(?:[.,]\d+)?)/.exec(location.search);
+    var kuenstlich = probe ? Math.min(parseFloat(probe[1].replace(',', '.')), 60) * 1000 : 0;
+    var echtGeladen = geladen;
+    if (kuenstlich) geladen = false;
 
     function aufraeumen() {
       uhren.forEach(clearTimeout);
       EREIGNISSE.forEach(function (t) { window.removeEventListener(t, ueberspringen, true); });
-      html.classList.remove('lade-logo');
+      html.classList.remove('lade-logo', 'warte');
     }
     if (!lader || !bild || !ziel || !lader.animate) { aufraeumen(); return; }
 
@@ -202,7 +207,33 @@
     EREIGNISSE.forEach(function (t) { window.addEventListener(t, ueberspringen, { capture: true, passive: true }); });
     if (bild.complete && bild.naturalWidth) bildDa(); else bild.addEventListener('load', bildDa);
     bild.addEventListener('error', ausblenden);
-    if (!geladen) window.addEventListener('load', function () { geladen = true; pruefen(); });
+    // „Fertig“ heißt: Seite geladen UND (nach Stufe 2, siehe theme.js) alle Bilder im sichtbaren Bereich
+    // und die Schriften da. Das load-Ereignis allein reicht nicht, weil die Bilder erst nach Stufe 1 starten.
+    function sichtbarFertig() {
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        var offen = Array.prototype.filter.call(document.images, function (i) {
+          if (i.complete || lader.contains(i)) return false;
+          var r = i.getBoundingClientRect();
+          return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+        });
+        var rest = offen.length + 1;
+        function eins() { if (--rest === 0) seiteDa(); }
+        offen.forEach(function (i) { i.addEventListener('load', eins); i.addEventListener('error', eins); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(eins, eins); else eins();
+      }); });
+    }
+    function seiteDa() {
+      echtGeladen = true;
+      var rest = kuenstlich - performance.now();
+      if (rest > 0) { uhren.push(setTimeout(seiteDa, rest + 5)); return; }
+      geladen = true;
+      pruefen();
+    }
+    function nachLaden() {
+      if (html.classList.contains('warte')) document.addEventListener('lade-stufe2', sichtbarFertig);
+      else sichtbarFertig();
+    }
+    if (document.readyState === 'complete') nachLaden(); else window.addEventListener('load', nachLaden);
     spaeter(BILD_BIS);
     spaeter(HOECHSTENS);
   }

@@ -96,7 +96,7 @@ Links siehst du die **Bereiche**:
   - Dann erscheint auf der Startseite der Knopf **„Tickets kaufen“**.
 - **Text oben auf der Startseite:** **Einstellungen** → **Startbereich der Startseite** (Überzeile, Überschrift, Text, Hintergrundfoto).
   - Die **Überzeile** ist die kleine farbige Zeile über der Überschrift (z. B. „Fruchtfolgefestival · Lindach bei Fürstenfeldbruck“). Text ändern oder das Feld leeren, dann gibt es keine Zeile.
-- **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. In der Vorschau zeigt der Knopf **„Lade-Logo zeigen“** in der Design-Werkstatt es jederzeit noch einmal.
+- **Lade-Logo:** **Einstellungen** → **„Lade-Logo beim Ankommen zeigen“**. Aus = die Seite erscheint ohne Animation. Es erscheint nur, wenn der Browser die Seite neu laden muss (erster Besuch oder nach Änderungen, auch am Titelbild). Zum Ausprobieren: in der Vorschau Design-Werkstatt → **„Lade-Logo testen“** (echt, 2 s, 5 s, 10 s), oder an die Adresse `?lade-logo=5` anhängen.
 
 ### Eintrag im Festival-ABC hinzufügen oder ändern
 
@@ -205,11 +205,14 @@ Beispiel: Das Festival 2027 ist vorbei, jetzt kommt 2028.
 
 ### Für die Redaktion
 
-Wenn in der Vorschau alles passt: **Gib einem Admin Bescheid** (Signal, WhatsApp, Mail, wie ihr wollt). Schreib kurz dazu, was du geändert hast, z. B. „Line-up 2027: 5 neue Bands, bitte veröffentlichen“.
+Unten rechts im CMS steht der Knopf **„Veröffentlichen“** mit der Zahl der Änderungen, die noch nicht auf der echten Seite sind. Ein Klick zeigt die Liste.
 
-Mehr musst du nicht tun.
+- **Du bist Admin:** Liste prüfen (am besten vorher **„Erst die Vorschau ansehen“**), dann **„Jetzt veröffentlichen“**. Das Fenster zeigt, wie es läuft. Nach etwa 3–5 Minuten ist die echte Seite aktuell. Den Knopf zeigt dann **„✓ Alles veröffentlicht“**.
+- **Du bist kein Admin:** Du siehst die Liste, aber keinen Veröffentlichen-Knopf. **Gib einem Admin Bescheid** (Signal, WhatsApp, Mail), z. B. „Line-up 2027: 5 neue Bands, bitte veröffentlichen“.
 
-### Für Admins: Änderungen von dev nach main übernehmen
+Was beim Klick passiert: GitHub prüft, ob du Admin bist, baut die Seite probehalber wie die echte und übernimmt dann alles von `dev` nach `main`. Klappt der Probebau nicht (z. B. Datenschutzerklärung noch Entwurf, zu wenig Farbkontrast), bleibt die echte Seite unverändert und das Fenster sagt „Nicht veröffentlicht“, mit Link zu den Details.
+
+### Für Admins: von Hand über GitHub (falls der Knopf nicht geht)
 
 Veröffentlichen heißt: Ein **Pull Request** von `dev` nach `main` wird **gemergt**. Danach baut Cloudflare die echte Seite neu (1–3 Minuten).
 

@@ -7,7 +7,7 @@
   <div class="wrap">
     <a class="brand" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
       {{- with resources.Get "images/marke/logo.png" }}{{ with .Process "resize 96x webp q85" }}
-      <img src="{{ .RelPermalink }}" width="44" height="44" alt="">
+      <img src="{{ .RelPermalink }}" width="44" height="44" alt=""{{ if (hugo.Data).festival.lade_logo }} loading="lazy"{{ end }}>
       {{- end }}{{ end }}
       <span>Fruchtfolgefestival</span>
     </a>

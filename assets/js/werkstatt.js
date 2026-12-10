@@ -153,7 +153,14 @@
     }
     teile.push('<label class="ws-intro" for="ws-text">Deine Auswahl</label><textarea id="ws-text" readonly></textarea>');
     teile.push('<div class="ws-actions"><button type="button" class="ws-btn ws-primary" data-ws="kopieren">Auswahl kopieren</button><button type="button" class="ws-btn" data-ws="zurueck">Freigegebenes Design</button>' +
-      (html.hasAttribute('data-lade-logo') ? '<button type="button" class="ws-btn" data-ws="lade-logo">Lade-Logo zeigen</button>' : '') + '</div>');
+      '</div>');
+    // Lade-Logo testen: „echt“ = so schnell, wie das Netz gerade ist; sonst so tun, als bräuchte die Seite x Sekunden
+    if (html.hasAttribute('data-lade-logo')) {
+      teile.push('<p class="ws-intro">Lade-Logo testen (Seite braucht …)</p><div class="ws-actions">' +
+        ['echt', '2', '5', '10'].map(function (s) {
+          return '<button type="button" class="ws-btn" data-ws="lade-logo" data-sekunden="' + s + '">' + (s === 'echt' ? 'echt' : s + ' s') + '</button>';
+        }).join('') + '</div>');
+    }
     teile.push('<p class="ws-status" role="status"></p>');
     teile.push('</div>');
     panel.innerHTML = teile.join('');
@@ -248,8 +255,10 @@
       var aktion = e.target.getAttribute && e.target.getAttribute('data-ws');
       if (aktion === 'zu') oeffnen(false, true);
       if (aktion === 'lade-logo') {
-        // Seite neu öffnen, als käme man von außen (theme.js wertet ?lade-logo aus)
-        location.href = location.pathname + '?lade-logo';
+        // Seite neu öffnen, als käme man von außen (theme.js und site.js werten ?lade-logo aus).
+        // Die Adresse bleibt so, also zeigt auch jedes Neuladen das Lade-Logo wieder.
+        var sek = e.target.getAttribute('data-sekunden');
+        location.href = location.pathname + '?lade-logo' + (sek && sek !== 'echt' ? '=' + sek : '');
       }
       if (aktion === 'farben-zurueck') {
         if (stand.farben) delete stand.farben[schemaJetzt()];

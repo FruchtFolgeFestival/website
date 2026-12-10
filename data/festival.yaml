@@ -6,7 +6,7 @@
 aktueller_jahrgang: "2027"
 
 # Lade-Logo: animiertes Klee-Logo beim Ankommen auf der Seite (true = an, false = aus)
-lade_logo: false
+lade_logo: true
 
 # Startbereich der Startseite
 startseite:

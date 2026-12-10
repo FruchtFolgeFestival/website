@@ -29,23 +29,34 @@
 <meta name="twitter:card" content="summary_large_image">
 {{- end }}
 
-{{- /* Hell/Dunkel vor dem ersten Zeichnen setzen (kleines, blockierendes Skript) */}}
-{{- with resources.Get "js/theme.js" | js.Build (dict "minify" true) | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{- end }}
+{{- /* Lade-Logo: Animation als Erstes anfordern. Aus dem Cache kostet das nichts; bei „Bewegung reduzieren“ gar nicht. */}}
+{{- if (hugo.Data).festival.lade_logo }}{{ with resources.Get "images/marke/logo-animiert.svg" | fingerprint }}
+<link rel="preload" href="{{ .RelPermalink }}" as="image" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
+{{- end }}{{ end }}
 {{- /* Farben aus data/design.yaml (CMS „Design-Farben“) + main.css als eine Datei */}}
 {{- $farben := resources.Get "css/farben.css" | resources.ExecuteAsTemplate "css/farben.css" . }}
-{{- with slice $farben (resources.Get "css/main.css") | resources.Concat "css/main.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- $css := slice $farben (resources.Get "css/main.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+{{- $site := resources.Get "js/site.js" | js.Build (dict "minify" true) | fingerprint }}
+{{- /* Stand der Seite: ändern sich Design oder Skripte, ändert sich auch theme.js. Wer nach einer Änderung
+     wiederkommt, muss theme.js neu laden und sieht das Lade-Logo, während die neuen Dateien laden. */}}
+{{- /* Titelbild der Startseite zählt mit (großes Bild, bei langsamer Verbindung spürbar) */}}
+{{- $titelbild := "" }}
+{{- with (hugo.Data).festival.startseite.titelbild }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $titelbild = (. | fingerprint).RelPermalink }}{{ end }}{{ end }}
+{{- $stand := printf "%s %s %s" $css.RelPermalink $site.RelPermalink $titelbild | md5 | truncate 12 "" }}
+{{- /* Hell/Dunkel vor dem ersten Zeichnen setzen (kleines, blockierendes Skript) */}}
+{{- with resources.Get "js/theme.js" | js.Build (dict "minify" true "defines" (dict "STAND" (printf "%q" $stand))) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{- end }}
-{{- with resources.Get "js/site.js" | js.Build (dict "minify" true) | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-{{- end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<script src="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}" defer></script>
 {{- /* Design-Werkstatt: nur in Vorschau und lokaler Entwicklung, nie in Produktion */}}
 {{- if not hugo.IsProduction }}{{ partial "werkstatt-kopf.html" . }}{{ end }}
 
+{{- /* Schriften vorab nur ohne Lade-Logo; mit Lade-Logo lädt der Browser sie in Stufe 2 von selbst (theme.js) */}}
+{{- if not (hugo.Data).festival.lade_logo }}
 <link rel="preload" href="/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{- end }}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

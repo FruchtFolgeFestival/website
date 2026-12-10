@@ -37,6 +37,8 @@ Stand: 20.11.2026
 
 ## ADR-4: Redaktion schreibt auf `dev`, Admins veröffentlichen per Pull Request (statt Editorial Workflow)
 
+> Ergänzt durch **ADR-19** (Veröffentlichen per Knopf im CMS).
+
 - **Kontext:** Nur zwei Admins sollen veröffentlichen dürfen. Die Redaktion soll ihre Änderungen trotzdem sofort in einer echten Vorschau sehen.
 - **Entscheidung:** Das CMS schreibt **direkt auf den Branch `dev`** (Vorschau). Veröffentlichen = Pull Request **`dev → main`** mit **Merge-Commit** (kein Squash, damit die Historie und spätere Merges von `main` zurück nach `dev` sauber bleiben). `main` ist geschützt, nur das Team `admins` darf mergen.
 - **Verworfen:**
@@ -155,7 +157,9 @@ Stand: 20.11.2026
 
 ## ADR-16: Lade-Logo beim Ankommen, dockt ans Kopf-Logo an (Nov. 2026)
 
-- **Kontext:** Der Verein hat eine Animation des Klee-Logos (SVGator-Export). Sie soll beim Laden gezeigt werden und danach ins Logo im Kopf übergehen. Gleichzeitig gilt: keine externen Ressourcen, strenge CSP, barrierearm, die Seite soll schnell bleiben.
+> Teilweise abgelöst durch **ADR-18** (wann es erscheint, Zeiten, Laden).
+
+- **Kontext:** Der Verein hat eine Animation des Klee-Logos. Sie soll beim Laden gezeigt werden und danach ins Logo im Kopf übergehen. Gleichzeitig gilt: keine externen Ressourcen, strenge CSP, barrierearm, die Seite soll schnell bleiben.
 - **Entscheidung** (nach Mockup mit Einstellungen, Standardwerte übernommen):
   - **Nur beim Ankommen von außen**, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück. Entschieden in `theme.js` vor dem ersten Zeichnen über `document.referrer` und den Navigationstyp. **Kein Speichern im Browser**, deshalb keine Änderung der Datenschutzerklärung nötig.
   - **Tempo „schneller“:** Dauer der Datei 2 s statt 3 s, sichtbar fertig nach etwa 1,14 s.
@@ -163,7 +167,7 @@ Stand: 20.11.2026
   - **Barrierefreiheit:** bei `prefers-reduced-motion` kein Lade-Logo; `aria-hidden`; jede Eingabe überspringt; ohne JavaScript nichts davon.
   - **Datei:** eigene SVG als `<img loading="lazy">` (das ausgeblendete Bild wird nicht geladen). Das eingebettete CSS wird beim Aufbereiten ausgepackt (`werkzeuge/logo-animiert.py`), weil die CSP keine `data:`-Stylesheets erlaubt; für `/images/marke/*` gilt eine eigene CSP mit `style-src 'unsafe-inline'`.
   - **Abschaltbar** im CMS (Einstellungen → Lade-Logo).
-- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch. Die Lizenzfrage (SVGator-Wasserzeichen ausgeblendet) ist offen, siehe [cms-aufgaben.md, D](cms-aufgaben.md#d-zur-klärung-mit-dem-vorstand).
+- **Folgen:** Lighthouse mobil auf der Startseite etwa 3 Punkte weniger (gemessen 92 → 89, Speed Index 1,3 → 2,5 s), Desktop unverändert hoch.
 - **Verworfen:** Lade-Logo bei jedem Seitenwechsel (zu oft, kostet jedes Mal Zeit); „Sitzung merken“ per `sessionStorage` (wäre zusätzliche Speicherung).
 
 ## ADR-17: Seite „Lizenzen“ entsteht automatisch beim Build (Dez. 2026)
@@ -178,3 +182,27 @@ Stand: 20.11.2026
 - **Folgen:** Keine Pflege von Hand. Wer eine Schrift einbaut, muss die Lizenzdatei mitliefern, was die OFL ohnehin verlangt.
 - **Verworfen:** Liste im Impressum (Rechtstext, Änderungen nur mit dem Vorstand); Liste von Hand in einer Datendatei (veraltet leicht).
 
+## ADR-18: Lade-Logo, wenn der Browser laden muss, statt nur beim Ankommen (Dez. 2026)
+
+- **Kontext:** Das Lade-Logo (ADR-16) sollte die Ladezeit überbrücken. Tatsächlich lief es auch, wenn die Seite schon da war (schnelles Netz, Cache), und verschwand bei langsamen Verbindungen nach 2,5 s, bevor die Seite fertig war.
+- **Entscheidung:**
+  - **Erscheinen, wenn geladen werden muss:** erster Besuch oder geänderter „Stand“ (CSS, Skripte, Titelbild der Startseite → Prüfsumme in `theme.js`). Erkannt daran, ob `theme.js` aus dem Cache kam (Resource Timing). Weiterhin **kein Speichern im Browser**.
+  - **Animation zuerst, in zwei Stufen:** Nur eine höhere Priorität reichte nicht (die Drosselung in den Browser-Werkzeugen und viele Netze teilen die Bandbreite gleichmäßig auf). Deshalb hält die Seite Bilder und Schriften zurück, bis die Animation da ist (Klasse `warte`, alle Bilder `lazy`, keine Schrift-Preloads), spätestens 6 s.
+  - **Kleinere Datei:** Pfad-Koordinaten auf 2 Nachkommastellen gerundet, mit Fehlerausgleich (56 → 42 KB übertragen). 1 Nachkommastelle wäre noch kleiner (31 KB), verändert aber feine Linien sichtbar.
+  - **Bleiben, bis alles geladen ist:** fertiges Logo pulsiert, spätestens nach 15 s andocken (Notbremse 16 s).
+  - **Testschalter:** `?lade-logo=<Sekunden>` simuliert eine langsame Seite; Knöpfe in der Design-Werkstatt.
+- **Folgen:** Wiederkehrende Besucher ohne Änderung sehen keine Animation. Beim ersten Besuch startet das Titelbild erst nach der Animation (Lighthouse merkt das: großes Bild „lazy“). Bei langsamen Netzen verdeckt das Logo die halb geladene Seite länger. Ob die Animation bei sehr langsamen Netzen wirklich zuerst ankommt, hängt von der Priorisierung bei Cloudflare ab.
+- **Verworfen:** Stand in `localStorage` merken (wäre Speicherung im Browser).
+
+## ADR-19: Veröffentlichen per Knopf im CMS (Dez. 2026)
+
+- **Kontext:** Veröffentlichen ging nur über einen Pull Request auf GitHub (ADR-4). Das ist für Admins umständlich, besonders am Handy. Im CMS sind ohnehin alle mit ihrem GitHub-Konto angemeldet.
+- **Entscheidung:**
+  - Eigener Knopf **„Veröffentlichen“** im CMS (`static/admin/veroeffentlichen.js`), unabhängig von Sveltia: zeigt die wartenden Änderungen, Admins lösen per `repository_dispatch` aus.
+  - Die Action `veroeffentlichen.yml` prüft die Rolle der auslösenden Person (`admin`/`maintain`), baut wie die Produktion und führt genau den geprüften Stand von `dev` mit Merge-Commit in `main` zusammen.
+  - Der Weg per Pull Request bleibt als Ersatz.
+- **Verworfen:**
+  - Sveltias eingebauter Knopf „Änderungen veröffentlichen“: erscheint nur, wenn Speicherungen mit `[skip ci]` markiert sind. Damit fielen die Prüfungen und wohl auch der Vorschau-Build weg.
+  - Automatischer Pull Request plus Link im Vorschau-Banner: Wer klickt, ist dort nicht angemeldet.
+- **Schutz von `main`:** Ruleset nur mit „Restrict deletions“ und „Block force pushes“, ohne Pull-Request-Pflicht (sonst bräuchte die Action eine Ausnahme). Vorher war entgegen der Doku gar keine Regel aktiv.
+- **Folgen:** Die Sperre „nur Admins“ liegt in der Action (der Knopf zeigt sie nur an). Wird `main` später per Schutzregel auf „nur Pull Requests“ gestellt, braucht die Action dort eine Ausnahme. Der Knopf hängt an Sveltias Speicherort für das Login (`sveltia-cms.user` im Browser); ändert ein Sveltia-Update das, erscheint der Knopf nicht mehr (dann bleibt der Weg per Pull Request).

@@ -30,7 +30,8 @@ Diese Seite beschreibt, **wie die Webseite läuft**, **wo was eingestellt ist** 
 | CMS | `/admin` auf allen drei Adressen (speichert immer auf `dev`) |
 | Login-Worker | <https://sveltia-cms-auth.technik-7e1.workers.dev> |
 | Repository | <https://github.com/FruchtFolgeFestival/website> |
-| Veröffentlichen (PR `dev → main`) | <https://github.com/FruchtFolgeFestival/website/compare/main...dev?expand=1> |
+| Veröffentlichen | Knopf „Veröffentlichen“ im CMS; von Hand: <https://github.com/FruchtFolgeFestival/website/compare/main...dev?expand=1> |
+| Abläufe „Veröffentlichen“ | <https://github.com/FruchtFolgeFestival/website/actions/workflows/veroeffentlichen.yml> |
 
 ---
 
@@ -92,11 +93,19 @@ Nach dem Umzug verwaltet Cloudflare das DNS. Diese Einträge **müssen existiere
 
 | Branch | Zweck | Regeln |
 |---|---|---|
-| `main` | Produktion | geschützt: Änderungen nur per Pull Request, nur **Merge-Commits** (kein Squash/Rebase), nur Team `admins` darf mergen, Status-Check „Vorschau bauen und prüfen“ muss grün sein, kein Force-Push, nicht löschbar |
+| `main` | Produktion | Ruleset „main schützen“: **kein Force-Push, nicht löschbar**. Keine Pull-Request-Pflicht, damit der Knopf „Veröffentlichen“ (ADR-19) zusammenführen kann; wer veröffentlichen darf (nur `admin`/`maintain`), prüft die Action. Von Hand: Pull Request mit **Merge-Commit** (kein Squash/Rebase). |
 | `dev` | Vorschau, Ziel des CMS | Redaktion darf schreiben; kein Force-Push, nicht löschbar |
 | andere | Experimente, KI-Agents | eigene Vorschau, werden per PR nach `dev` gebracht |
 
-**Normaler Weg:** CMS/Feature-Branch → `dev` → Pull Request `dev → main` (Merge-Commit).
+**Normaler Weg:** CMS/Feature-Branch → `dev` → Knopf **„Veröffentlichen“** im CMS (oder von Hand Pull Request `dev → main`), immer als Merge-Commit.
+
+**Knopf „Veröffentlichen“ im CMS** (ADR-19):
+- Dateien: `static/admin/veroeffentlichen.js` + `.css` (eigener Knopf, kein Eingriff in Sveltia), `.github/workflows/veroeffentlichen.yml`.
+- Der Knopf nutzt das GitHub-Login des CMS, zeigt die wartenden Änderungen (`compare/main...dev`) und schickt einen Auftrag (`repository_dispatch`, Typ `veroeffentlichen`).
+- Die Action läuft immer mit der Fassung von `main` (Standard-Branch). Änderungen an ihr wirken also erst nach dem Veröffentlichen.
+- Ablauf der Action: Rolle prüfen (nur `admin`/`maintain`) → `BUILD_BRANCH=main ./build.sh` + Prüfung auf externe Ressourcen → genau diesen Stand von `dev` per GitHub-API (`merges`) mit Merge-Commit „Veröffentlicht von … über das CMS“ in `main` zusammenführen → Cloudflare baut `main`.
+- Läuft etwas schief: GitHub → **Actions → Veröffentlichen** → letzter Lauf, dort steht der Grund. Die echte Seite bleibt dann unverändert.
+- **Schutz von `main`:** nur „Restrict deletions“ und „Block force pushes“ (Dez. 2026 so entschieden). Kommt später „Require a pull request before merging“ dazu, darf die Action nicht mehr zusammenführen. Dann braucht sie eine Ausnahme (Bypass), oder der Knopf geht nicht mehr.
 
 **Hotfix** (wenn auf `main` sofort etwas repariert werden muss, `dev` aber unfertige Änderungen enthält):
 
@@ -199,11 +208,20 @@ In allen Vorschau-Builds (und lokal) steht im gestreiften **Vorschau-Banner** ob
 
 ## Lade-Logo
 
-Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen …) wächst das animierte Klee-Logo in der Mitte. Sobald die Animation fertig **und** die Seite geladen ist, fliegt es genau auf das Logo im Kopf, der Hintergrund blendet aus.
+Muss der Browser die Seite **(neu) laden**, spielt das animierte Klee-Logo im Vollbild, während die Seite im Hintergrund lädt. Ist die Animation fertig, bleibt das fertige Logo stehen (pulsiert leicht), bis **alles geladen** ist. Dann fliegt es genau auf das Logo im Kopf, der Hintergrund blendet aus.
 
-- **Nicht** bei Klicks innerhalb der Seite, beim Neuladen, bei Zurück/Vor, ohne JavaScript und wenn im Gerät „Bewegung reduzieren“ an ist.
-- **Zeiten** (in `assets/js/site.js`, Funktion `ladeLogo`): Animation sichtbar fertig nach `ANIMATION` = 1140 ms; lädt die Seite länger, pulsiert das fertige Logo leicht; spätestens bei `HOECHSTENS` = 2500 ms ab Seitenaufruf dockt es an. Kommt die SVG-Datei nicht bis `BILD_BIS` = 1200 ms, blendet nur der Hintergrund aus. Tippen, Klicken, Scrollen oder eine Taste überspringen.
-- **Notbremse:** Läuft das Skript nicht zu Ende, blendet eine CSS-Animation in `main.css` den Lader nach knapp 4 s aus.
+- **Wann es erscheint** (entschieden in `assets/js/theme.js` vor dem ersten Zeichnen):
+  - beim **ersten Besuch** (nichts im Browser-Cache),
+  - nach einer **Änderung** an Design (CSS), Skripten oder dem **Titelbild der Startseite**: Daraus entsteht beim Build ein „Stand“ (`head.html`), der in `theme.js` landet. Ändert sich der Stand, hat `theme.js` eine neue Adresse und muss neu geladen werden.
+  - Erkennen, ob `theme.js` aus dem Cache kam: `performance.getEntriesByName(…)` (0 Bytes übertragen = Cache). Verrät der Browser das nicht, gilt die alte Regel: nur beim Ankommen von außen, nicht bei Klicks innerhalb der Seite, Neuladen oder Zurück.
+- **Nie** ohne JavaScript und wenn im Gerät „Bewegung reduzieren“ an ist.
+- **Laden in zwei Stufen** (damit die Animation auch bei langsamen Netzen zuerst ankommt):
+  - **Stufe 1:** Nur Seite, CSS, Skripte und Animation (`preload` im `<head>`). `theme.js` setzt die Klasse `warte`, dadurch ist `.page` ausgeblendet. Weil bei eingeschaltetem Lade-Logo **alle Bilder `loading="lazy"`** sind und die Schriften nicht vorab geladen werden, fordert der Browser sie noch nicht an.
+  - **Stufe 2:** Sobald die Animation da ist (spätestens nach 6 s), entfernt `theme.js` die Klasse `warte`; Bilder und Schriften laden.
+  - **Andocken** erst, wenn die Seite geladen ist **und** alle Bilder im sichtbaren Bereich und die Schriften da sind (`site.js`).
+  - Ohne Lade-Logo (abgeschaltet) laden Titelbild und Kopf-Logo wie früher sofort, die Schriften vorab.
+- **Zeiten** (in `assets/js/site.js`, Funktion `ladeLogo`): Animation sichtbar fertig nach `ANIMATION` = 1140 ms; lädt die Seite länger, pulsiert das fertige Logo; spätestens bei `HOECHSTENS` = 15 s ab Seitenaufruf dockt es an. Kommt die SVG-Datei nicht bis `BILD_BIS` = 6 s, blendet nur der Hintergrund aus. Tippen, Klicken, Scrollen oder eine Taste überspringen.
+- **Notbremse:** Läuft das Skript nicht zu Ende, blendet eine CSS-Animation in `main.css` den Lader nach gut 16 s aus.
 - **Dateien:**
   - `layouts/_partials/lade-logo.html` (Markup, nur wenn `lade_logo: true` in `data/festival.yaml`)
   - `assets/js/theme.js` (Entscheidung vor dem ersten Zeichnen, Klasse `lade-logo` an `<html>`)
@@ -211,14 +229,18 @@ Beim **Ankommen** auf der Seite (von Google, Instagram, aus einem Lesezeichen �
   - `assets/css/main.css` (Abschnitt „Lade-Logo“, inklusive Ausschnitt des Logos)
   - `assets/images/marke/logo-animiert.svg` (die Animation)
 - **An/aus:** CMS → Einstellungen → „Lade-Logo beim Ankommen zeigen“.
-- **Testen:** Adresse mit `?lade-logo` öffnen (zeigt es immer), in der Vorschau auch über den Knopf „Lade-Logo zeigen“ in der Design-Werkstatt.
+- **Testen** (funktioniert auch auf der echten Seite, jedes Neuladen zeigt es wieder, solange der Zusatz in der Adresse steht):
+  - `?lade-logo` zeigt es immer, mit der echten Ladezeit.
+  - `?lade-logo=5` tut so, als bräuchte die Seite 5 Sekunden (beliebige Zahl, höchstens 60; ab 15 s greift `HOECHSTENS`).
+  - In der Vorschau: Design-Werkstatt → „Lade-Logo testen“ → **echt / 2 s / 5 s / 10 s**.
+  - Echte langsame Netze: Browser-Entwicklertools → Netzwerk → Drosselung (z. B. „Slow 4G“) und „Cache deaktivieren“, dann mit `?lade-logo` neu laden.
 - **Sicherheitsregeln:** Die SVG-Datei bringt ihr Animations-CSS selbst mit. Für `/images/marke/*` gilt deshalb in `static/_headers` eine eigene CSP (`style-src 'unsafe-inline'`, sonst nichts).
-- **Kosten:** 294 KB (übertragen etwa 73 KB), wird nur geladen, wenn das Lade-Logo wirklich erscheint. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
+- **Kosten:** 165 KB (übertragen etwa 42 KB), danach aus dem Cache. Lighthouse mobil auf der Startseite: etwa 3 Punkte weniger (Nov. 2026: 92 → 89).
 
-**Neue Animation einbauen** (z. B. neuer SVGator-Export):
+**Neue Animation einbauen** (z. B. neuer Export aus dem Animationsprogramm):
 
-1. Export als SVG (CSS-Animation) speichern, z. B. `LOGO.svg`.
-2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast).
+1. Im Animationsprogramm als SVG mit CSS-Animation exportieren, z. B. `LOGO.svg`.
+2. `python3 werkzeuge/logo-animiert.py LOGO.svg assets/images/marke/logo-animiert.svg` (packt das CSS aus, setzt die Dauer auf 2 s, entfernt Inkscape-Ballast und Export-Kennungen, verkleinert die Datei: Pfad-Koordinaten auf 2 Nachkommastellen mit Fehlerausgleich, optisch nicht zu unterscheiden). Eine schon aufbereitete Datei nur verkleinern: `python3 werkzeuge/logo-animiert.py --verkleinern DATEI`.
 3. Liegt das Logo auf der Zeichenfläche anders als bisher (bisher x 371–829, y 373–827 von 1200), den Ausschnitt in `main.css` (`.lader-bild img`) anpassen. Ändert sich die sichtbare Dauer, `ANIMATION` in `site.js` anpassen.
 4. Das letzte Bild der Animation muss genau wie `assets/images/marke/logo.png` aussehen, sonst springt es beim Andocken.
 5. `./build.sh`, mit `?lade-logo` ansehen (Handy und Desktop, hell und dunkel).
