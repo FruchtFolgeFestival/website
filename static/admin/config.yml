@@ -136,6 +136,7 @@ collections:
             label: "Hauptmenü (oben)"
             label_singular: Menüpunkt
             widget: list
+            collapsed: true
             summary: "{{fields.name}} → {{fields.ziel}}"
             hint: "Reihenfolge per Ziehen ändern. Auf dem Handy erscheinen die Punkte im Menü-Blatt."
             fields: &menuefelder
@@ -146,6 +147,7 @@ collections:
             label: "Fußzeile (unten)"
             label_singular: Link
             widget: list
+            collapsed: true
             summary: "{{fields.name}} → {{fields.ziel}}"
             hint: "Rechtliches und Kontakt. Auf dem Handy auch klein im Menü-Blatt."
             fields:
@@ -351,11 +353,11 @@ collections:
       - { name: bild, label: Teaserbild, widget: image, required: false }
       - { name: bild_alt, label: Bildbeschreibung, widget: string, required: false, hint: "Pflicht, wenn ein Teaserbild gewählt ist." }
       - { name: angepinnt, label: "Oben anpinnen", widget: boolean, default: false, required: false, hint: "An = steht als großer Kasten über allen anderen Neuigkeiten (Startseite und News-Seite), z. B. für Tickets. Wieder ausschalten, wenn es nicht mehr aktuell ist." }
-      - { name: kurztext, label: Kurztext, widget: text, hint: "Ein bis drei Sätze für die Übersicht und die Startseite. **Fett** geht." }
+      - { name: kurztext, label: Kurztext, widget: markdown, minimal: true, buttons: [bold, italic], editor_components: [], hint: "Ein bis drei Sätze für die Übersicht und die Startseite. Fett geht." }
       - name: aktion
         label: "Knopf (Call to Action)"
         widget: object
-        collapsed: true
+        collapsed: false
         required: false
         hint: "Optional: Knopf zu Shop, Anmeldung o. Ä. Erscheint auf der Karte und im Beitrag, nur wenn Knopftext und Link ausgefüllt sind."
         fields:
