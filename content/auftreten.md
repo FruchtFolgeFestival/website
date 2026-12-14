@@ -23,7 +23,7 @@ Schickt uns eine Mail an **booking@fruchtfolge.live** mit:
 - **Eure Gagenvorstellung:** Bitte unbedingt mitschicken, sonst können wir eure Bewerbung nicht einplanen
 - **Kontakt:** Ansprechperson und wie wir euch am besten erreichen
 
-## Klartext zur Gage
+## Reden wir übers Geld
 
 Das Fruchtfolgefestival ist ein kleines Festival, komplett ehrenamtlich organisiert. Wir wollen bezahlbar bleiben, beim Ticket genauso wie bei Essen, Bier und Merch. Deshalb können wir uns aktuell **noch keine vierstelligen Gagen** leisten.
 
