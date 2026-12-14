@@ -1,0 +1,9 @@
+{{- /* Auftreten: Infos für Bands + ein E-Mail-Knopf an die Booking-Adresse (Feld email in content/auftreten.md). Kein Formular. */ -}}
+{{ define "main" }}
+{{ partial "seitenkopf.html" (dict "seite" . "text" .Description) }}
+{{- $email := .Params.email | default "booking@fruchtfolge.live" }}
+{{- $knopf := printf `<div class="cta"><a class="btn btn-primary" href="mailto:%s?subject=%s">Jetzt bewerben</a></div><p class="muted">Der Knopf öffnet euer E-Mail-Programm. Ihr könnt auch direkt an <a href="mailto:%s">%s</a> schreiben.</p>`
+    $email (partial "mail-betreff.html" (.Params.betreff | default "Bewerbung")) $email $email }}
+{{- $inhalt := printf `<div class="wrap"><div class="prose">%s%s</div></div>` .Content $knopf }}
+{{ partial "abschnitte.html" (dict "seite" . "abschnitte" (slice $inhalt)) }}
+{{ end }}
