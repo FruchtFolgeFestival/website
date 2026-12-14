@@ -17,6 +17,9 @@ haupt:
   - name: Mitmachen
     ziel: /mitmachen/
     hervorheben: false
+  - name: Auftreten
+    ziel: /auftreten/
+    hervorheben: false
   - name: Sponsoring
     ziel: /sponsoring/
     hervorheben: false
