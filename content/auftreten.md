@@ -9,7 +9,7 @@ betreff: "Bewerbung Fruchtfolgefestival"
 
 ## Spielt bei uns auf dem Acker!
 
-Ihr habt Riffs, Fuzz und Bock auf eine Bühne mitten auf dem Land? Dann bewerbt euch beim Fruchtfolgefestival! Bei uns stehen internationale und überregionale Acts gemeinsam mit regionalen Newcomern auf derselben Bühne, vor einem Publikum, das jedes Jahr wächst. Musikalisch sind wir zwischen Stoner, Psych und Punk zu Hause, aber wir hören uns jede Bewerbung an.
+Ihr habt Riffs, Fuzz und Bock auf eine Bühne mitten auf dem Land? Dann bewerbt euch beim Fruchtfolgefestival! Bei uns stehen internationale und überregionale Acts gemeinsam mit regionalen Newcomern auf derselben Bühne, vor einem Publikum, das jedes Jahr wächst. Musikalisch sind wir zwischen Stoner, Psych, Punk und Metal zu Hause und vertragen auch eine kleine Prise extravagantes Elektronisches. Wir hören uns jede Bewerbung an.
 
 Bewerbungen von Bands mit FLINTA\*-Personen freuen uns besonders.
 
@@ -23,8 +23,8 @@ Schickt uns eine Mail an **booking@fruchtfolge.live** mit:
 - **Eure Gagenvorstellung:** Bitte unbedingt mitschicken, sonst können wir eure Bewerbung nicht einplanen
 - **Kontakt:** Ansprechperson und wie wir euch am besten erreichen
 
-## Ehrlich gesagt: Wir sind klein
+## Klartext zur Gage
 
-Das Fruchtfolgefestival ist ein kleines Festival, komplett ehrenamtlich organisiert. Wir wollen bezahlbar bleiben, beim Ticket genauso wie bei Essen, Bier und Merch. Deshalb können wir uns aktuell **noch keine vierstelligen Gagen** leisten. Was wir bieten: eine Bühne mit Herzblut, ein Publikum, das richtig Bock hat, und eine Crew, die sich um euch kümmert.
+Das Fruchtfolgefestival ist ein kleines Festival, komplett ehrenamtlich organisiert. Wir wollen bezahlbar bleiben, beim Ticket genauso wie bei Essen, Bier und Merch. Deshalb können wir uns aktuell **noch keine vierstelligen Gagen** leisten.
 
-Nicht dabei, oder ihr sucht noch einen Gig im Landkreis? Schaut auch beim [Subkultur e.V.](https://www.subkultur-ffb.de/auftreten) vorbei, der fast jeden Samstag Konzerte im Alten Schlachthof in Fürstenfeldbruck macht.
+Nicht dabei, oder ihr sucht noch einen Gig im Landkreis? Schaut auch bei unserem befreundeten Verein [Subkultur e.V.](https://www.subkultur-ffb.de/auftreten) vorbei, der fast jeden Samstag Konzerte im Alten Schlachthof in Fürstenfeldbruck macht.
