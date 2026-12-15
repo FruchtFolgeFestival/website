@@ -27,7 +27,6 @@
         {{- else }}{{ with $f }}
         <a class="btn btn-primary" href="{{ .RelPermalink }}">Zum Jahrgang {{ .Params.jahr }}</a>
         {{- end }}{{ end }}
-        <a class="btn btn-ghost" href="{{ relref .seite "/mitmachen" }}">Mitmachen</a>
         {{- with $t.status }}
         <span class="ticket">Tickets{{ with $f }} {{ .Params.jahr }}{{ end }}: <b>{{ index (dict "bald" "bald" "verfuegbar" "jetzt erhältlich" "ausverkauft" "ausverkauft" "keine" "nicht nötig") . | default . }}</b></span>
         {{- end }}
